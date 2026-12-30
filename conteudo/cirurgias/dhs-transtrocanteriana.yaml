@@ -1,0 +1,47 @@
+id: dhs-transtrocanteriana
+tipo: cirurgia
+titulo: DHS – fratura transtrocanteriana
+regiao: quadril
+tags: [dhs, parafuso deslizante, placa angulada, fêmur proximal, transtrocantérica, intertrocantérica, 31A]
+campos:
+  - { id: lado, rotulo: Lado, tipo: escolha, opcoes: [direito, esquerdo] }
+  - { id: classificacao, rotulo: Classificação AO/OTA, tipo: escolha, opcoes: [31A1.2, 31A1.3, 31A2.2, 31A2.3], padrao: 31A1.2 }
+  - { id: anestesia, rotulo: Anestesia, tipo: escolha, opcoes: [raquianestesia, raquianestesia + bloqueio regional, anestesia geral], padrao: raquianestesia }
+  - { id: antibiotico, rotulo: Antibioticoprofilaxia, tipo: texto, padrao: cefazolina 2 g EV, sugestoes: [cefazolina 2 g EV, cefazolina 3 g EV (>120 kg), clindamicina 900 mg EV] }
+  - { id: contralateral, rotulo: Membro contralateral, tipo: escolha, opcoes: [em suporte de perna (well-leg holder), em tesoura (estendido) com bota], padrao: em suporte de perna (well-leg holder) }
+  - { id: reducao, rotulo: Redução, tipo: escolha, opcoes: [fechada, aberta limitada], padrao: fechada }
+  - { id: incisao, rotulo: Incisão, tipo: numero, unidade: cm, padrao: 10, grupo: Técnica }
+  - { id: angulo, rotulo: Ângulo da placa, tipo: escolha, opcoes: ["130°", "135°", "140°", "145°", "150°"], padrao: "135°", grupo: Implantes }
+  - { id: furos, rotulo: Furos da placa, tipo: numero, padrao: 4, sugestoes: [2, 3, 4, 5, 6], grupo: Implantes }
+  - { id: parafuso_deslizante, rotulo: Parafuso deslizante, tipo: numero, unidade: mm, sugestoes: [75, 80, 85, 90, 95, 100, 105], grupo: Implantes }
+  - { id: n_corticais, rotulo: Nº parafusos corticais, tipo: numero, padrao: 3, sugestoes: [2, 3, 4], grupo: Implantes }
+  - { id: corticais, rotulo: Comprimentos corticais, tipo: texto, unidade: mm, dica: "ex.: 36, 38, 40", grupo: Implantes }
+  - { id: tad, rotulo: TAD (tip-apex distance), tipo: numero, unidade: mm, sugestoes: [15, 18, 20, 22, 25], dica: medido na radioscopia final, grupo: Técnica }
+  - { id: macho, rotulo: Uso de macho (osso de boa qualidade), tipo: sim_nao, padrao: false, grupo: Técnica }
+  - { id: compressao, rotulo: Parafuso de compressão, tipo: sim_nao, padrao: true, grupo: Técnica }
+  - { id: sangramento, rotulo: Sangramento estimado, tipo: numero, unidade: mL, sugestoes: [100, 150, 200, 300], grupo: Final }
+  - { id: intercorrencias, rotulo: Intercorrências, tipo: texto, padrao: Sem intercorrências, grupo: Final }
+  - { id: carga, rotulo: Carga pós-operatória, tipo: escolha, opcoes: [carga conforme tolerância, carga parcial protegida, sem carga], padrao: carga conforme tolerância, grupo: Final }
+alertas:
+  - { se: "tad > 25", texto: "TAD > 25 mm: risco de cut-out aumenta de forma exponencial (Campbell 15ª, fig. 60.33)." }
+  - { se: "classificacao = 31A2.2", texto: "A2: Rockwood 10ª (cap. 54) recomenda haste cefalomedular; Campbell 15ª (cap. 60) relata fratura intraoperatória da parede lateral em 31% dos A2.2/A2.3 com placa." }
+  - { se: "classificacao = 31A2.3", texto: "A2: Rockwood 10ª (cap. 54) recomenda haste cefalomedular; Campbell 15ª (cap. 60) relata fratura intraoperatória da parede lateral em 31% dos A2.2/A2.3 com placa." }
+texto: |
+  DESCRIÇÃO CIRÚRGICA
+  Diagnóstico: fratura transtrocanteriana do fêmur {{lado}} (AO/OTA {{classificacao}}).
+  Procedimento: osteossíntese com parafuso deslizante de quadril (DHS) – fêmur {{lado}}.
+
+  Paciente em decúbito dorsal em mesa ortopédica de tração, sob {{anestesia}}. Antibioticoprofilaxia com {{antibiotico}} na indução anestésica. Membro contralateral posicionado {{contralateral}}.
+  {{#se reducao = fechada}}Redução fechada da fratura com tração e rotação interna do membro {{lado}}, com correção do afundamento posterior (sag) por força anterior aplicada ao fragmento distal. Quadril posicionado em 20 a 30 graus de flexão.{{senao}}Redução aberta limitada da fratura, por insuficiência da redução fechada.{{/se}} Redução conferida sob radioscopia em incidências anteroposterior e perfil, sem varo, sem sag posterior e sem rotação interna excessiva.
+  Assepsia e antissepsia com clorexidina degermante e alcoólica. Colocação de campos estéreis.
+  Incisão lateral longitudinal de aproximadamente {{incisao}} cm, iniciada na crista do vasto lateral e estendida distalmente. Abertura do trato iliotibial. Abertura longitudinal da fáscia do vasto lateral e elevação anterior do músculo a partir do septo intermuscular lateral, com cauterização dos ramos perfurantes da artéria femoral profunda.
+  Passagem de fio-guia com guia angulado de {{angulo}} até posição centro-centro na cabeça femoral, a cerca de 5 mm do osso subcondral, confirmada em AP e perfil. Tip-apex distance (TAD) de {{tad}} mm. Medida do fio-guia e fresagem com fresa tripla ajustada 5 mm abaixo da medida, sem avanço do fio-guia.{{#se macho}} Uso de macho.{{/se}}
+  Inserção de parafuso deslizante de {{parafuso_deslizante}} mm com chave de inserção alinhada ao eixo do fêmur, seguida do acoplamento e impactação de placa de {{angulo}} com {{furos}} furos na cortical lateral. Retirada do fio-guia. Fixação da placa à diáfise com {{n_corticais}} parafusos corticais bicorticais{{#se corticais}} ({{corticais}} mm){{/se}}.
+  {{#se compressao}}Liberada a tração e colocado parafuso de compressão.{{senao}}Liberada a tração e realizada compressão manual do foco.{{/se}} Controle radioscópico final evidenciando redução satisfatória e implantes bem posicionados.
+  Lavagem abundante com soro fisiológico 0,9%. Revisão da hemostasia. Fechamento por planos: fáscia do vasto lateral, trato iliotibial, subcutâneo e pele. Curativo oclusivo estéril.
+
+  Sangramento estimado: {{sangramento}} mL. {{intercorrencias}}. Paciente encaminhado à sala de recuperação pós-anestésica em condições clínicas estáveis.
+  Orientação pós-operatória: {{carga}}.
+referencias:
+  - "Campbell's Operative Orthopaedics, 15ª ed. (2026), cap. 60 – Técnica 60.4 (screw-side plate)"
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 54 – Trochanteric Hip Fractures"

@@ -1,0 +1,35 @@
+id: entorse-tornozelo
+tipo: pronto-socorro
+titulo: Entorse de tornozelo – atendimento no PS
+regiao: tornozelo
+tags: [entorse, tornozelo, inversão, ottawa, ligamento talofibular anterior, ltfa, pronto-socorro]
+campos:
+  - { id: lado, rotulo: Lado, tipo: escolha, opcoes: [direito, esquerdo] }
+  - { id: idade, rotulo: Idade, tipo: numero, unidade: anos }
+  - { id: tempo, rotulo: Tempo de evolução, tipo: texto, padrao: 2 horas }
+  - { id: mecanismo, rotulo: Mecanismo, tipo: escolha, opcoes: [entorse em inversão, entorse em eversão, trauma rotacional], padrao: entorse em inversão }
+  - { id: contexto, rotulo: Contexto, tipo: texto, padrao: ao descer degrau, sugestoes: [ao descer degrau, durante prática esportiva, em queda da própria altura] }
+  - { id: deambula, rotulo: Deambulou após o trauma, tipo: sim_nao, padrao: true }
+  - { id: edema, rotulo: Edema, tipo: escolha, opcoes: [leve, moderado, importante], padrao: leve, grupo: Exame }
+  - { id: equimose, rotulo: Equimose, tipo: sim_nao, padrao: false, grupo: Exame }
+  - { id: dor_palpacao, rotulo: Dor à palpação, tipo: texto, padrao: sobre o ligamento talofibular anterior, grupo: Exame }
+  - { id: gaveta, rotulo: Gaveta anterior, tipo: escolha, opcoes: [negativa, positiva], padrao: negativa, grupo: Exame }
+  - { id: ottawa, rotulo: Achados de Ottawa (nenhum = negativas), tipo: multi, opcoes: [dor na borda posterior ou ponta do maléolo lateral, dor na borda posterior ou ponta do maléolo medial, dor na base do 5º metatarso, dor no navicular, incapacidade de dar 4 passos], padrao: [], grupo: Exame }
+  - { id: rx, rotulo: Radiografia, tipo: texto, padrao: "", dica: "deixe vazio se não realizada", grupo: Exame }
+  - { id: grau, rotulo: Grau, tipo: escolha, opcoes: [I, II, III], padrao: I, grupo: Conduta }
+  - { id: imobilizacao, rotulo: Imobilização, tipo: escolha, opcoes: [tornozeleira / órtese estabilizadora, bota imobilizadora removível, enfaixamento compressivo], padrao: tornozeleira / órtese estabilizadora, grupo: Conduta }
+  - { id: retorno, rotulo: Retorno ambulatorial, tipo: texto, padrao: 7 a 10 dias, grupo: Conduta }
+alertas:
+  - { se: "ottawa", texto: "Ottawa positivas: radiografias do tornozelo (AP, perfil e mortise) e/ou do pé indicadas." }
+  - { se: "grau = III", texto: "Grau III: avaliar instabilidade e lesão sindesmótica associada." }
+texto: |
+  ATENDIMENTO – PRONTO-SOCORRO DE ORTOPEDIA
+  Paciente{{#se idade}} de {{idade}} anos{{/se}} com {{mecanismo}} do tornozelo {{lado}} {{contexto}}, há {{tempo}}. {{#se deambula}}Conseguiu deambular após o trauma.{{senao}}Incapaz de apoiar o membro após o trauma.{{/se}} Nega outras queixas ou traumas associados.
+
+  Exame físico: bom estado geral. Tornozelo {{lado}} com edema {{edema}} perimaleolar lateral{{#se equimose}} e equimose{{/se}}. Dor à palpação {{dor_palpacao}}. {{#se ottawa}}Regras de Ottawa positivas: {{ottawa}}.{{senao}}Sem dor à palpação da borda posterior e da ponta dos maléolos lateral e medial, da base do 5º metatarso e do navicular; capaz de dar 4 passos – regras de Ottawa negativas.{{/se}} Gaveta anterior {{gaveta}}. Squeeze test negativo. Sem dor à palpação da fíbula proximal. Pulsos pedioso e tibial posterior palpáveis, perfusão distal preservada, sensibilidade e motricidade preservadas.
+  {{#se rx}}Radiografias: {{rx}}.{{senao}}{{#se ottawa}}Solicitadas radiografias.{{senao}}Radiografias não indicadas pelas regras de Ottawa.{{/se}}{{/se}}
+
+  Hipótese diagnóstica: entorse do tornozelo {{lado}} grau {{grau}}.
+  Conduta: {{imobilizacao}}; repouso relativo, gelo 20 minutos 3 a 4 vezes ao dia, compressão e elevação do membro; carga conforme tolerância; analgesia prescrita. Orientado a retornar se piora da dor, dormência, alteração de coloração ou edema progressivo. Retorno ambulatorial em {{retorno}}.
+referencias:
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 65 – Ankle Fractures (regras de Ottawa, Tabela 65-1). A conduta segue a prática usual e ainda não foi conferida no livro."

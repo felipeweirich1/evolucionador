@@ -1,0 +1,9 @@
+node_modules/
+dist/
+crates/motor/target/
+crates/motor/pkg/
+ferramentas/.venv/
+.DS_Store
+# Nunca versionar livros nem dados de pacientes
+*.pdf
+dados-locais/

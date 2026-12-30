@@ -1,0 +1,34 @@
+id: receita-pos-operatorio
+tipo: receita
+titulo: Receita de alta – pós-operatório ortopédico
+regiao: geral
+tags: [receita, alta, analgesia, enoxaparina, tev, profilaxia, dipirona, tramadol]
+campos:
+  - { id: analgesicos, rotulo: Analgésicos, tipo: multi, opcoes: [dipirona, paracetamol, tramadol], padrao: [dipirona, tramadol] }
+  - { id: ondansetrona, rotulo: Ondansetrona (se náusea), tipo: sim_nao, padrao: false }
+  - { id: tev, rotulo: Profilaxia de TEV, tipo: escolha, opcoes: [enoxaparina 40 mg, ácido acetilsalicílico 100 mg, nenhuma] }
+  - { id: dias_tev, rotulo: Duração da profilaxia, tipo: numero, unidade: dias, sugestoes: [14, 28, 35], dica: "10–14 dias mínimo; até 35 em cirurgia ortopédica maior" }
+  - { id: orientacoes, rotulo: Orientações, tipo: area, padrao: "Manter curativo limpo e seco. Retorno ambulatorial em 14 dias para retirada de pontos. Procurar atendimento se febre, secreção na ferida, dor na panturrilha ou falta de ar." }
+alertas:
+  - { se: "dias_tev < 10", texto: "Recomendação mínima de 10 a 14 dias de profilaxia em cirurgia ortopédica maior (Rockwood 10ª, cap. 26)." }
+  - { se: "tev = enoxaparina 40 mg", texto: "Enoxaparina: conferir função renal, peso, plaquetas e risco de sangramento antes de prescrever." }
+  - { se: "tev = ácido acetilsalicílico 100 mg", texto: "Os estudos citados no Rockwood (cap. 26) usaram AAS 160 mg/dia ou 81 mg 2x/dia, não 100 mg/dia." }
+  - { se: "analgesicos = tramadol", texto: "Tramadol exige receita de controle especial, em separado. Atenção a idosos, epilepsia e uso de antidepressivos." }
+  - { se: "analgesicos = dipirona", texto: "Confirmar ausência de alergia a dipirona." }
+texto: |
+  USO ORAL
+  {{#se analgesicos = dipirona}}Dipirona 1 g ———— 1 comprimido via oral de 6/6 horas se dor ou febre.
+  {{/se}}{{#se analgesicos = paracetamol}}Paracetamol 750 mg ———— 1 comprimido via oral de 6/6 horas se dor (máximo 4 g/dia).
+  {{/se}}{{#se analgesicos = tramadol}}Tramadol 50 mg ———— 1 comprimido via oral de 8/8 horas se dor forte, por até 5 dias.
+  {{/se}}{{#se ondansetrona}}Ondansetrona 8 mg ———— 1 comprimido via oral de 8/8 horas se náusea ou vômitos.
+  {{/se}}{{#se tev = ácido acetilsalicílico 100 mg}}Ácido acetilsalicílico 100 mg ———— 1 comprimido via oral 1 vez ao dia, após o almoço, por {{dias_tev}} dias.
+  {{/se}}
+  {{#se tev = enoxaparina 40 mg}}USO SUBCUTÂNEO
+  Enoxaparina 40 mg/0,4 mL ———— aplicar 1 seringa via subcutânea 1 vez ao dia, por {{dias_tev}} dias (total de {{dias_tev}} seringas).
+  {{/se}}
+  {{#se nao tev}}Profilaxia de TEV: {{tev}}
+  {{/se}}
+  Orientações: {{orientacoes}}
+referencias:
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 26 – profilaxia mínima de 10–14 dias; extensão até 35 dias (ACCP)"
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 28 – Perioperative Pain Management of Fractures"

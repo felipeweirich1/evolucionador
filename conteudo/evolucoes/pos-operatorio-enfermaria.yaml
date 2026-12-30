@@ -1,0 +1,40 @@
+id: pos-operatorio-enfermaria
+tipo: evolucao
+titulo: Evolução pós-operatória – enfermaria (SOAP)
+regiao: geral
+tags: [evolução, enfermaria, pós-operatório, soap, internação, dpo]
+campos:
+  - { id: dpo, rotulo: Dia de pós-operatório, tipo: numero, padrao: 1, sugestoes: [1, 2, 3, 4, 5] }
+  - { id: procedimento, rotulo: Procedimento, tipo: texto, sugestoes: [osteossíntese com DHS, osteossíntese com haste cefalomedular, artroplastia total do quadril, osteossíntese de rádio distal] }
+  - { id: lado, rotulo: Lado, tipo: escolha, opcoes: [direito, esquerdo] }
+  - { id: segmento, rotulo: Segmento operado, tipo: texto, padrao: membro inferior, sugestoes: [membro inferior, membro superior, quadril, joelho, tornozelo, punho] }
+  - { id: queixas, rotulo: Subjetivo, tipo: texto, padrao: "Sem queixas. Dor bem controlada com analgesia prescrita. Nega febre, dispneia ou dor torácica. Aceitando dieta, diurese presente" }
+  - { id: eva, rotulo: Dor (EVA 0-10), tipo: numero, padrao: 2, grupo: Exame }
+  - { id: geral, rotulo: Estado geral, tipo: texto, padrao: "Bom estado geral, lúcido e orientado, corado, hidratado, acianótico, anictérico, afebril", grupo: Exame }
+  - { id: sinais, rotulo: Sinais vitais, tipo: texto, padrao: estáveis, dica: "PA, FC, FR, Tax, SpO2", grupo: Exame }
+  - { id: curativo, rotulo: Curativo / ferida, tipo: escolha, opcoes: ["limpo e seco, ferida operatória sem sinais flogísticos", "com secreção serosa em pequena quantidade, sem sinais flogísticos", "com sinais flogísticos (hiperemia/calor/secreção)"], padrao: "limpo e seco, ferida operatória sem sinais flogísticos", grupo: Exame }
+  - { id: dreno, rotulo: Débito do dreno (se houver), tipo: numero, unidade: mL, grupo: Exame }
+  - { id: neurovascular, rotulo: Neurovascular distal, tipo: texto, padrao: "pulsos distais palpáveis e simétricos, perfusão capilar < 2 s, sensibilidade e motricidade distais preservadas", grupo: Exame }
+  - { id: compartimentos, rotulo: Compartimentos, tipo: texto, padrao: "compartimentos livres, sem dor à extensão passiva dos dedos", grupo: Exame }
+  - { id: panturrilhas, rotulo: Panturrilhas, tipo: texto, padrao: "livres, sem empastamento, Homans negativo", grupo: Exame }
+  - { id: exames, rotulo: Exames, tipo: texto, dica: "Hb, controle radiográfico...", grupo: Exame }
+  - { id: rx, rotulo: Radiografia pós-operatória, tipo: texto, padrao: redução adequada e implantes bem posicionados, grupo: Exame }
+  - { id: avaliacao, rotulo: Avaliação, tipo: texto, padrao: "evoluindo bem, sem sinais de complicações", sugestoes: ["evoluindo bem, sem sinais de complicações", "com sinais flogísticos em ferida operatória, em investigação", "com dor de difícil controle, em reavaliação"], grupo: Plano }
+  - { id: conduta, rotulo: Plano, tipo: multi, opcoes: [manter analgesia, profilaxia de TEV, fisioterapia motora e respiratória, carga conforme tolerância, carga parcial com andador, sem carga no membro operado, elevação do membro, retirada do dreno, troca de curativo, alta hospitalar com orientações, retorno ambulatorial em 14 dias para retirada de pontos], padrao: [manter analgesia, profilaxia de TEV, fisioterapia motora e respiratória], grupo: Plano }
+alertas:
+  - { se: "eva > 6", texto: "Dor intensa: reavaliar analgesia e excluir síndrome compartimental (dor desproporcional, dor à extensão passiva)." }
+  - { se: "curativo = com sinais flogísticos (hiperemia/calor/secreção)", texto: "Ferida com sinais flogísticos: revise a Avaliação e o Plano, que vêm preenchidos para boa evolução." }
+texto: |
+  EVOLUÇÃO – ORTOPEDIA
+  {{dpo}}º DPO de {{procedimento}} – {{segmento}} {{lado}}.
+
+  S: {{queixas}}.
+  O: {{geral}}. Sinais vitais {{sinais}}. Dor EVA {{eva}}/10.
+  Exame local ({{segmento}} {{lado}}): curativo {{curativo}};{{#se dreno}} dreno com débito de {{dreno}} mL nas últimas 24 h;{{/se}} {{neurovascular}}; {{compartimentos}}. Panturrilhas {{panturrilhas}}.
+  {{#se exames}}Exames: {{exames}}.
+  {{/se}}{{#se rx}}Radiografia de controle: {{rx}}.
+  {{/se}}A: {{dpo}}º DPO de {{procedimento}}, {{avaliacao}}.
+  P: {{conduta}}.
+referencias:
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 17 – Acute Compartment Syndrome"
+  - "Rockwood and Green's Fractures in Adults, 10ª ed. (2025), cap. 26 – Venous Thromboembolism in Patients With Skeletal Trauma"
