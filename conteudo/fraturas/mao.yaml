@@ -36,7 +36,7 @@
   plano_cirurgico: Tala intrínseco-plus e programação de fixação com fios, parafusos ou placa.
   porque: O que mais atrapalha a mão é a rotação, porque o dedo cruza ao fechar. A angulação é mais tolerada no quarto e no quinto, que têm mais movimento na base.
   cuidados: [Examinar a rotação com os dedos fletidos, Ferida sobre a cabeça após soco é mordida humana até prova em contrário]
-  cirurgias: [fios-metacarpo, placa-metacarpo]
+  cirurgias: [fios-metacarpo, placa-metacarpo, carpometacarpal, fasciotomia-mao]
   alertas:
     - { se: "rotacao = presente", texto: "Desvio rotacional é indicação de correção, em geral cirúrgica (Rockwood 10ª, cap. 45)." }
   refs: [R45, C72]
@@ -66,7 +66,7 @@
   plano_conservador: Tala ou gesso incluindo o polegar por 4 semanas, com controle semanal.
   plano_cirurgico: Tala com polegar e programação de redução e fixação com fios ou parafusos.
   porque: O fragmento fica no lugar pelo ligamento, mas o resto do metacarpo é puxado para fora. Por isso o gesso costuma perder a redução na Bennett desviada.
-  cirurgias: [fios-metacarpo]
+  cirurgias: [bennett-percutaneo, bennett-rolando-aberto]
   refs: [R45, C72]
 - id: ps-falange
   titulo: Fratura de falange proximal ou média
@@ -102,7 +102,7 @@
   plano_cirurgico: Tala intrínseco-plus e programação de fixação com fios ou parafusos.
   porque: Os tendões correm colados ao osso, então desvio e imobilização longa endurecem o dedo. Fraturas estáveis se movem cedo e as instáveis são fixadas para também poder mover.
   cuidados: [Examinar rotação com o dedo fletido]
-  cirurgias: [fios-metacarpo]
+  cirurgias: [fios-metacarpo, falange-aberta, ifp-distrator, hemi-hamato]
   refs: [R45, C72]
 - id: ps-falange-distal
   titulo: Fratura da falange distal e dedo em martelo
@@ -137,6 +137,7 @@
   cuidados: [Hematoma subungueal com fratura pode indicar lesão do leito, Se a tala sair o prazo recomeça]
   alertas:
     - { se: "congruente = subluxada", texto: "Interfalângica subluxada: discutir cirurgia (Rockwood 10ª, cap. 45)." }
+  cirurgias: [dedo-martelo-osseo, regularizacao-dedo]
   refs: [R45]
 - id: ps-luxacao-dedo
   titulo: Luxação de dedo e lesão ligamentar do polegar
@@ -175,4 +176,5 @@
   plano_cirurgico: Tala e programação de redução aberta, reparo ou fixação com fios.
   retorno: 7 dias
   porque: Depois de reduzir, o que decide é a estabilidade no movimento ativo. Se a articulação fica congruente, mexer cedo evita rigidez.
+  cirurgias: [metacarpofalangica-aberta, colateral-ulnar-polegar, ifp-distrator, hemi-hamato, carpometacarpal]
   refs: [R45]

@@ -63,6 +63,7 @@
   porque: É uma fratura articular que cruza a cartilagem de crescimento e o extensor puxa o fragmento. O desvio costuma ser maior do que o RX mostra, porque grande parte ainda é cartilagem.
   alertas:
     - { se: "desvio >= 2", texto: "Desvio de 2 mm ou mais: indicação de fixação (Campbell 15ª, cap. 38)." }
+  cirurgias: [condilo-lateral-crianca]
   refs: [C38.6]
 - id: ps-ped-epicondilo-medial
   titulo: Fratura do epicôndilo medial (criança e adolescente)
@@ -94,6 +95,7 @@
   porque: Nele se prendem o ligamento colateral medial e os flexores. Medir o desvio no RX é difícil, por isso a conduta entre 0 e 1 cm segue em discussão.
   alertas:
     - { se: "encarcerado", texto: "Fragmento encarcerado: indicação absoluta de cirurgia (Campbell 15ª, cap. 38)." }
+  cirurgias: [epicondilo-medial-crianca]
   refs: [C38]
 - id: ps-ped-colo-radio
   titulo: Fratura do colo do rádio (criança)
@@ -121,6 +123,7 @@
   porque: O rádio proximal remodela bem. Abrir a articulação aumenta rigidez e necrose, então a redução aberta fica por último.
   alertas:
     - { se: "angulacao >= 30", texto: "30 graus ou mais: indicar redução (Campbell 15ª, cap. 38)." }
+  cirurgias: [colo-radio-crianca]
   refs: [C38]
 - id: ps-ped-antebraco
   titulo: Fratura do antebraço e rádio distal (criança)
@@ -159,7 +162,7 @@
   plano_cirurgico: Tala axilopalmar e programação de redução com fios ou hastes flexíveis.
   porque: Cerca de 80% do crescimento do antebraço ocorre no punho, então quanto mais distal e mais nova a criança, maior a correção. A rotação não remodela. A maioria das perdas de redução ocorre nas 2 primeiras semanas.
   cuidados: [Conferir cabeça do rádio (Monteggia), Evitar manipular fise repetidas vezes]
-  cirurgias: [fios-radio-distal]
+  cirurgias: [antebraco-crianca, radio-distal-crianca]
   refs: [C38]
 - id: ps-ped-femur
   titulo: Fratura diafisária do fêmur (criança)
@@ -264,4 +267,5 @@
   cuidados: [TC no adolescente com dor anterolateral, Acompanhar crescimento por 1 a 2 anos]
   alertas:
     - { se: "desvio >= 2", texto: "Desvio articular de 2 mm ou mais: discutir cirurgia (Campbell 15ª, cap. 38)." }
+  cirurgias: [triplanar-tillaux]
   refs: [C38]

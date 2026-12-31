@@ -34,7 +34,7 @@
   plano_cirurgico: Tipoia até a cirurgia. Programar redução aberta e osteossíntese com placa.
   porque: A maioria consolida sem cirurgia. O que muda a decisão é o encurtamento e a perda de contato, porque aumentam pseudoartrose e perda de força. No terço lateral pesa mais a lesão dos ligamentos coracoclaviculares, que deixa o fragmento medial subir.
   cuidados: [Examinar plexo e pulsos, Procurar pneumotórax e fratura de costela ou escápula no trauma de alta energia]
-  cirurgias: [placa-clavicula, clavicula-distal]
+  cirurgias: [placa-clavicula, clavicula-distal, haste-clavicula]
   alertas:
     - { se: "encurtamento >= 15", texto: "Encurtamento de 15 mm ou mais: discutir cirurgia no paciente ativo (Rockwood 10ª, cap. 34)." }
   refs: [R34]
@@ -77,6 +77,7 @@
   plano_cirurgico: Tipoia, TC com reconstrução 3D e programação de redução aberta e fixação interna.
   porque: A escápula é envolta por músculo e consolida bem. A cirurgia fica para quando há incongruência da glenoide, ombro instável ou desvio que altera o braço de alavanca do manguito.
   cuidados: ["Fratura de alta energia - procurar lesão de tórax, plexo e coluna cervical", Pedir TC em toda suspeita de traço articular]
+  cirurgias: [escapula-judet]
   refs: [R33]
 - id: ps-acromioclavicular
   titulo: Luxação acromioclavicular
@@ -139,6 +140,7 @@
   cuidados: [Até cerca de 25 anos pode ser fratura da fise medial e não luxação, RX simples pode não mostrar - pedir TC]
   alertas:
     - { se: "direcao = posterior", texto: "Luxação posterior: pedir TC com contraste e não tentar reduzir sem retaguarda torácica ou vascular (Rockwood 10ª, cap. 32)." }
+  cirurgias: [esternoclavicular-posterior]
   refs: [R32]
 - id: ps-luxacao-glenoumeral
   titulo: Luxação do ombro
@@ -175,7 +177,7 @@
   plano_cirurgico: Tipoia após a redução, RM ou TC para avaliar lábio e perda óssea e programação cirúrgica.
   porque: O risco de nova luxação depende sobretudo da idade e da atividade. No jovem ativo a chance é alta e a cirurgia passa a valer a pena. Acima dos 40 anos a recidiva é menos comum, mas aumenta a lesão do manguito.
   cuidados: [Testar o nervo axilar antes e depois da redução, RX antes de reduzir para não desviar uma fratura oculta do colo, Reavaliar o manguito em 1 a 2 semanas se mais de 40 anos]
-  cirurgias: [bankart, latarjet]
+  cirurgias: [bankart, latarjet, luxacao-posterior-ombro]
   alertas:
     - { se: "direcao = posterior", texto: "Luxação posterior: lembrar de convulsão e choque elétrico; confirmar com axilar ou TC." }
   refs: [R35]
@@ -218,7 +220,7 @@
   plano_cirurgico: Tipoia, TC para planejar e programação de osteossíntese ou artroplastia conforme idade, osso e padrão.
   porque: Em idosos, os ensaios não mostram ganho consistente da placa sobre a tipoia na maioria das fraturas desviadas. A cirurgia tem mais a oferecer quando a cabeça está luxada ou partida, quando não há contato entre os fragmentos ou no paciente jovem com tuberosidade desviada.
   cuidados: [Testar nervo axilar, Investigar e tratar osteoporose na queda de baixa energia]
-  cirurgias: [placa-umero-proximal, haste-umero-proximal, artroplastia-reversa-ombro]
+  cirurgias: [placa-umero-proximal, haste-umero-proximal, artroplastia-reversa-ombro, tuberosidade-maior, hemiartroplastia-ombro, luxacao-posterior-ombro]
   alertas:
     - { se: "cabeca = luxada", texto: "Fratura-luxação: urgência. Evitar redução fechada às cegas e checar vasos (Rockwood 10ª, cap. 36)." }
   refs: [R36, C62]
@@ -254,7 +256,7 @@
   plano_cirurgico: Tala em U até a cirurgia. Programar osteossíntese com placa ou haste.
   porque: O ombro e o cotovelo compensam desvios moderados, por isso o brace funciona na maioria. A cirurgia entra quando o braço precisa de estabilidade imediata ou quando o alinhamento não se mantém.
   cuidados: [Registrar o nervo radial antes e depois de imobilizar, Orientar a dormir semissentado]
-  cirurgias: [placa-diafise-umero, haste-umero]
+  cirurgias: [placa-diafise-umero, haste-umero, mipo-umero, periprotetica-umero]
   alertas:
     - { se: "angulacao > 20", texto: "Angulação acima de 20 graus: fora do limite usual para brace (Rockwood 10ª, cap. 37)." }
   refs: [R37, C62]

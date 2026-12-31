@@ -92,3 +92,20 @@ test("achados de um caso não viram preferência para o próximo", () => {
   const p = preferencias(m, Object.fromEntries(m.campos.map((c) => [c.id, "x"])));
   assert.ok(!("radial" in p) && "via" in p);
 });
+
+test("cirurgias: escolha que muda o texto nunca some sem o médico notar", () => {
+  const ruins: string[] = [];
+  for (const m of modelos.filter((x) => x.tipo === "cirurgia"))
+    for (const c of m.campos.filter((x) => x.tipo === "escolha" && !x.padrao)) if (!render(m.id).includes(`[${c.id}]`)) ruins.push(`${m.id}: ${c.id}`);
+  assert.deepEqual(ruins, []);
+});
+
+test("cirurgias: o lado vem logo depois de uma região do corpo", () => {
+  const ruins: string[] = [];
+  const reg = /(mão|clavícula|escápula|tíbia|coxa|perna|patela|fíbula|sacroilíaca|esternoclavicular|acromioclavicular|ombro|úmero|cotovelo|antebraço|punho|escafoide|quadril|fêmur|joelho|tornozelo|calcâneo|tálus|pé|membro inferior|hemitórax|olécrano|acetábulo|rádio|Aquiles|lado)( proximal| distal| posterior)? (direit|esquerd)[ao]$/;
+  for (const m of modelos.filter((x) => x.tipo === "cirurgia" && x.campos.some((c) => c.id === "lado"))) {
+    const lado = m.campos.find((c) => c.id === "lado")!.opcoes![0];
+    for (const l of render(m.id, { lado }).split("\n").slice(1, 3)) if (!reg.test(l)) ruins.push(`${m.id}: ${l}`);
+  }
+  assert.deepEqual(ruins, []);
+});

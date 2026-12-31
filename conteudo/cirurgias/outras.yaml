@@ -327,7 +327,7 @@
   diagnostico: fratura diafisária do fêmur
   procedimento: fixação com hastes flexíveis no fêmur
   anestesia: geral
-  antibiotico: cefazolina 30 mg/kg EV na indução
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
   posicao: em mesa de tração, em decúbito dorsal
   campos:
     - diametro | Diâmetro das hastes | e | 2,5 mm;3,0 mm;3,5 mm;4,0 mm
@@ -346,7 +346,7 @@
   diagnostico: fratura diafisária da tíbia
   procedimento: fixação com hastes flexíveis na tíbia
   anestesia: geral
-  antibiotico: cefazolina 30 mg/kg EV na indução
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
   posicao: em decúbito dorsal em mesa radiotransparente
   campos:
     - diametro | Diâmetro das hastes | e | 2,0 mm;2,5 mm;3,0 mm;3,5 mm
@@ -417,7 +417,7 @@
   passos: |
     Redução postural conferida na escopia. Incisão mediana e exposição até os processos transversos.
     Pedículos preparados com escopia e paredes conferidas com o palpador. Parafusos em {{niveis}}.
-    {{#se descompressao = laminectomia}}Descompressão por laminectomia.{{senao}}Sem necessidade de descompressão.{{/se}} Hastes moldadas e fratura reduzida.
+    Descompressão: {{descompressao}}. Hastes moldadas e fratura reduzida.
     {{#se enxerto != sem artrodese}}Leito cruentado e enxerto {{enxerto}}. {{/se}}Escopia com parafusos dentro dos pedículos e alinhamento restaurado.
   fechamento: Lavagem com SF 0,9%, hemostasia, dreno, planos fechados e curativo.
   pos: exame neurológico na recuperação, sentar e andar conforme a dor e retirada do dreno conforme débito

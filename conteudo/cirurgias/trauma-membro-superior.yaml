@@ -1,0 +1,663 @@
+- id: haste-clavicula
+  titulo: Fixação intramedular – clavícula
+  regiao: ombro
+  lado: f
+  tags: [clavícula, haste, intramedular, pino]
+  diagnostico: fratura diafisária da clavícula
+  procedimento: fixação intramedular da clavícula
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - entrada | Entrada do implante | e | posterolateral;anteromedial | posterolateral
+    - reducao | Redução | e | percutânea;por miniacesso | | | Achados do caso
+    - implante | Implante | t | haste elástica 2,5 mm;haste elástica 3 mm;pino rosqueado 3 mm
+  passos: |
+    Pequena incisão {{entrada}} e abertura do canal com broca.
+    Redução {{reducao}}, com os nervos supraclaviculares protegidos.
+    Passagem de {{implante}} pelo foco até firmar no outro fragmento, sem perfurar a cortical.
+    Escopia com comprimento, eixo e rotação corretos. Ponta do implante cortada rente ao osso.
+  pos: tipoia por conforto, movimento abaixo do nível do ombro nas primeiras semanas e retirada do implante após consolidar, se incomodar
+  refs: [C62.2, R34]
+- id: esternoclavicular-posterior
+  titulo: Luxação esternoclavicular posterior – redução aberta
+  regiao: ombro
+  lado: f
+  tags: [esternoclavicular, clavícula medial, luxação]
+  diagnostico: luxação esternoclavicular posterior
+  procedimento: redução aberta e estabilização da articulação esternoclavicular
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - fixacao | Estabilização | e | suturas de alta resistência em oito;enxerto tendíneo em oito | suturas de alta resistência em oito
+    - retaguarda | Cirurgia torácica ou vascular de retaguarda | e | disponível;não disponível
+  passos: |
+    Tórax e membro superior preparados no campo. Retaguarda torácica ou vascular {{retaguarda}}.
+    Incisão curva sobre a clavícula medial e o manúbrio, com a cápsula preservada para reparo.
+    Clavícula trazida para a frente com tração e pinça de campo, sem sangramento retroesternal.
+    Estabilização com {{fixacao}}, por furos na clavícula e no manúbrio, com as estruturas posteriores protegidas.
+    Articulação estável no teste. Cápsula e periósteo reparados.
+  pos: tipoia por 6 semanas, sem elevar acima de 90 graus nem fazer força nesse período
+  alertas:
+    - { se: "retaguarda = não disponível", texto: "Luxação posterior: grandes vasos logo atrás. Combine a retaguarda torácica ou vascular antes de reduzir (Rockwood 10ª, cap. 32)." }
+  refs: [R32]
+- id: escapula-judet
+  titulo: Osteossíntese da escápula – via posterior
+  regiao: ombro
+  lado: f
+  tags: [escápula, judet, glenoide, colo da escápula]
+  diagnostico: fratura desviada {{local}} da escápula
+  procedimento: redução aberta e osteossíntese da escápula
+  anestesia: geral
+  posicao: em decúbito lateral, levemente inclinado para a frente
+  campos:
+    - local | Local da fratura | e | do corpo;do colo;da glenoide
+    - implantes | Implantes | t | placa 2,7 mm na borda lateral;placas 2,7 mm nas bordas lateral e medial
+  passos: |
+    Incisão em bumerangue pela espinha e pela borda medial da escápula. Deltoide posterior solto da espinha.
+    Infraespinal levantado com cuidado, protegendo os nervos supraescapular e axilar.
+    Foco limpo, comprimento da borda lateral e ângulo da glenoide restaurados.
+    Fixação com {{implantes}}. Escopia sem parafuso na articulação.
+    Deltoide reinserido na espinha.
+  pos: tipoia por conforto, movimento passivo precoce e sem força por 6 semanas
+  refs: [R33]
+- id: tuberosidade-maior
+  titulo: Fixação da tuberosidade maior do úmero
+  regiao: ombro
+  lado: m
+  tags: [tuberosidade maior, úmero proximal, tubérculo maior]
+  diagnostico: fratura desviada da tuberosidade maior do úmero
+  procedimento: redução aberta e fixação da tuberosidade maior do úmero
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - fixacao | Fixação | e | suturas transósseas em banda de tensão;âncoras em dupla fileira;parafusos com arruela | suturas transósseas em banda de tensão
+    - manguito | Lesão do manguito reparada | s | | | | Achados do caso
+  passos: |
+    Acesso transdeltóideo, com abertura limitada para proteger o nervo axilar.
+    Fragmento controlado com fios no manguito, foco limpo e tuberosidade reduzida abaixo do topo da cabeça.
+    Fixação com {{fixacao}}.{{#se manguito}} Lesão do manguito reparada no mesmo tempo.{{/se}}
+    Movimento testado, sem impacto e sem perda da redução.
+  pos: tipoia por 6 semanas, com movimento passivo protegido e sem elevação ativa nesse período
+  refs: [R36]
+- id: hemiartroplastia-ombro
+  titulo: Hemiartroplastia do ombro por fratura
+  regiao: ombro
+  lado: m
+  tags: [prótese, hemiartroplastia, quatro partes, úmero proximal]
+  diagnostico: fratura do úmero proximal sem condição de osteossíntese no ombro
+  procedimento: hemiartroplastia do ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - haste | Haste | t
+    - cabeca | Cabeça | t
+    - fixacao | Fixação da haste | e | cimentada;não cimentada | cimentada
+  passos: |
+    Via deltopeitoral. Bíceps identificado e tuberosidades controladas com fios no manguito.
+    Cabeça retirada e guardada para enxerto. Glenoide sem lesão.
+    Provas para definir altura e retroversão. Haste {{haste}} {{fixacao}} e cabeça {{cabeca}}.
+    Enxerto sob as tuberosidades, fixadas à haste, à diáfise e entre si com fios resistentes.
+    Ombro reduzido e estável, com tuberosidades movendo em bloco.
+  pos: tipoia por 6 semanas, com pendulares e movimento passivo, sem ativo até as tuberosidades consolidarem
+  refs: [R36]
+- id: luxacao-posterior-ombro
+  titulo: Luxação posterior do ombro – McLaughlin
+  regiao: ombro
+  lado: m
+  tags: [luxação posterior, mclaughlin, neer, hill-sachs reverso]
+  diagnostico: impacção da cabeça umeral por luxação posterior do ombro
+  procedimento: redução aberta e preenchimento do defeito da cabeça umeral no ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - defeito | Tamanho do defeito | n | 20;25;30;40 | | %
+    - tecnica | Preenchimento | e | subescapular;tuberosidade menor com o subescapular | tuberosidade menor com o subescapular
+    - fixacao | Fixação | e | parafusos;âncoras;suturas transósseas | parafusos
+  passos: |
+    Via deltopeitoral, com o tendão conjunto afastado medialmente.
+    {{#se tecnica = subescapular}}Subescapular solto junto à inserção.{{senao}}Osteotomia da tuberosidade menor com o subescapular inserido.{{/se}}
+    Cabeça desencaixada da borda posterior da glenoide e reduzida com cuidado. Defeito de {{defeito}}% da superfície.
+    Defeito preenchido com {{#se tecnica = subescapular}}o tendão do subescapular{{senao}}a tuberosidade menor e o subescapular{{/se}}, fixado com {{fixacao}}.
+    Ombro estável em rotação interna.
+  pos: imobilizador, pendulares após a cicatrização e sem rotação externa forçada por 3 meses
+  alertas:
+    - { se: "defeito >= 40", texto: "Defeito grande: a técnica serve melhor a defeitos moderados. Avalie enxerto osteocondral ou artroplastia (Campbell 15ª, cap. 52)." }
+  refs: [C52.12, R35]
+- id: mipo-umero
+  titulo: Placa minimamente invasiva – diáfise do úmero
+  regiao: umero
+  lado: m
+  tags: [mipo, úmero, placa, ponte]
+  diagnostico: fratura diafisária do úmero
+  procedimento: osteossíntese minimamente invasiva com placa anterior no úmero
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa radiotransparente
+  campos:
+    - furos | Furos da placa | n | 10;12;14
+    - proximais | Parafusos proximais | n | 2;3;4
+    - distais | Parafusos distais | n | 2;3;4
+  passos: |
+    Janela proximal de 4 a 5 cm entre deltoide e bíceps e janela distal acima da prega do cotovelo.
+    Nervo cutâneo lateral do antebraço identificado. Braquial aberto na linha média, protegendo o radial lateralmente.
+    Túnel sob o músculo e passagem da placa anterior de {{furos}} furos.
+    Redução por tração, com eixo e rotação conferidos na escopia.
+    Fixação com {{proximais}} parafuso(s) proximal(is) e {{distais}} distal(is).
+  pos: tipoia por conforto e movimento precoce de ombro e cotovelo
+  refs: [C62.7, R37]
+- id: periprotetica-umero
+  titulo: Fratura periprotética do úmero – placa
+  regiao: umero
+  lado: m
+  tags: [periprotética, wright e cofield, úmero, prótese de ombro]
+  diagnostico: fratura periprotética, com haste estável, do úmero
+  procedimento: osteossíntese de fratura periprotética do úmero
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - furos | Furos da placa | n | 8;10;12
+    - cerclagens | Cabos de cerclagem | n | 2;3;4
+    - aloenxerto | Aloenxerto estrutural | s
+  passos: |
+    Via deltopeitoral estendida, com os nervos axilar e radial identificados e protegidos.
+    Haste testada e estável. Foco limpo e reduzido com pinças.
+    Placa lateral de {{furos}} furos, com {{cerclagens}} cabo(s) e parafusos unicorticais ao redor da haste e bicorticais abaixo dela.{{#se aloenxerto}} Reforço com aloenxerto estrutural.{{/se}}
+    Escopia satisfatória, com o nervo radial livre da placa e dos cabos.
+  pos: tipoia por conforto, movimento passivo precoce e sem carga por 6 semanas
+  refs: [R38]
+- id: capitulo-umeral
+  titulo: Osteossíntese do capítulo umeral
+  regiao: cotovelo
+  lado: m
+  tags: [capítulo, tróclea, bryan-morrey, dubberley, úmero distal]
+  diagnostico: fratura desviada do capítulo do úmero no cotovelo
+  procedimento: redução aberta e osteossíntese do capítulo do úmero no cotovelo
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - troclea | Extensão para a tróclea | s | | | | Achados do caso
+    - parafusos | Parafusos sem cabeça | n | 2;3
+    - direcao | Direção dos parafusos | e | de posterior para anterior;de anterior para posterior, sepultados | de posterior para anterior
+  passos: |
+    Via lateral de Kocher, com abertura da cápsula à frente do ligamento colateral ulnar lateral.
+    Fragmento anterior do capítulo{{#se troclea}}, estendido à tróclea,{{/se}} reduzido com extensão do cotovelo e fixado com fios.
+    Fixação com {{parafusos}} parafuso(s) {{direcao}}.
+    Movimento livre, sem bloqueio e sem parafuso na articulação.
+  pos: tala por poucos dias e movimento ativo precoce, sem carga por 6 semanas
+  refs: [R39]
+- id: atc-fratura
+  titulo: Artroplastia total do cotovelo por fratura
+  regiao: cotovelo
+  lado: m
+  tags: [prótese, cotovelo, úmero distal, idoso]
+  diagnostico: fratura cominutiva do úmero distal, sem condição de osteossíntese, no cotovelo
+  procedimento: artroplastia total do cotovelo
+  anestesia: geral
+  posicao: em decúbito lateral
+  garrote: true
+  campos:
+    - umeral | Componente umeral | t
+    - ulnar | Componente ulnar | t
+  passos: |
+    Incisão posterior e nervo ulnar identificado e transposto. Acesso ao lado do tríceps, com a inserção preservada.
+    Fragmentos dos côndilos retirados. Comprimento e rotação do úmero definidos com as provas.
+    Úmero e ulna preparados. Componentes umeral {{umeral}} e ulnar {{ulnar}} cimentados e acoplados.
+    Movimento completo, sem impacto. Nervo ulnar sem tensão.
+  pos: tala em extensão por poucos dias, movimento ativo depois e limite permanente de carga no membro
+  refs: [R39]
+- id: coronoide-medial
+  titulo: Faceta anteromedial do coronoide
+  regiao: cotovelo
+  lado: m
+  tags: [coronoide, "o'driscoll", varo posteromedial, cotovelo]
+  diagnostico: fratura da faceta anteromedial do coronoide no cotovelo
+  procedimento: osteossíntese do coronoide e reparo ligamentar do cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - implante | Fixação | e | placa de apoio;parafusos;fios rosqueados | placa de apoio
+    - lateral | Reparo do ligamento lateral | s | | | | Achados do caso
+    - protecao | Proteção adicional | e | nenhuma;fixador externo articulado | nenhuma
+  passos: |
+    Acesso medial entre as cabeças do flexor ulnar do carpo, com o nervo ulnar solto e protegido.
+    Flexores levantados da ulna, com o ligamento medial preservado.
+    Fragmento reduzido e fixado com {{implante}}.
+    {{#se lateral}}Por via lateral, complexo ligamentar reinserido no epicôndilo com âncora.{{/se}}
+    Cotovelo concêntrico em todo o arco, sem abrir em varo.{{#se protecao != nenhuma}} Protegido com {{protecao}}.{{/se}}
+  pos: tala por 7 a 10 dias e movimento protegido depois, evitando apoio em varo por 6 semanas
+  refs: [R40]
+- id: fixador-interno-cotovelo
+  titulo: Estabilizador interno do cotovelo
+  regiao: cotovelo
+  lado: m
+  tags: [instabilidade, cotovelo, fixador interno, luxação]
+  diagnostico: instabilidade persistente após fratura-luxação do cotovelo
+  procedimento: estabilização interna temporária do cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  passos: |
+    Via lateral. Centro de rotação do úmero achado com o guia e marcado com fio.
+    Placa base fixada na ulna proximal e pino do eixo colocado no úmero.
+    Cotovelo reduzido com o úmero na vertical e o antebraço cruzado sobre o rosto, sem rotação.
+    Compressão da ulna contra o úmero e travamento das articulações do estabilizador.
+    Escopia com redução concêntrica em todo o arco. Ligamento lateral reparado.
+  pos: movimento ativo precoce e retirada programada do estabilizador
+  refs: [C62.12, R40]
+- id: monteggia
+  titulo: Fratura-luxação de Monteggia
+  regiao: antebraco
+  lado: m
+  tags: [monteggia, bado, ulna, cabeça do rádio]
+  diagnostico: fratura-luxação de Monteggia no antebraço
+  procedimento: osteossíntese da ulna e redução da cabeça do rádio no antebraço
+  anestesia: plexo
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - bado | Bado | e | I;II;III;IV
+    - furos | Furos da placa | n | 6;7;8;10
+    - radial | Cabeça do rádio | e | reduzida após fixar a ulna;exigiu redução aberta;fraturada, fixada;fraturada, substituída por prótese | | | Achados do caso
+    - ligamento | Reparo do ligamento lateral | s | | | | Achados do caso
+  passos: |
+    Lesão Bado {{bado}}. Via posterior entre extensor e flexor ulnar do carpo.
+    Ulna reduzida com comprimento e curvatura anatômicos e fixada com placa de {{furos}} furos.
+    Cabeça do rádio {{radial}}, alinhada ao capítulo em todas as posições.{{#se ligamento}} Ligamento lateral reparado.{{/se}}
+    Cotovelo estável e pronossupinação livre na escopia.
+  pos: tala por 7 a 10 dias e movimento ativo depois, com RX semanal no início para conferir a cabeça do rádio
+  alertas:
+    - { se: "radial = exigiu redução aberta", texto: "Cabeça que não reduz: antes de abrir, confira a redução da ulna. É a causa mais comum (Rockwood 10ª, cap. 41)." }
+  refs: [R41]
+- id: galeazzi
+  titulo: Fratura-luxação de Galeazzi
+  regiao: antebraco
+  lado: m
+  tags: [galeazzi, rádio, radioulnar distal]
+  diagnostico: fratura-luxação de Galeazzi no antebraço
+  procedimento: osteossíntese do rádio e tratamento da radioulnar distal no antebraço
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - furos | Furos da placa | n | 6;7;8
+    - arud | Radioulnar distal após a placa | e | estável;instável, fixada com fios em supinação;instável, fibrocartilagem reparada;irredutível, exigiu abertura | | | Achados do caso
+  passos: |
+    Via volar de Henry, com a artéria radial e o ramo superficial do nervo radial protegidos.
+    Rádio reduzido com o arco restaurado e fixado com placa de {{furos}} furos.
+    Radioulnar distal testada após a fixação: {{arud}}.
+    Escopia com rádio no comprimento e ulna alinhada.
+  pos: movimento precoce do cotovelo e rotação progressiva do antebraço a partir de 2 semanas
+  alertas:
+    - { se: "arud != estável", texto: "Radioulnar distal instável: ajuste o pós-op para imobilização em supinação e retirada dos fios, se usados, em 4 a 6 semanas." }
+  refs: [R42]
+- id: fasciotomia-antebraco
+  titulo: Fasciotomia do antebraço
+  regiao: antebraco
+  lado: m
+  tags: [síndrome compartimental, fasciotomia, volkmann]
+  diagnostico: síndrome compartimental aguda do antebraço
+  procedimento: fasciotomia do antebraço
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - musculo | Aspecto do músculo | e | viável, com contração;pálido, de viabilidade duvidosa;com áreas de necrose | | | Achados do caso
+    - dorsal | Abertura dorsal | s | | | | Achados do caso
+  passos: |
+    Incisão volar do cotovelo à palma, com o túnel do carpo aberto. Lacerto fibroso dividido.
+    Compartimento superficial aberto em toda a extensão. Flexor ulnar e feixe ulnar afastados para abrir também o profundo.
+    Nervo mediano visto em todo o trajeto, íntegro. Músculo {{musculo}}.
+    {{#se dorsal}}Compartimento dorsal e móvel abertos por incisão dorsal.{{senao}}Compartimento dorsal macio após a abertura volar.{{/se}}
+    Mão com boa perfusão ao final.
+  fechamento: Hemostasia. Pele deixada aberta, com o mediano coberto por retalho frouxo, curativo úmido e tala.
+  pos: elevação, reavaliação em centro cirúrgico em 48 horas e fechamento ou enxerto depois
+  refs: [C79.2, R17]
+- id: fasciotomia-mao
+  titulo: Fasciotomia da mão
+  regiao: mao
+  lado: f
+  tags: [síndrome compartimental, mão, interósseos]
+  diagnostico: síndrome compartimental aguda da mão
+  procedimento: fasciotomia da mão
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - dedos | Fasciotomia dos dedos | s | | | | Achados do caso
+  passos: |
+    Duas incisões dorsais, sobre o segundo e o quarto metacarpos. Interósseos e adutor liberados um a um.
+    Compartimentos tenar e hipotenar abertos por incisões nas bordas da palma. Túnel do carpo liberado.
+    {{#se dedos}}Dedos tensos, liberados por incisões mediolaterais.{{/se}}
+    Músculos soltos ao mover os dedos e perfusão digital presente.
+  fechamento: Hemostasia. Feridas deixadas abertas, curativo e tala em posição funcional.
+  pos: elevação, movimento precoce dos dedos e fechamento ou enxerto após ceder o edema
+  refs: [C79.3, R17]
+- id: placa-dorsal-radio-distal
+  titulo: Placa dorsal – rádio distal
+  regiao: punho
+  lado: m
+  tags: [rádio distal, dorsal, barton dorsal]
+  diagnostico: fratura do rádio distal com desvio dorsal no punho
+  procedimento: osteossíntese dorsal do rádio distal no punho
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - distais | Parafusos distais | n | 3;4;5;6
+    - proximais | Parafusos proximais | n | 2;3
+    - enxerto | Enxerto ósseo | s | | | | Achados do caso
+  passos: |
+    Incisão dorsal entre o terceiro e o quarto compartimentos. Extensor longo do polegar solto e protegido.
+    Compartimentos levantados sem abrir. Tubérculo de Lister aplainado.
+    Superfície articular reduzida sob visão e fixada com fios.{{#se enxerto}} Falha preenchida com enxerto.{{/se}}
+    Placa dorsal com {{distais}} parafuso(s) distal(is) e {{proximais}} proximal(is).
+    Escopia sem parafuso na articulação. Retináculo fechado, com o extensor longo do polegar sobre ele.
+  pos: tala por 2 semanas, movimento dos dedos desde o primeiro dia e do punho depois
+  refs: [R43]
+- id: perilunar
+  titulo: Luxação perilunar – redução e fixação
+  regiao: punho
+  lado: m
+  tags: [perilunar, semilunar, mayfield, escafossemilunar, carpo]
+  diagnostico: "{{tipo}} do punho"
+  procedimento: redução aberta e estabilização do carpo no punho
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tipo | Lesão | e | luxação perilunar;luxação do semilunar;fratura-luxação transescafoperilunar
+    - via | Via | e | dorsal;dorsal e volar | dorsal
+    - mediano | Nervo mediano descomprimido | s | | | | Achados do caso
+    - fios | Fios de Kirschner | n | 3;4;5
+  passos: |
+    {{#se via = dorsal}}Via dorsal, com a cápsula aberta em retalho.{{senao}}Via volar para reduzir o semilunar e reparar a cápsula. Via dorsal, com a cápsula aberta em retalho.{{/se}}{{#se mediano}} Túnel do carpo aberto e nervo mediano descomprimido.{{/se}}
+    Semilunar reduzido e carpo realinhado.
+    {{#se tipo = fratura-luxação transescafoperilunar}}Escafoide reduzido e fixado com parafuso sem cabeça.{{senao}}Ligamento escafossemilunar reinserido com âncora.{{/se}}
+    Carpo estabilizado com {{fios}} fio(s), entre escafoide, semilunar, capitato e piramidal.
+    Escopia com arcos do carpo contínuos e ângulo escafossemilunar corrigido.
+  pos: tala, depois gesso com o polegar incluído, com retirada dos fios em 8 a 12 semanas
+  refs: [R44, C74.43]
+- id: bennett-percutaneo
+  titulo: Fratura de Bennett – pinagem
+  regiao: mao
+  lado: f
+  tags: [bennett, polegar, primeiro metacarpo]
+  diagnostico: fratura de Bennett no polegar da mão
+  procedimento: redução fechada e pinagem percutânea do primeiro metacarpo da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - fios | Fios de Kirschner | n | 1;2;3
+  passos: |
+    Redução com tração, abdução, pronação e extensão do polegar, com pressão na base do metacarpo.
+    Fixação com {{fios}} fio(s) do metacarpo ao trapézio, mantendo a redução.
+    Escopia sem degrau articular e com a trapeziometacarpal reduzida.
+  fechamento: Fios dobrados fora da pele, curativo e tala com o polegar em abdução, interfalangiana livre.
+  pos: tala por 4 a 6 semanas, cuidado com os fios e retirada depois
+  refs: [C72.1, R45]
+- id: bennett-rolando-aberto
+  titulo: Bennett ou Rolando – redução aberta
+  regiao: mao
+  lado: f
+  tags: [bennett, rolando, polegar, wagner]
+  diagnostico: fratura de {{tipo}} no polegar da mão
+  procedimento: redução aberta e osteossíntese da base do primeiro metacarpo da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tipo | Fratura | e | Bennett;Rolando
+    - implante | Fixação | e | parafusos;miniplaca em T e parafusos;fios de Kirschner
+  passos: |
+    Via de Wagner, com os ramos sensitivos protegidos e a musculatura tenar levantada.
+    Articulação trapeziometacarpal aberta, preservando as partes moles dos fragmentos.
+    Superfície articular reduzida sob visão, presa com fio e fixada com {{implante}}.
+    Escopia com articulação congruente e polegar sem desvio.
+  pos: tala com o polegar em abdução e movimento conforme a estabilidade da fixação
+  refs: [C72.2, C72.4, R45]
+- id: colateral-ulnar-polegar
+  titulo: Reparo do colateral ulnar do polegar
+  regiao: mao
+  lado: f
+  tags: [stener, esquiador, gamekeeper, colateral ulnar, polegar]
+  diagnostico: lesão completa do ligamento colateral ulnar do polegar da mão
+  procedimento: reparo do ligamento colateral ulnar do polegar da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - stener | Lesão de Stener | s | | | | Achados do caso
+    - reparo | Reparo | e | âncora na base da falange;sutura direta | âncora na base da falange
+    - fio | Fio transarticular | s | | sim
+  passos: |
+    Incisão ulnar sobre a metacarpofalângica, com o nervo sensitivo protegido. Aponeurose do adutor aberta.
+    Ligamento identificado{{#se stener}}, dobrado sobre a aponeurose (lesão de Stener),{{/se}} e levado à inserção.
+    {{#se fio}}Articulação fixada com um fio de Kirschner em 20 a 30 graus de flexão.{{/se}}
+    Reparo com {{reparo}}. Articulação estável em valgo suave. Cápsula e aponeurose fechadas.
+  pos: tala com o polegar incluído, retirada do fio em 3 a 4 semanas e atividade plena em 6 a 8 semanas
+  refs: [C72.8, R45]
+- id: carpometacarpal
+  titulo: Luxação carpometacarpal – fixação
+  regiao: mao
+  lado: f
+  tags: [carpometacarpal, quarto e quinto metacarpos, hamato]
+  diagnostico: luxação carpometacarpal {{raios}} da mão
+  procedimento: redução e fixação carpometacarpal da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - raios | Raios | t | do quinto raio;do quarto e quinto raios
+    - reducao | Redução | e | fechada;aberta por via dorsal | | | Achados do caso
+    - fios | Fios de Kirschner | n | 2;3;4
+  passos: |
+    Redução {{reducao}}, com tração e pressão na base dos metacarpos.
+    Fixação com {{fios}} fio(s), pela articulação e para o metacarpo vizinho.
+    Escopia em perfil verdadeiro com bases reduzidas. Dedos sem desvio de rotação.
+  fechamento: Fios dobrados fora da pele, curativo e tala em posição intrínseca plus.
+  pos: elevação, movimento das interfalangianas e retirada dos fios em 4 a 6 semanas
+  refs: [R45]
+- id: falange-aberta
+  titulo: Osteossíntese de falange
+  regiao: mao
+  lado: f
+  tags: [falange, dedo, miniplaca, parafuso]
+  diagnostico: fratura desviada {{local}} da mão
+  procedimento: redução aberta e osteossíntese {{local}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - local | Falange e dedo | t | da falange proximal do dedo indicador;da falange proximal do dedo mínimo;da falange média do dedo anular
+    - via | Via | e | mediolateral;dorsal | mediolateral
+    - implante | Implantes | t | parafusos 1,5 mm;miniplaca 1,5 mm e parafusos;parafuso intramedular
+  passos: |
+    Via {{via}}, com {{#se via = dorsal}}o extensor aberto no meio{{senao}}o feixe protegido e a banda lateral afastada{{/se}}.
+    Fratura limpa com pouco descolamento, reduzida e presa com fios.
+    Fixação com {{implante}}.
+    Flexão passiva sem cruzamento dos dedos. Escopia satisfatória. {{#se via = dorsal}}Extensor{{senao}}Periósteo{{/se}} reparado sobre o implante.
+  pos: tala por poucos dias e movimento ativo precoce, com o dedo preso ao vizinho
+  refs: [R45, C72.18]
+- id: ifp-distrator
+  titulo: Fratura-luxação da IFP – fixador dinâmico
+  regiao: mao
+  lado: f
+  tags: [interfalangiana proximal, pilão, fixador dinâmico, suzuki, slade]
+  diagnostico: fratura-luxação da interfalangiana proximal {{dedo}} da mão
+  procedimento: tração dinâmica com fixador externo {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo
+    - terceiro | Terceiro fio de apoio | s
+  passos: |
+    Primeiro fio pelo centro de rotação da cabeça da falange proximal. Segundo fio na falange média distal, paralelo.
+    Fios dobrados e ligados em cada lado, mantendo a tração.{{#se terceiro}} Terceiro fio na falange média para controlar a subluxação.{{/se}}
+    Escopia dinâmica com articulação reduzida e movimento sem subluxar.
+  fechamento: Curativo nos pinos.
+  pos: movimento ativo imediato, cuidado com os pinos e retirada em 4 a 6 semanas
+  refs: [R45, C72.21]
+- id: hemi-hamato
+  titulo: Artroplastia hemi-hamato da IFP
+  regiao: mao
+  lado: f
+  tags: [hemi-hamato, interfalangiana proximal, enxerto osteocondral]
+  diagnostico: fratura-luxação dorsal, com perda da borda volar, da interfalangiana proximal {{dedo}} da mão
+  procedimento: artroplastia com enxerto osteocondral de hamato {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo
+    - parafusos | Parafusos | n | 2;3
+  passos: |
+    Via volar em zigue-zague, bainha aberta entre as polias A2 e A4. Colaterais soltos e articulação aberta como um livro.
+    Fragmentos volares retirados e defeito medido.
+    Enxerto retirado do dorso do hamato, um pouco maior que o defeito, e moldado para recriar a concavidade.
+    Enxerto fixado com {{parafusos}} parafuso(s). Articulação reduzida, estável e congruente na escopia.
+    Placa volar reparada nos colaterais.
+  pos: tala dorsal com bloqueio em 20 graus de flexão e movimento ativo precoce dentro do bloqueio
+  refs: [C72.19, R45]
+- id: dedo-martelo-osseo
+  titulo: Dedo em martelo ósseo – bloqueio com fios
+  regiao: mao
+  lado: f
+  tags: [martelo, mallet, falange distal, ishiguro]
+  diagnostico: dedo em martelo ósseo {{dedo}} da mão
+  procedimento: redução e fixação percutânea da falange distal {{dedo}} da mão
+  anestesia: local
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo;do polegar
+  passos: |
+    Interfalangiana distal em flexão e fio de bloqueio dorsal colocado na falange média, atrás do fragmento.
+    Falange distal estendida até reduzir o fragmento. Segundo fio atravessando a articulação em extensão.
+    Escopia com articulação congruente e sem subluxação volar.
+  fechamento: Fios cortados fora da pele, curativo e tala protetora.
+  pos: movimento livre da interfalangiana proximal e retirada dos fios em 4 a 6 semanas
+  refs: [R45]
+- id: metacarpofalangica-aberta
+  titulo: Luxação metacarpofalângica irredutível
+  regiao: mao
+  lado: f
+  tags: [kaplan, metacarpofalângica, luxação, placa volar]
+  diagnostico: luxação metacarpofalângica irredutível {{dedo}} da mão
+  procedimento: redução aberta da metacarpofalângica {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | e | do indicador;do mínimo;do polegar
+  passos: |
+    Via dorsal, com extensor e cápsula abertos em linha.
+    Placa volar presa sobre a cabeça do metacarpo, dividida no meio, com redução imediata.
+    Articulação estável em todo o arco, sem fratura osteocondral. Cápsula e extensor reparados.
+  pos: tala com bloqueio dorsal por 2 semanas, movimento guiado até 6 semanas e dedo preso ao vizinho até 12 semanas
+  refs: [R45, C72.12]
+- id: tendao-flexor
+  titulo: Reparo de tendão flexor
+  regiao: mao
+  lado: f
+  tags: [flexor, zona II, tendão, ferimento cortante]
+  diagnostico: lesão de tendão flexor, zona {{zona}}, {{dedo}} da mão
+  procedimento: tenorrafia de flexor {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo;do polegar
+    - zona | Zona | e | I;II;III;IV;V
+    - tendoes | Tendões lesados | e | flexor profundo;flexores profundo e superficial;flexor longo do polegar | | | Achados do caso
+    - fios | Passadas do núcleo | e | 4;6;8 | 6
+    - nervo | Nervo digital | e | íntegro;lesado, reparado | | | Achados do caso
+  passos: |
+    Ferida ampliada em zigue-zague, com os feixes identificados. Bainha aberta com A2 e A4 preservadas.
+    Lesão: {{tendoes}}. Cotos trazidos e presos com agulha.
+    {{#se zona = I}}Tendão reinserido na falange distal.{{senao}}Núcleo com {{fios}} passadas de fio 4-0 e sutura contínua ao redor.{{/se}}
+    Tendão desliza sob as polias, sem folga e sem prender. Nervo digital {{nervo}}.
+  pos: tala dorsal de bloqueio e reabilitação protegida com terapia da mão desde os primeiros dias
+  refs: [C71.1, C71.7]
+- id: tendao-extensor
+  titulo: Reparo de tendão extensor
+  regiao: mao
+  lado: f
+  tags: [extensor, tendão, ferimento cortante]
+  diagnostico: lesão de tendão extensor, zona {{zona}}, {{dedo}} da mão
+  procedimento: tenorrafia de extensor {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo;do polegar
+    - zona | Zona | e | I;II;III;IV;V;VI;VII;VIII
+    - articular | Ferida articular | s | | | | Achados do caso
+  passos: |
+    Ferida ampliada e limpa, com os cotos identificados.{{#se articular}} Articulação aberta, lavada, e cápsula fechada.{{/se}}
+    Tendão suturado com fio não absorvível, sem encurtar.
+    Dedo em extensão completa pelo efeito de tenodese e sem perda da flexão passiva.
+  pos: tala com o punho e os dedos em extensão conforme a zona e terapia da mão
+  alertas:
+    - { se: "zona = V", texto: "Zona V: pense em mordida humana. Se for o caso, lave a articulação e não feche a ferida de imediato." }
+  refs: ["Campbell's Operative Orthopaedics, 15ª ed. (2026), cap. 71"]
+- id: nervo-periferico
+  titulo: Neurorrafia
+  regiao: mao
+  tags: [nervo, digital, mediano, ulnar, sutura, ferimento]
+  diagnostico: lesão completa do nervo {{nervo}}
+  procedimento: neurorrafia do nervo {{nervo}}
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - nervo | Nervo e lado | t | digital radial do indicador direito;digital ulnar do polegar esquerdo;mediano no punho direito;ulnar no punho esquerdo
+    - tecnica | Técnica | e | sutura epineural;enxerto de nervo;conduto | sutura epineural
+    - falha | Falha entre os cotos | n | 0;5;10;20 | | mm
+  passos: |
+    Nervo isolado em área sadia acima e abaixo da lesão. Tendões e osso tratados antes.
+    Cotos aparados até ver fascículos normais, com falha de {{falha}} mm.
+    Com magnificação, fascículos alinhados pelos vasos do epineuro. Reparo por {{tecnica}} com fio de náilon 8-0 ou mais fino.
+    Sem tensão ao mover suavemente as articulações.
+  pos: tala em posição sem tensão por cerca de 3 semanas, depois mobilização e reeducação sensitiva
+  alertas:
+    - { se: "falha > 10", texto: "Falha grande: evite sutura sob tensão e considere enxerto (Campbell 15ª, caps. 67 e 73)." }
+  refs: [C67.1, C73.4]
+- id: regularizacao-dedo
+  titulo: Regularização de amputação de dedo
+  regiao: mao
+  lado: f
+  tags: [amputação, dedo, coto, ponta do dedo]
+  diagnostico: amputação traumática, {{nivel}}, {{dedo}} da mão
+  procedimento: desbridamento e regularização do coto {{dedo}} da mão
+  anestesia: local
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | e | do indicador;do dedo médio;do anular;do mínimo;do polegar
+    - nivel | Nível | e | na falange distal;na falange média;na falange proximal
+    - cobertura | Cobertura | e | fechamento direto;retalho em V-Y | fechamento direto
+  passos: |
+    Tecido sem vida retirado. Osso encurtado só o necessário e arredondado.
+    Nervos digitais tracionados e cortados longe da cicatriz. Artérias ligadas.
+    Flexor e extensor não suturados entre si.
+    Cobertura por {{cobertura}}, sem tensão e com boa perfusão.
+  fechamento: Lavagem com SF 0,9%, hemostasia após soltar o garrote e curativo.
+  pos: elevação, movimento precoce das articulações livres e dessensibilização do coto
+  refs: ["Campbell's Operative Orthopaedics, 15ª ed. (2026), cap. 21", C21.2]
+- id: triceps-distal
+  titulo: Reinserção do tríceps distal
+  regiao: cotovelo
+  lado: m
+  tags: [tríceps, tendão, olécrano]
+  diagnostico: ruptura do tríceps distal no cotovelo
+  procedimento: reinserção do tríceps distal no cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - ancoras | Âncoras | n | 2;3
+  passos: |
+    Incisão posterior sobre o olécrano. Tendão solto, com as bordas aparadas e a inserção cruentizada.
+    Sutura de Krackow no tendão e túneis paralelos no olécrano.
+    Segunda fileira com {{ancoras}} âncora(s) na borda proximal da inserção.
+    Cotovelo em extensão, fios transósseos amarrados primeiro e depois os das âncoras.
+    Reparo firme em todo o arco.
+  pos: tala com pouca flexão no início, ganho gradual de movimento e sem extensão contra resistência por 6 semanas
+  refs: [C53.34]

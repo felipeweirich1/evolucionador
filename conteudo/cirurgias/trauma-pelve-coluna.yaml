@@ -1,0 +1,395 @@
+- id: pinca-pelvica
+  titulo: Pinça pélvica posterior (C-clamp)
+  regiao: pelve
+  tags: [pelve, instabilidade, choque, ganz, c-clamp]
+  diagnostico: lesão instável do anel pélvico com instabilidade hemodinâmica
+  procedimento: estabilização pélvica de emergência com pinça posterior
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - reducao | Diástase após compressão | e | fechada;parcialmente reduzida | | | Achados do caso
+    - associado | Procedimento associado | e | nenhum;tamponamento pré-peritoneal;laparotomia pela cirurgia geral | | | Achados do caso
+  passos: |
+    Entrada marcada na linha entre as espinhas ilíacas, 3 a 4 dedos à frente da posterior, longe dos vasos glúteos e do ciático.
+    Pinos apoiados no ilíaco e firmados com martelo cerca de 1 cm no osso.
+    Tração do membro para corrigir a subida da hemipelve e compressão gradual da pinça.
+    Diástase {{reducao}} na escopia. Barra girada para liberar o abdome.{{#se associado != nenhum}} Associado {{associado}}.{{/se}}
+  fechamento: Curativo nos pinos.
+  pos: terapia intensiva, arteriografia se mantiver sangramento e troca por fixação definitiva em até 5 dias
+  alertas:
+    - { se: "associado = nenhum", texto: "Se o choque persistir após estabilizar a pelve, indique arteriografia ou tamponamento pré-peritoneal (Campbell 15ª, cap. 61). Fratura do ilíaco junto à sacroilíaca contraindica a pinça." }
+  refs: [C61.6, R50]
+- id: infix-pelve
+  titulo: Fixador interno anterior da pelve (INFIX)
+  regiao: pelve
+  tags: [infix, pelve, anel anterior, ramos]
+  diagnostico: lesão instável do anel pélvico
+  procedimento: fixação interna subcutânea anterior da pelve
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - parafusos | Parafusos (diâmetro x comprimento) | t | 7 x 80 mm;8 x 90 mm
+    - posterior | Fixação posterior associada | s
+  passos: |
+    Incisões sobre as espinhas ilíacas anteroinferiores, com o nervo cutâneo lateral da coxa protegido.
+    Corredor supra-acetabular achado na incidência em gota e parafusos de {{parafusos}} colocados dos dois lados, com a cabeça acima da fáscia.
+    Barra moldada passada no subcutâneo, sem comprimir a fáscia. Pelve reduzida e sistema travado.
+    Pontas da barra cortadas curtas. Pulsos femorais presentes.{{#se posterior}} Fixação posterior feita no mesmo tempo.{{/se}}
+  pos: carga conforme a lesão posterior e retirada do implante em 3 a 6 meses
+  refs: [C61.7, R50]
+- id: placa-sacroiliaca
+  titulo: Placa anterior – articulação sacroilíaca
+  regiao: pelve
+  lado: f
+  tags: [sacroilíaca, pelve, placa]
+  diagnostico: luxação sacroilíaca
+  procedimento: redução aberta e fixação anterior da articulação sacroilíaca
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - placas | Placas | n | 1;2
+    - parafuso | Parafuso iliossacral associado | s
+  passos: |
+    Janela lateral do ilioinguinal, com o ilíaco descolado até a sacroilíaca. Raiz de L5 protegida sobre a asa do sacro.
+    Hemipelve reduzida com tração e pinça na crista. Cartilagem preservada.
+    Fixação com {{placas}} placa(s) entre a asa do sacro e o ilíaco.{{#se parafuso}} Associado parafuso iliossacral percutâneo.{{/se}}
+    Escopia em AP, inlet e outlet com articulação reduzida.
+  fechamento: Lavagem, hemostasia, dreno na fossa ilíaca, parede abdominal reinserida e fechamento por planos.
+  pos: toque do pé ao solo, carga progressiva entre 6 e 12 semanas e profilaxia de trombose
+  refs: [C61.11, R50]
+- id: crescente-iliaco
+  titulo: Fratura em crescente do ilíaco
+  regiao: pelve
+  lado: f
+  tags: [crescente, sacroilíaca, compressão lateral, pelve]
+  diagnostico: fratura em crescente do ilíaco com luxação sacroilíaca
+  procedimento: osteossíntese do ilíaco e redução sacroilíaca
+  anestesia: geral
+  posicao: em decúbito ventral
+  campos:
+    - implantes | Implantes | t | placa de reconstrução 3,5 mm e parafusos de tração
+    - parafuso | Parafuso iliossacral associado | s
+  passos: |
+    Via posterior ao lado da espinha ilíaca, com o glúteo levantado e os vasos glúteos protegidos na incisura.
+    Foco limpo e fragmento instável reduzido ao crescente com pinças. Sacroilíaca conferida pela incisura.
+    Fixação com {{implantes}}.{{#se parafuso}} Associado parafuso iliossacral percutâneo.{{/se}}
+    Escopia em AP, inlet e outlet satisfatória.
+  pos: toque do pé ao solo por 6 a 12 semanas e profilaxia de trombose
+  refs: [R50]
+- id: sacro-posterior
+  titulo: Fratura do sacro – fixação posterior
+  regiao: pelve
+  tags: [sacro, denis, espinopélvica, cisalhamento vertical]
+  diagnostico: fratura instável do sacro
+  procedimento: "redução aberta e fixação posterior do sacro"
+  anestesia: geral
+  posicao: em decúbito ventral
+  campos:
+    - fixacao | Fixação | e | parafusos iliossacrais;placa posterior;fixação espinopélvica triangular
+    - raizes | Raízes sacrais descomprimidas | s | | | | Achados do caso
+  passos: |
+    Via posterior, com pouco descolamento dos retalhos. Fratura e forames expostos.
+    {{#se raizes}}Fragmentos retirados dos forames, com raízes livres.{{/se}}
+    Redução com tração e pinças, sem comprimir demais os forames.
+    Fixação com {{fixacao}}. Escopia em AP, inlet, outlet e perfil sem invasão de canal ou forame.
+  pos: carga conforme a estabilidade, cuidado com a pele e profilaxia de trombose
+  alertas:
+    - { se: "raizes", texto: "Registre força, sensibilidade perineal e esfíncteres antes e depois da cirurgia." }
+  refs: [R50, C61.9]
+- id: acetabulo-anterior
+  titulo: Acetábulo – via intrapélvica anterior
+  regiao: pelve
+  lado: m
+  tags: [acetábulo, stoppa, coluna anterior, lâmina quadrilátera, judet, letournel]
+  diagnostico: fratura do acetábulo, {{tipo}}, no quadril
+  procedimento: redução aberta e osteossíntese do acetábulo por via intrapélvica no quadril
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - tipo | Tipo | e | coluna anterior;parede anterior;coluna anterior e hemitransversa posterior;duas colunas;transversa
+    - janela | Janela lateral associada | s
+    - implantes | Implantes | t | placa suprapectínea 3,5 mm;placa suprapectínea e placa infrapectínea 3,5 mm
+    - corona | Corona mortis ligada | s | | sim
+  passos: |
+    Incisão transversa acima do púbis, reto aberto na linha média, sem abrir o peritônio. Bexiga protegida.
+    Descolamento pelo ramo superior até a linha pectínea.{{#se corona}} Corona mortis ligada.{{/se}} Vasos ilíacos e feixe obturatório protegidos.
+    {{#se janela}}Janela lateral aberta para o ilíaco e a parte alta da coluna.{{/se}}
+    Cabeça centrada com tração. Coluna e lâmina quadrilátera reduzidas e fixadas com {{implantes}}.
+    Escopia em AP, alar e obturatriz com articulação congruente e livre de parafusos.
+  fechamento: Lavagem, hemostasia, bexiga íntegra, dreno no espaço retropúbico e fechamento por planos.
+  pos: toque do pé ao solo por 8 a 12 semanas e profilaxia de trombose
+  refs: [C61.1, R51]
+- id: acetabulo-ilioinguinal
+  titulo: Acetábulo – via ilioinguinal
+  regiao: pelve
+  lado: m
+  tags: [acetábulo, ilioinguinal, duas colunas, judet, letournel]
+  diagnostico: fratura do acetábulo, {{tipo}}, no quadril
+  procedimento: redução aberta e osteossíntese do acetábulo por via ilioinguinal no quadril
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - tipo | Tipo | e | duas colunas;coluna anterior;coluna anterior e hemitransversa posterior
+    - implantes | Implantes | t | placa 3,5 mm na linha pectínea e parafusos de tração
+  passos: |
+    Incisão da crista ilíaca ao púbis. Janelas lateral, média e medial abertas, com nervo femoral, vasos e funículo protegidos.
+    Coluna anterior reduzida primeiro, da crista para a articulação, e fixada com placa sem prender a coluna posterior.
+    Coluna posterior reduzida com pinça pela lâmina quadrilátera e fixada com parafusos de tração.
+    Fixação final com {{implantes}}. Escopia em AP, alar e obturatriz satisfatória.
+  fechamento: Lavagem, hemostasia, drenos, canal inguinal reconstruído e fechamento por planos.
+  pos: toque do pé ao solo por 8 a 12 semanas e profilaxia de trombose
+  refs: [R51]
+- id: acetabulo-coluna-posterior
+  titulo: Acetábulo – coluna posterior ou transversa
+  regiao: pelve
+  lado: m
+  tags: [acetábulo, coluna posterior, transversa, kocher-langenbeck]
+  diagnostico: fratura do acetábulo, {{tipo}}, no quadril
+  procedimento: redução aberta e osteossíntese do acetábulo por via posterior no quadril
+  anestesia: geral
+  posicao: em decúbito {{decubito}}
+  campos:
+    - decubito | Decúbito | e | ventral;lateral | ventral
+    - tipo | Tipo | e | coluna posterior;coluna e parede posteriores;transversa;transversa e parede posterior;em T
+    - implantes | Implantes | t | placa de reconstrução 3,5 mm e parafuso de tração;duas placas de reconstrução 3,5 mm
+  passos: |
+    Via de Kocher-Langenbeck, com joelho fletido e quadril estendido. Ciático identificado e protegido.
+    Foco limpo, vasos glúteos superiores livres e fragmentos articulares retirados sob tração.
+    Coluna reduzida com pinça e pino no ísquio para corrigir a rotação. Redução palpada na lâmina quadrilátera.
+    Fixação com {{implantes}}. Escopia em AP, alar e obturatriz satisfatória. Ciático íntegro.
+  fechamento: Lavagem, músculo sem vida retirado, hemostasia, rotadores reinseridos, dreno e fechamento por planos.
+  pos: toque do pé ao solo por 8 a 12 semanas, profilaxia de trombose e avaliar profilaxia de ossificação heterotópica
+  refs: [R51]
+- id: atq-acetabulo-agudo
+  titulo: Fratura do acetábulo – fixação e prótese no mesmo tempo
+  regiao: quadril
+  lado: m
+  tags: [acetábulo, idoso, artroplastia aguda, atq]
+  diagnostico: fratura do acetábulo com lesão articular irreparável no quadril
+  procedimento: osteossíntese do acetábulo e artroplastia total do quadril
+  anestesia: geral
+  posicao: em decúbito {{decubito}}
+  campos:
+    - decubito | Decúbito | e | lateral;dorsal | lateral
+    - via | Via | e | posterior;anterior | posterior
+    - placa | Fixação do acetábulo | t | placa de reconstrução 3,5 mm;duas placas de reconstrução 3,5 mm
+    - copa | Copa | t
+    - haste | Haste femoral | t
+    - cabeca | Cabeça | t | 32 mm;36 mm;dupla mobilidade
+  passos: |
+    Via {{via}}, com proteção neurovascular. Colo cortado e cabeça guardada para enxerto.
+    Colunas estabilizadas com {{placa}}. Falha preenchida com enxerto da cabeça.
+    Acetábulo fresado sem medializar. Copa {{copa}} firme, com parafusos.
+    Fêmur preparado e haste {{haste}} implantada, com cabeça {{cabeca}}.
+    Quadril estável, com comprimento equilibrado.
+  pos: carga protegida por 6 semanas, cuidados para evitar luxação e profilaxia de trombose
+  refs: [C61.2, C61.3, R51]
+- id: cabeca-femur
+  titulo: Osteossíntese da cabeça do fêmur (Pipkin)
+  regiao: quadril
+  lado: m
+  tags: [pipkin, cabeça femoral, luxação do quadril]
+  diagnostico: fratura da cabeça do fêmur, Pipkin {{pipkin}}, no quadril
+  procedimento: tratamento cirúrgico da cabeça do fêmur no quadril
+  anestesia: geral
+  posicao: em decúbito {{decubito}}
+  campos:
+    - pipkin | Pipkin | e | I;II;III;IV
+    - via | Via | e | anterior de Smith-Petersen;luxação cirúrgica com osteotomia do trocanter | anterior de Smith-Petersen
+    - decubito | Decúbito | e | dorsal;lateral | dorsal
+    - fragmento | Fragmento | e | fixado com parafusos sepultados;ressecado, abaixo da fóvea e sem condição de fixação
+  passos: |
+    Via {{via}}, preservando os vasos da cabeça.
+    Cabeça exposta, articulação lavada e corpos livres retirados.
+    Fragmento {{fragmento}}. Superfície lisa, sem implante saliente.
+    Quadril reduzido, congruente e estável. Cápsula reparada.
+  pos: toque do pé ao solo por 6 a 8 semanas e acompanhamento do risco de osteonecrose
+  alertas:
+    - { se: "pipkin = III", texto: "Pipkin III tem fratura do colo: fixe o colo primeiro ou considere artroplastia conforme idade e qualidade óssea (Rockwood 10ª, cap. 52)." }
+    - { se: "pipkin = IV", texto: "Pipkin IV tem fratura do acetábulo: trate também a parede posterior e escolha a via por ela (Rockwood 10ª, cap. 52)." }
+  refs: [R52]
+- id: colo-femur-aberto
+  titulo: Colo do fêmur – redução aberta e fixação
+  regiao: quadril
+  lado: m
+  tags: [colo do fêmur, jovem, smith-petersen, pauwels, garden]
+  diagnostico: fratura desviada do colo do fêmur no quadril
+  procedimento: redução aberta e osteossíntese do colo do fêmur no quadril
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - fixacao | Fixação | e | três parafusos canulados;parafuso deslizante com placa e parafuso antirrotatório;sistema de colo com placa
+    - placa | Placa medial de apoio | s | | | | Achados do caso
+  passos: |
+    Via de Smith-Petersen e cápsula aberta em T, sem estender para trás do colo.
+    Diáfise controlada com pino e cabeça com dois fios. Fratura reduzida sob visão e presa com fios.
+    {{#se placa}}Placa pequena de apoio na borda inferomedial do colo.{{/se}}
+    Por acesso lateral, fixação com {{fixacao}}.
+    Escopia em duas incidências com redução anatômica e nenhum implante na articulação. Cápsula fechada frouxa.
+  pos: toque do pé ao solo por 8 a 12 semanas e RX seriado pelo risco de osteonecrose e pseudartrose
+  refs: [C60.2, R53]
+- id: odontoide-anterior
+  titulo: Parafuso anterior do odontoide
+  regiao: coluna-cervical
+  tags: [odontoide, C2, anderson, d'alonzo, áxis]
+  diagnostico: fratura do odontoide tipo II
+  procedimento: osteossíntese anterior do odontoide com parafuso
+  anestesia: geral
+  posicao: em decúbito dorsal, com a cabeça fixa e redução conferida na escopia
+  campos:
+    - parafusos | Parafusos | n | 1;2
+  passos: |
+    Via anterolateral cervical baixa, com carótida lateral e esôfago e traqueia mediais.
+    Ponto de entrada na borda anteroinferior de C2, com escopia em dois planos.
+    Fio-guia até a ponta do odontoide, com a fratura reduzida. Fixação com {{parafusos}} parafuso(s) de tração.
+    Fratura comprimida e estável, sem invasão do canal.
+  pos: colar cervical por 6 a 12 semanas e TC de controle
+  alertas:
+    - { se: "parafusos", texto: "Não use se o traço vai de anteroinferior para posterossuperior, se não reduz ou se há osteoporose importante: prefira C1–C2 posterior (Rockwood 10ª, cap. 48)." }
+  refs: [R48]
+- id: artrodese-c1c2
+  titulo: Artrodese posterior C1–C2
+  regiao: coluna-cervical
+  tags: [atlantoaxial, C1, C2, odontoide, harms]
+  diagnostico: instabilidade atlantoaxial traumática
+  procedimento: artrodese posterior C1–C2
+  anestesia: geral
+  posicao: em decúbito ventral, com a cabeça fixa em suporte de crânio
+  campos:
+    - c2 | Parafusos em C2 | e | no istmo;no pedículo;translaminares
+    - enxerto | Enxerto | e | crista ilíaca;enxerto homólogo | crista ilíaca
+    - monitor | Monitorização neurofisiológica | s
+  passos: |
+    Via posterior na linha média, sem passar de 1,5 cm para os lados no arco de C1, pela artéria vertebral.
+    Parafusos de C2 {{c2}} e parafusos nas massas laterais de C1, sob escopia.
+    Barras conectadas, C1–C2 reduzido e sistema travado.
+    Superfícies cruentizadas e enxerto de {{enxerto}} colocado.{{#se monitor}} Potenciais estáveis durante todo o procedimento.{{/se}}
+    Escopia final com bom alinhamento.
+  pos: colar cervical, mobilização precoce e exame neurológico seriado
+  refs: [R48]
+- id: cervical-posterior
+  titulo: Fixação cervical posterior – massas laterais
+  regiao: coluna-cervical
+  tags: [cervical, massa lateral, facetas, luxação, subaxial]
+  diagnostico: fratura-luxação cervical {{nivel}}
+  procedimento: fixação e artrodese cervical posterior {{nivel}}
+  anestesia: geral
+  posicao: em decúbito ventral, com a cabeça fixa em suporte de crânio
+  campos:
+    - nivel | Níveis | t | C4–C6;C5–C6;C5–C7;C6–T1
+    - facetas | Facetas | e | alinhadas;encarceradas, reduzidas sob visão | | | Achados do caso
+    - laminectomia | Laminectomia | s | | | | Achados do caso
+    - monitor | Monitorização neurofisiológica | s
+  passos: |
+    Via posterior na linha média, nível confirmado na escopia. Massas laterais expostas.
+    Facetas {{facetas}}.
+    Parafusos nas massas laterais, para fora e para cima, paralelos às facetas.{{#se laminectomia}} Laminectomia com medula livre.{{/se}}
+    Barras travadas, facetas cruentizadas e enxerto colocado.{{#se monitor}} Potenciais estáveis durante todo o procedimento.{{/se}}
+    Escopia final com bom alinhamento.
+  pos: colar cervical, mobilização precoce e exame neurológico seriado
+  alertas:
+    - { se: "facetas = encarceradas, reduzidas sob visão", texto: "Confirme na RM se há hérnia de disco antes de reduzir pela via posterior." }
+  refs: [C39.9, R48]
+- id: corpectomia-cervical
+  titulo: Corpectomia cervical por fratura
+  regiao: coluna-cervical
+  tags: [cervical, explosão, corpectomia, gota de lágrima]
+  diagnostico: fratura {{nivel}} com compressão do canal
+  procedimento: corpectomia e artrodese cervical anterior {{nivel}}
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - nivel | Vértebra | e | de C3;de C4;de C5;de C6;de C7
+    - apoio | Apoio anterior | e | gaiola com enxerto;enxerto de crista ilíaca;enxerto de fíbula
+    - monitor | Monitorização neurofisiológica | s
+  passos: |
+    Via de Smith-Robinson, nível confirmado na escopia.
+    Discos acima e abaixo retirados. Corpo ressecado sem passar das articulações uncovertebrais, com o canal livre.
+    Platôs preparados até sangramento puntiforme. Altura refeita com {{apoio}}.
+    Placa anterior com parafusos.{{#se monitor}} Potenciais estáveis durante todo o procedimento.{{/se}}
+    Escopia satisfatória. Esôfago íntegro.
+  pos: colar cervical, atenção a hematoma, voz e deglutição nas primeiras 24 horas
+  refs: [R48]
+- id: halo-colete
+  titulo: Halo-colete
+  regiao: coluna-cervical
+  tags: [halo, colete, cervical, C1, C2]
+  diagnostico: lesão cervical instável
+  procedimento: aplicação de halo-colete
+  anestesia: local
+  posicao: em decúbito dorsal, com a cervical alinhada
+  antibiotico: não indicado
+  campos:
+    - pinos | Pinos | n | 4;6;8
+    - torque | Torque | n | 6;8 | | lb-pol
+  passos: |
+    Anel posicionado abaixo do maior diâmetro do crânio, acima das orelhas e sobrancelhas.
+    Pinos anteriores no terço lateral do supercílio, com os olhos fechados. Posteriores em posição oposta.
+    Colocados {{pinos}} pinos, apertados em pares cruzados até {{torque}} lb-pol e travados.
+    Colete e hastes montados. RX com alinhamento mantido e exame neurológico sem mudança.
+  fechamento: Curativo nos pinos.
+  pos: reaperto em 24 a 48 horas, cuidado diário com os pinos e RX semanal no início
+  refs: [C39.1, R48]
+- id: pedicular-percutanea
+  titulo: Fixação pedicular percutânea toracolombar
+  regiao: coluna
+  tags: [toracolombar, percutânea, pedicular, chance, explosão]
+  diagnostico: fratura {{vertebra}}, sem déficit neurológico
+  procedimento: fixação pedicular percutânea {{nivel}}
+  anestesia: geral
+  posicao: em decúbito ventral, com coxins para lordose
+  campos:
+    - vertebra | Vértebra fraturada | t | de T12;de L1;de L2
+    - nivel | Níveis fixados | t | T11–L1;T12–L2;L1–L3
+    - parafusos | Nº de parafusos | n | 4;6;8
+  passos: |
+    Pedículos marcados na escopia em AP e perfil.
+    Agulha entre a borda lateral do pedículo e o corpo, sem passar da parede medial, com fio-guia em cada nível.
+    Colocados {{parafusos}} parafusos canulados. Barras passadas sob a fáscia e travadas, com a altura e a cifose corrigidas.
+    Escopia final com implantes bem posicionados.
+  pos: sentar e andar no primeiro dia, exame neurológico seriado e RX em pé antes da alta
+  refs: [C43.1, R49]
+- id: descompressao-toracolombar
+  titulo: Descompressão e fixação toracolombar
+  regiao: coluna
+  tags: [toracolombar, explosão, laminectomia, déficit]
+  diagnostico: fratura {{vertebra}} com compressão do canal
+  procedimento: descompressão e fixação posterior {{nivel}}
+  anestesia: geral
+  posicao: em decúbito ventral, com abdome livre
+  campos:
+    - vertebra | Vértebra fraturada | t | de T12;de L1;de L2
+    - nivel | Níveis fixados | t | T11–L1;T11–L2;T12–L2;L1–L3
+    - dura | Dura-máter | e | íntegra;com lesão, reparada | | | Achados do caso
+    - monitor | Monitorização neurofisiológica | s
+  passos: |
+    Via posterior na linha média, nível confirmado na escopia. Parafusos pediculares colocados.
+    Laminectomia com broca ao longo das lâminas, retirada em bloco. Ligamento amarelo ressecado.
+    Canal livre após redução ou impacção do fragmento posterior. Dura {{dura}}.
+    Barras travadas com alinhamento corrigido e enxerto posterolateral.{{#se monitor}} Potenciais estáveis durante todo o procedimento.{{/se}}
+    Escopia final satisfatória.
+  fechamento: Lavagem, hemostasia, dreno e fechamento por planos.
+  pos: exame neurológico seriado, mobilização precoce e retirada do dreno conforme débito
+  alertas:
+    - { se: "dura = com lesão, reparada", texto: "Lesão dural: ajuste repouso, dreno sem vácuo forte e vigilância de fístula liquórica." }
+  refs: [R49]
+- id: fixacao-costelas
+  titulo: Fixação de costelas
+  regiao: torax
+  lado: m
+  tags: [costela, tórax instável, retalho costal]
+  diagnostico: "{{tipo}} no hemitórax"
+  procedimento: osteossíntese de costelas no hemitórax
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - tipo | Lesão | e | tórax instável;fraturas múltiplas e desviadas de costelas
+    - costelas | Costelas fixadas | t | 4ª a 7ª;5ª a 8ª
+    - dreno | Dreno de tórax | s | | sim
+  passos: |
+    Incisão sobre as fraturas, com o músculo afastado no sentido das fibras.
+    Cavidade pleural lavada e coágulos aspirados.
+    Costelas {{costelas}} reduzidas e fixadas com placas moldadas e parafusos bicorticais, com o feixe intercostal protegido.
+    Parede estável e pulmão expandindo.{{#se dreno}} Dreno de tórax em selo d'água.{{/se}}
+  pos: analgesia multimodal, fisioterapia respiratória precoce e RX de tórax de controle
+  refs: [R46]

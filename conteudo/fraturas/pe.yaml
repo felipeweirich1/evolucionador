@@ -28,7 +28,7 @@
   plano_cirurgico: Redução da luxação com urgência, tala, TC e programação de fixação por dupla via.
   porque: O tálus é quase todo coberto por cartilagem e recebe pouco sangue. Quanto mais articulações luxadas, maior o risco de necrose. Desvio pequeno do colo já muda a posição do pé.
   cuidados: [Dor lateral após entorse com RX normal - pensar em processo lateral, Orientar sobre necrose avascular]
-  cirurgias: [talus-colo]
+  cirurgias: [talus-colo, talus-corpo, talus-processo-lateral, luxacao-subtalar]
   alertas:
     - { se: "luxacao != congruentes", texto: "Luxação associada: reduzir com urgência (Rockwood 10ª, cap. 66)." }
   refs: [R66, C93.8]
@@ -67,7 +67,7 @@
   plano_cirurgico: Elevação, tala, TC e cirurgia quando as rugas da pele voltarem.
   porque: A cirurgia restaura altura, largura e faceta posterior, mas a ferida lateral complica com facilidade. O ganho depende tanto do paciente quanto da fratura. No tabagista pesado, diabético descompensado ou vascular, o risco costuma superar o benefício.
   cuidados: ["Queda de altura - examinar coluna lombar, quadris e o outro calcâneo", Vigiar síndrome compartimental do pé]
-  cirurgias: [calcaneo-lateral, calcaneo-seio-tarso]
+  cirurgias: [calcaneo-lateral, calcaneo-seio-tarso, calcaneo-percutaneo]
   alertas:
     - { se: "pele = pele em sofrimento posterior", texto: "Pele posterior em sofrimento: urgência, reduzir o fragmento em língua." }
     - { se: "bohler < 20", texto: "Böhler abaixo de 20 graus: perda de altura da faceta posterior." }
@@ -106,6 +106,7 @@
   plano_cirurgico: Tala, elevação, TC e programação de fixação.
   porque: A coluna medial precisa de comprimento e a talonavicular precisa ser congruente para o pé girar. Encurtar um lado muda a forma do pé inteiro.
   cuidados: [Procurar lesão de Lisfranc associada, Dor crônica no navicular do atleta - pensar em fratura por estresse]
+  cirurgias: [navicular, cuboide]
   refs: [R68]
 - id: ps-lisfranc
   titulo: Lesão de Lisfranc
@@ -142,7 +143,7 @@
   retorno: 7 a 14 dias com RX em carga
   porque: O segundo metatarso é a chave do arco e o ligamento de Lisfranc o prende ao cuneiforme medial. Um milímetro ou dois já deixam o arco ceder e causam artrose. No RX sem carga a lesão pode parecer normal.
   cuidados: [Equimose plantar é muito sugestiva, Vigiar compartimentos do pé]
-  cirurgias: [lisfranc]
+  cirurgias: [lisfranc, artrodese-lisfranc, fasciotomia-pe]
   alertas:
     - { se: "diastase >= 2", texto: "Diástase de 2 mm ou mais: suspeitar de lesão instável (Rockwood 10ª, cap. 68)." }
     - { se: "equimose = presente", texto: "Equimose plantar: tratar como Lisfranc até RX com carga ou TC." }
@@ -176,6 +177,7 @@
   plano_cirurgico: Tala, elevação e programação de fixação com fios ou placa.
   porque: As cabeças precisam ficar na mesma altura para dividir a carga. Desvio para cima ou para baixo cria dor na planta. O primeiro raio carrega mais e tolera menos.
   cuidados: [Fratura da base do segundo - procurar Lisfranc]
+  cirurgias: [metatarsos, fasciotomia-pe]
   refs: [R68]
 - id: ps-quinto-metatarso
   titulo: Fratura do quinto metatarso

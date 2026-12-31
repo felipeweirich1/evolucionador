@@ -50,7 +50,7 @@
   retorno: 7 a 14 dias com AP, inlet e outlet
   porque: O anel só abre se quebrar em dois pontos, então toda fratura anterior exige procurar a lesão posterior. A estabilidade vem dos ligamentos de trás. Quando eles estão íntegros o tratamento é conservador.
   cuidados: ["Instável hemodinamicamente - cinta na altura dos trocânteres, transfusão e controle do sangramento", Sangue no meato - não sondar antes da uretrografia, Exame vaginal e retal para excluir fratura exposta]
-  cirurgias: [fixador-pelve, sinfise-pubica, parafuso-iliossacral]
+  cirurgias: [fixador-pelve, sinfise-pubica, parafuso-iliossacral, pinca-pelvica, infix-pelve, placa-sacroiliaca, crescente-iliaco, sacro-posterior, morel-lavallee]
   alertas:
     - { se: "sinfise > 25", texto: "Sínfise acima de 25 mm: sugere lesão ligamentar posterior, tratar como instável (Rockwood 10ª, cap. 50)." }
     - { se: "vertical", texto: "Instabilidade vertical: considerar tração e fixação posterior." }
@@ -93,7 +93,7 @@
   retorno: 7 dias com AP e Judet
   porque: O quadril suporta mal degrau na área de carga. Se a cabeça fica centrada sob o domo sem tração, a cirurgia pode ser dispensada. Na parede posterior o que decide é a estabilidade, e o exame sob anestesia esclarece a dúvida.
   cuidados: [Registrar o nervo isquiático, Fragmento preso após reduzir a luxação é indicação de cirurgia]
-  cirurgias: [parede-posterior, atq-posterolateral]
+  cirurgias: [parede-posterior, atq-posterolateral, acetabulo-coluna-posterior, acetabulo-anterior, acetabulo-ilioinguinal, atq-acetabulo-agudo]
   alertas:
     - { se: "cabeca = luxada", texto: "Quadril luxado: reduzir com urgência." }
   refs: [R51, C61]
@@ -136,7 +136,7 @@
   retorno: 14 dias com novo RX
   porque: A luxação estira os vasos da cabeça femoral. Reduzir nas primeiras 6 horas diminui o risco de necrose. Depois de reduzir, a TC mostra fragmento preso e congruência.
   cuidados: [AP da pelve antes de reduzir para excluir fratura do colo, TC sempre após a redução, Orientar sobre necrose e dor tardia]
-  cirurgias: [reducao-aberta-quadril, parede-posterior]
+  cirurgias: [reducao-aberta-quadril, parede-posterior, cabeca-femur]
   alertas:
     - { se: "horas > 6", texto: "Mais de 6 horas: maior risco de necrose da cabeça femoral. Orientar e registrar (Rockwood 10ª, cap. 52)." }
     - { se: "reducao = irredutível", texto: "Irredutível: redução aberta imediata." }
@@ -181,7 +181,7 @@
   retorno: 14 dias
   porque: O traço fica dentro da cápsula e o desvio ameaça a circulação da cabeça. Sem desvio, fixar evita que ela desvie. Com desvio, no jovem se preserva a cabeça com redução anatômica. No idoso a prótese permite andar logo e tem menos reoperação.
   cuidados: [RX normal com dor ao andar - pedir RM ou TC, "Idoso - avaliar delirium, anticoagulante e osteoporose", Jovem - olhar o colo em toda fratura da diáfise do fêmur]
-  cirurgias: [parafusos-canulados-colo, hemiartroplastia-quadril, atq-posterolateral]
+  cirurgias: [parafusos-canulados-colo, hemiartroplastia-quadril, atq-posterolateral, colo-femur-aberto]
   alertas:
     - { se: "tilt >= 20", texto: "Inclinação posterior de 20 graus ou mais: maior falha da fixação, mesmo em Garden I e II (Rockwood 10ª, cap. 53)." }
     - { se: "pauwels > 50", texto: "Pauwels III: maior cisalhamento, considerar construção de ângulo fixo." }
@@ -264,7 +264,7 @@
   plano_cirurgico: Internação, analgesia com bloqueio se disponível, tração se necessário, profilaxia de TEV conforme protocolo e haste longa bloqueada.
   porque: É a região de maior estresse mecânico do fêmur e os músculos fletem, abduzem e rodam o fragmento proximal. Só a haste longa resiste a isso com segurança.
   cuidados: [Atípica - RX do fêmur oposto sempre, Perguntar dor na coxa antes da queda]
-  cirurgias: [haste-subtrocanteriana, haste-cefalomedular]
+  cirurgias: [haste-subtrocanteriana, haste-cefalomedular, placa-subtrocanteriana, femur-atipica]
   alertas:
     - { se: "tipo != subtrocanteriana", texto: "Fratura atípica: radiografar o outro fêmur e rever o bisfosfonato (Rockwood 10ª, cap. 56)." }
   refs: [R55, R56, C60.7]
@@ -304,7 +304,7 @@
   plano_cirurgico: Imobilização ou tração, reanimação, profilaxia de TEV conforme protocolo e haste intramedular bloqueada fresada. Se instável, fixador externo provisório.
   porque: A haste divide a carga com o osso, permite andar cedo e consolida na grande maioria. No politrauma instável a cirurgia longa piora o quadro, então primeiro se estabiliza com fixador.
   cuidados: [Procurar fratura do colo com cortes finos de TC, Examinar ligamentos do joelho após fixar, Vigiar sangramento e embolia gordurosa]
-  cirurgias: [haste-femur-anterograda, haste-femur-retrograda]
+  cirurgias: [haste-femur-anterograda, haste-femur-retrograda, placa-diafise-femur, fixador-femur, fasciotomia-coxa]
   alertas:
     - { se: "colo = com fratura associada", texto: "Fratura associada do colo: tem prioridade na redução e fixação (Rockwood 10ª, cap. 57)." }
   refs: [R57, C59]
@@ -351,7 +351,7 @@
   plano_cirurgico: Internação, identificar o modelo da prótese, exames de infecção, TC se dúvida sobre soltura e programação de osteossíntese ou revisão.
   porque: A pergunta central é se o implante está fixo. Fixo, trata-se a fratura. Solto, a osteossíntese isolada falha e é preciso revisar a prótese.
   cuidados: [Dor antes da queda sugere soltura, Buscar o relatório da cirurgia anterior]
-  cirurgias: [placa-femur-distal, haste-femur-retrograda]
+  cirurgias: [periprotetica-femur-b1, periprotetica-femur-b2, periprotetica-joelho]
   alertas:
     - { se: "implante = solto", texto: "Implante solto: planejar revisão, não só osteossíntese (Rockwood 10ª, cap. 59)." }
   refs: [R59]

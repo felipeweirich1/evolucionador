@@ -30,6 +30,7 @@
   alertas:
     - { se: "numero >= 3", texto: "Três ou mais arcos: considerar internação e avaliação da cirurgia torácica, principalmente no idoso." }
     - { se: "satO2 < 94", texto: "Saturação baixa: reavaliar tórax e suporte antes da conduta ortopédica." }
+  cirurgias: [fixacao-costelas]
   refs: [R46]
 - id: ps-esterno
   titulo: Fratura do esterno
@@ -100,6 +101,7 @@
   cuidados: [Pedir TC de toda a coluna cervical, Angio-TC se houver suspeita de lesão da artéria vertebral, Procurar segunda fratura na coluna]
   alertas:
     - { se: "lesao", texto: "Não tracionar enforcado tipo IIa (Rockwood 10ª, cap. 47)." }
+  cirurgias: [odontoide-anterior, artrodese-c1c2, halo-colete]
   refs: [R47]
 - id: ps-cervical-subaxial
   titulo: Fratura cervical subaxial (C3 a C7)
@@ -138,7 +140,7 @@
   plano_cirurgico: Manter colar e restrição de movimento da coluna, TC e RM e avaliação urgente do grupo de coluna.
   porque: O SLIC junta três perguntas - como o osso quebrou, se os ligamentos seguram e se há lesão neurológica. Quanto maior a soma, menor a chance de a coluna ficar estável só com colar.
   cuidados: [Ver C7-T1 ou pedir TC, "Luxação de facetas - redução precoce com paciente acordado e colaborativo, conforme o serviço"]
-  cirurgias: [artrodese-cervical-anterior]
+  cirurgias: [artrodese-cervical-anterior, cervical-posterior, corpectomia-cervical, halo-colete]
   alertas:
     - { se: "slic >= 5", texto: "SLIC de 5 ou mais: tratamento cirúrgico habitual (Rockwood 10ª, cap. 48)." }
     - { se: "asia != E", texto: "Déficit neurológico: acionar o grupo de coluna agora." }
@@ -186,7 +188,7 @@
   retorno: 2 semanas com RX em ortostase
   porque: O complexo ligamentar posterior e a neurologia pesam mais que o grau de invasão do canal. Sem déficit e com ligamento íntegro, a explosão costuma remodelar e o resultado é parecido com o da cirurgia.
   cuidados: [Trauma de alta energia - TC de toda a coluna, Flexão-distração - procurar lesão abdominal, Idoso - investigar osteoporose e fratura patológica, Dúvida no ligamento posterior - RM]
-  cirurgias: [fixacao-pedicular]
+  cirurgias: [fixacao-pedicular, pedicular-percutanea, descompressao-toracolombar]
   alertas:
     - { se: "tlics >= 5", texto: "TLICS de 5 ou mais: tratamento cirúrgico habitual (Rockwood 10ª, cap. 49)." }
     - { se: "altura >= 50", texto: "Perda de altura de 50% ou mais: suspeitar de lesão do complexo posterior e pedir RM." }

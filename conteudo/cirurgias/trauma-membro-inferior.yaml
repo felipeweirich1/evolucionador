@@ -1,0 +1,720 @@
+- id: placa-subtrocanteriana
+  titulo: Placa proximal – fratura subtrocanteriana
+  regiao: femur
+  lado: m
+  tags: [subtrocanteriana, fêmur proximal, placa]
+  diagnostico: fratura subtrocanteriana do fêmur
+  procedimento: osteossíntese com placa bloqueada proximal no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração
+  campos:
+    - furos | Furos da placa | n | 8;10;12;14
+    - proximais | Parafusos proximais | n | 4;5;6;7
+    - distais | Parafusos distais | n | 4;5
+  passos: |
+    Via lateral, com o vasto lateral levantado do septo e perfurantes ligadas.
+    Comprimento, eixo e rotação corrigidos, comparando com o lado oposto.
+    Placa de {{furos}} furos passada sob o músculo, com o primeiro parafuso logo acima do calcar.
+    Diáfise trazida à placa. Fixação com {{proximais}} parafuso(s) proximal(is) e {{distais}} distal(is).
+    Escopia sem varo e sem flexão do fragmento proximal.
+  pos: toque do pé ao solo por 6 a 8 semanas, carga conforme o calo e profilaxia de trombose
+  refs: [C60.8, R55]
+- id: femur-atipica
+  titulo: Fratura atípica do fêmur – haste cefalomedular
+  regiao: femur
+  lado: m
+  tags: [atípica, bisfosfonato, haste, profilática]
+  diagnostico: fratura atípica {{grau}} do fêmur
+  procedimento: osteossíntese com haste cefalomedular longa no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração
+  campos:
+    - grau | Fratura | e | completa;incompleta
+    - haste | Haste (diâmetro x comprimento) | t | 10 x 360 mm;11 x 380 mm;12 x 400 mm
+  passos: |
+    Entrada na ponta do trocanter, conferida nas duas incidências.
+    {{#se grau = completa}}Fratura reduzida sem varo e fio-guia passado até o fêmur distal.{{senao}}Fio-guia passado até o fêmur distal, com cuidado para não completar a fratura.{{/se}}
+    Fresagem com desgaste do espessamento interno da cortical lateral.
+    Haste de {{haste}} com fixação no colo e bloqueio distal. Foco sem afastamento.
+    Escopia com eixo correto, protegendo todo o fêmur.
+  pos: carga conforme tolerância, suspender o antirreabsortivo com a equipe clínica e radiografar o outro fêmur
+  refs: [R56]
+- id: placa-diafise-femur
+  titulo: Placa – diáfise do fêmur
+  regiao: femur
+  lado: m
+  tags: [fêmur, diáfise, placa, ponte]
+  diagnostico: fratura diafisária do fêmur
+  procedimento: osteossíntese com placa {{tecnica}} na diáfise do fêmur
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - tecnica | Técnica | e | em ponte;de compressão
+    - furos | Furos da placa | n | 12;14;16
+  passos: |
+    {{#se tecnica = em ponte}}Janelas laterais proximal e distal, com a placa passada sob o vasto lateral.{{senao}}Via lateral, com o vasto levantado do septo e perfurantes ligadas. Fratura reduzida sob visão.{{/se}}
+    Comprimento, eixo e rotação conferidos com o lado oposto.
+    Placa lateral larga de {{furos}} furos, com boa fixação acima e abaixo do foco.
+    Colo do fêmur sem fratura na escopia e joelho estável no exame final.
+  pos: toque do pé ao solo por 6 a 8 semanas, movimento precoce do joelho e profilaxia de trombose
+  refs: [R57]
+- id: fixador-femur
+  titulo: Fixador externo – fêmur ou transarticular do joelho
+  regiao: femur
+  lado: m
+  tags: [fixador externo, controle de danos, joelho, fêmur, politrauma]
+  diagnostico: "{{lesao}} do membro inferior"
+  procedimento: fixação externa {{montagem}} do membro inferior
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - lesao | Lesão | e | fratura diafisária do fêmur;fratura do fêmur distal;fratura do planalto tibial;luxação do joelho
+    - montagem | Montagem | e | do fêmur;transarticular do joelho
+    - pinos | Pinos de Schanz | n | 4;5;6
+  passos: |
+    Pinos de 5 mm por pequenas incisões, fora da área da cirurgia definitiva e longe da articulação.
+    Colocados {{pinos}} pinos, bicorticais e firmes.
+    Redução com tração. Barras montadas {{#se montagem = transarticular do joelho}}com o joelho em leve flexão{{senao}}com eixo e rotação corrigidos{{/se}} e travadas.
+    Pulsos presentes e compartimentos macios ao final.
+  fechamento: Curativo nos pinos.
+  pos: cuidado diário com os pinos, vigiar compartimentos e converter quando paciente e pele permitirem
+  refs: [R57, R11, C58.6]
+- id: periprotetica-femur-b1
+  titulo: Fratura periprotética do quadril – placa e cabos
+  regiao: femur
+  lado: m
+  tags: [periprotética, vancouver, B1, C, cerclagem]
+  diagnostico: fratura periprotética Vancouver {{vancouver}} do fêmur
+  procedimento: osteossíntese de fratura periprotética do fêmur
+  anestesia: raqui
+  posicao: em decúbito lateral
+  campos:
+    - vancouver | Vancouver | e | B1;C
+    - furos | Furos da placa | n | 12;14;16;18
+    - cabos | Cabos de cerclagem | n | 2;3;4;5
+    - aloenxerto | Aloenxerto estrutural | s
+  passos: |
+    Via lateral com pouco descolamento, perfurantes ligadas. Haste testada e estável.
+    Fratura reduzida com tração e pinças, mantendo as partes moles.
+    Placa lateral longa de {{furos}} furos, protegendo quase todo o fêmur.
+    Proximal fixado com {{cabos}} cabo(s) e parafusos ao redor da haste. Distal com parafusos bicorticais.{{#se aloenxerto}} Reforço com aloenxerto estrutural.{{/se}}
+    Escopia com eixo e rotação corretos.
+  pos: toque do pé ao solo por 6 a 8 semanas e profilaxia de trombose
+  alertas:
+    - { se: "vancouver = B1", texto: "Confirme no ato que a haste está estável. Se estiver solta, é B2 ou B3 e pede revisão (Rockwood 10ª, cap. 59)." }
+  refs: [R59]
+- id: periprotetica-femur-b2
+  titulo: Fratura periprotética do quadril – revisão da haste
+  regiao: quadril
+  lado: m
+  tags: [periprotética, vancouver, B2, B3, revisão, haste solta]
+  diagnostico: fratura periprotética Vancouver {{vancouver}}, com haste solta, no quadril
+  procedimento: revisão da haste femoral e osteossíntese no quadril
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - vancouver | Vancouver | e | B2;B3
+    - haste | Haste de revisão | t
+    - cabos | Cabos de cerclagem | n | 2;3;4;5
+    - copa | Copa | e | estável, mantida;revisada | | | Achados do caso
+  passos: |
+    Via posterolateral estendida, ciático protegido. Haste solta retirada pela fratura.
+    Copa {{copa}}. Cabo de proteção no fêmur distal íntegro.
+    Canal distal fresado e haste {{haste}} firme abaixo da fratura.
+    Fragmentos proximais fechados sobre a haste com {{cabos}} cabo(s).
+    Quadril reduzido, estável e com comprimento equilibrado. Material enviado para cultura.
+  pos: carga protegida por 6 a 12 semanas, cuidados para evitar luxação e profilaxia de trombose
+  refs: [R59]
+- id: periprotetica-joelho
+  titulo: Fratura periprotética do joelho – fêmur distal
+  regiao: joelho
+  lado: m
+  tags: [periprotética, joelho, fêmur distal, lewis e rorabeck]
+  diagnostico: fratura periprotética do fêmur distal, com prótese estável, no joelho
+  procedimento: osteossíntese com {{implante}} de fratura periprotética no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - implante | Implante | e | placa lateral bloqueada;haste retrógrada
+    - medida | Medida do implante | t
+  passos: |
+    {{#se implante = haste retrógrada}}Via mediana e artrotomia medial, com a caixa do componente femoral aberta.{{senao}}Via lateral distal, sem expor o foco. Componente femoral estável.{{/se}}
+    Redução com tração e coxim, sem recurvato e sem valgo.
+    {{#se implante = haste retrógrada}}Fio-guia até acima do trocanter menor, fresagem e haste {{medida}} bloqueada proximal e distalmente.{{senao}}Placa {{medida}} passada sob o vasto, com vários parafusos bloqueados distais e fixação espaçada na diáfise.{{/se}}
+    Joelho estável, com bom movimento e escopia satisfatória.
+  pos: movimento precoce do joelho, carga conforme a fixação e profilaxia de trombose
+  refs: [R59]
+- id: hoffa
+  titulo: Fratura de Hoffa
+  regiao: joelho
+  lado: m
+  tags: [hoffa, côndilo femoral, coronal, fêmur distal]
+  diagnostico: fratura coronal (Hoffa) do côndilo femoral {{condilo}} no joelho
+  procedimento: redução aberta e osteossíntese do côndilo femoral no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - condilo | Côndilo | e | lateral;medial
+    - parafusos | Parafusos | n | 2;3;4
+    - direcao | Direção | e | de anterior para posterior;de posterior para anterior | de anterior para posterior
+    - placa | Placa de apoio | s
+  passos: |
+    Artrotomia {{condilo}}, com o joelho fletido para expor o côndilo. Fragmento limpo, com as inserções preservadas.
+    Superfície articular reduzida e presa com fios.
+    Fixação com {{parafusos}} parafuso(s) de tração, {{direcao}}, com a cabeça sepultada na cartilagem.{{#se placa}} Placa de apoio posterior.{{/se}}
+    Joelho com movimento livre e fragmento estável.
+  pos: movimento precoce do joelho e sem carga por 8 a 12 semanas
+  refs: [C59.22, R58]
+- id: condilo-femoral-medial
+  titulo: Côndilo femoral medial – parafusos e placa
+  regiao: joelho
+  lado: m
+  tags: [côndilo medial, fêmur distal, B2]
+  diagnostico: fratura do côndilo femoral medial no joelho
+  procedimento: redução aberta e osteossíntese do côndilo femoral medial no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - parafusos | Parafusos de tração | n | 2;3
+    - placa | Placa medial de apoio | s | | sim
+  passos: |
+    Via medial, com o vasto medial afastado e a articulação aberta e lavada.
+    Fragmento controlado com pino, reduzido sob visão e comprimido com pinça.
+    Fixação com {{parafusos}} parafuso(s) de tração, em ângulo reto com o traço.{{#se placa}} Placa medial de apoio.{{/se}}
+    Superfície lisa e escopia satisfatória.
+  pos: movimento precoce do joelho e sem carga por 8 a 12 semanas
+  refs: [C59.21, R58]
+- id: dupla-placa-femur-distal
+  titulo: Dupla placa – fêmur distal
+  regiao: joelho
+  lado: m
+  tags: [fêmur distal, dupla placa, intercondilar, C3]
+  diagnostico: fratura intercondilar cominutiva do fêmur distal no joelho
+  procedimento: osteossíntese com dupla placa no fêmur distal, no joelho
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - lateral | Placa lateral (furos) | n | 8;10;12
+    - medial | Placa medial (furos) | n | 6;7;8
+    - enxerto | Enxerto na metáfise | s | | | | Achados do caso
+  passos: |
+    Via lateral e segunda via medial, com o vasto medial levantado e o safeno e a artéria genicular descendente protegidos.
+    Côndilos reduzidos sob visão, presos com fios e unidos com parafusos fora do trajeto das placas.
+    Bloco articular alinhado à diáfise. Placa lateral de {{lateral}} furos e placa medial de {{medial}} furos.{{#se enxerto}} Falha da metáfise com enxerto.{{/se}}
+    Escopia com eixo e rotação corretos, sem degrau articular.
+  pos: movimento precoce do joelho, sem carga por 8 a 12 semanas e profilaxia de trombose
+  refs: [C59.25, R58]
+- id: fasciotomia-coxa
+  titulo: Fasciotomia da coxa
+  regiao: femur
+  lado: f
+  tags: [síndrome compartimental, coxa, fasciotomia]
+  diagnostico: síndrome compartimental aguda da coxa
+  procedimento: fasciotomia da coxa
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - medial | Compartimento medial aberto | s | | | | Achados do caso
+    - musculo | Aspecto do músculo | e | viável, com contração;de viabilidade duvidosa;com áreas de necrose | | | Achados do caso
+  passos: |
+    Incisão lateral, do trocanter ao epicôndilo. Trato iliotibial aberto em toda a extensão.
+    Vasto lateral afastado, perfurantes coaguladas e septo intermuscular aberto, liberando o compartimento posterior.
+    {{#se medial}}Compartimento medial ainda tenso, aberto por incisão própria.{{senao}}Compartimento medial macio após a liberação.{{/se}}
+    Músculo {{musculo}}. Pulsos distais presentes.
+  fechamento: Hemostasia. Ferida deixada aberta, com curativo volumoso ou pressão negativa.
+  pos: vigiar função renal e mioglobinúria, revisão em 48 horas e fechamento ou enxerto depois
+  refs: [C53.1, R17]
+- id: patela-parafusos
+  titulo: Patela – parafusos canulados e banda de tensão
+  regiao: joelho
+  lado: m
+  tags: [patela, parafusos canulados, banda de tensão]
+  diagnostico: fratura desviada da patela no joelho
+  procedimento: osteossíntese da patela no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - banda | Material da banda | e | fio de aço;fio de alta resistência | fio de aço
+    - retinaculo | Retináculo | e | rompido, reparado;íntegro | rompido, reparado | | Achados do caso
+  passos: |
+    Incisão mediana, foco limpo e articulação lavada.
+    Fratura reduzida com pinças e superfície articular palpada, sem degrau.
+    Dois parafusos canulados 4,0 mm paralelos, sem passar da cortical, com {{banda}} por dentro deles em oito.
+    Retináculo {{retinaculo}}. Flexão até 90 graus sem abrir o foco.
+  pos: carga com o joelho em extensão no imobilizador e flexão progressiva a partir de 2 semanas
+  refs: [C59.17, R60]
+- id: patelectomia-parcial
+  titulo: Patelectomia parcial
+  regiao: joelho
+  lado: m
+  tags: [patela, polo inferior, patelectomia]
+  diagnostico: fratura cominutiva do polo inferior da patela no joelho
+  procedimento: patelectomia parcial e reinserção do tendão patelar no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - protecao | Cerclagem de proteção | s | | sim
+  passos: |
+    Incisão mediana. Fragmentos sem condição de fixação retirados e polo proximal preservado.
+    Tendão patelar com duas suturas trançadas resistentes.
+    Três túneis paralelos na patela, saindo junto à cartilagem, com fios amarrados no polo superior em extensão.
+    {{#se protecao}}Cerclagem de proteção em oito até a tuberosidade da tíbia.{{/se}}
+    Retináculos reparados. Patela centrada, na altura correta e reparo firme até 90 graus.
+  pos: carga em extensão no imobilizador e flexão progressiva por 6 semanas
+  refs: [C59.18, C59.19, R60]
+- id: avulsao-lcp
+  titulo: Avulsão tibial do LCP
+  regiao: joelho
+  lado: m
+  tags: [LCP, cruzado posterior, avulsão]
+  diagnostico: avulsão tibial do ligamento cruzado posterior no joelho
+  procedimento: fixação da avulsão do ligamento cruzado posterior no joelho
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | parafuso com arruela;dois parafusos;suturas por túneis transtibiais
+  passos: |
+    Acesso posteromedial, com o gastrocnêmio medial afastado lateralmente, protegendo o feixe poplíteo.
+    Cápsula aberta, fragmento e leito limpos.
+    Fragmento reduzido com o joelho fletido e fixado com {{fixacao}}.
+    Gaveta posterior negativa ao final. Pulsos presentes.
+  pos: imobilizador em extensão com apoio posterior da tíbia, flexão passiva em prono e sem isquiotibiais ativos por 6 semanas
+  refs: [C50.24, R61]
+- id: canto-posterolateral
+  titulo: Luxação do joelho – reparo ligamentar
+  regiao: joelho
+  lado: m
+  tags: [luxação do joelho, multiligamentar, canto posterolateral, colateral, schenck]
+  diagnostico: lesão multiligamentar após luxação do joelho
+  procedimento: reparo ligamentar aberto do joelho
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - estruturas | Estruturas reparadas | m | colateral lateral;tendão poplíteo;bíceps femoral;colateral medial;cápsula posteromedial | | | Achados do caso
+    - reparo | Reparo | e | âncoras;parafuso com arruela;suturas transósseas | âncoras
+    - fibular | Nervo fibular | e | íntegro;contundido, em continuidade;rompido | íntegro | | Achados do caso
+  passos: |
+    Exame sob anestesia confirma a instabilidade.
+    Acesso sobre as estruturas lesadas, com o nervo fibular identificado ({{fibular}}).
+    Reparados: {{estruturas}}, com {{reparo}} nas inserções anatômicas.
+    Joelho reduzido e estável em varo e valgo. Pulsos presentes ao final.
+  pos: órtese em extensão, flexão protegida progressiva, vigilância vascular e reconstrução dos cruzados em segundo tempo, se indicada
+  alertas:
+    - { se: "estruturas", texto: "Luxação do joelho: documente índice tornozelo-braquial. Menor que 0,9 pede angiotomografia (Rockwood 10ª, cap. 61)." }
+  refs: [C50.8, R61]
+- id: planalto-posteromedial
+  titulo: Placa posteromedial – planalto tibial
+  regiao: joelho
+  lado: m
+  tags: [planalto, posteromedial, schatzker IV, antideslizante]
+  diagnostico: fratura do planalto tibial medial no joelho
+  procedimento: osteossíntese com placa posteromedial no planalto tibial, no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal, com o quadril em rotação externa
+  garrote: true
+  campos:
+    - furos | Furos da placa | n | 4;5;6;8
+  passos: |
+    Incisão atrás da borda posteromedial da tíbia, com veia e nervo safenos protegidos.
+    Intervalo entre a pata de ganso e o gastrocnêmio medial. Afastador atrás da tíbia, protegendo o feixe poplíteo.
+    Fratura reduzida em extensão pela ponta distal e presa com fios.
+    Placa de apoio de {{furos}} furos sobre o ápice da fratura, com parafusos de tração.
+    Escopia com superfície articular e eixo restaurados.
+  pos: movimento precoce do joelho e sem carga por 8 a 12 semanas
+  refs: [C59.13, R62]
+- id: planalto-afundamento
+  titulo: Planalto – elevação de afundamento e parafusos
+  regiao: joelho
+  lado: m
+  tags: [planalto, afundamento, schatzker III, artroscopia]
+  diagnostico: fratura por afundamento do planalto tibial lateral no joelho
+  procedimento: elevação articular e fixação percutânea do planalto tibial, no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - controle | Controle da redução | e | escopia;artroscopia e escopia | escopia
+    - preenchimento | Preenchimento | e | enxerto autólogo;enxerto homólogo;substituto ósseo
+    - parafusos | Parafusos | n | 2;3;4
+  passos: |
+    Fio-guia até o centro do afundamento e janela na metáfise.
+    Superfície elevada com impactor, com controle por {{controle}}.
+    Falha preenchida com {{preenchimento}}. Colocados {{parafusos}} parafusos logo abaixo da superfície, em jangada.
+    Articulação lisa e joelho estável em valgo.
+  pos: movimento precoce do joelho e sem carga por 6 a 8 semanas
+  refs: [R62]
+- id: fixador-circular
+  titulo: Fixador circular – tíbia ou planalto
+  regiao: tibia
+  lado: f
+  tags: [ilizarov, circular, tíbia, planalto, pilão]
+  diagnostico: fratura {{local}} da tíbia
+  procedimento: osteossíntese com fixador externo circular na tíbia
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - local | Local | e | do planalto;diafisária;do pilão
+    - aneis | Anéis | n | 3;4;5
+    - articular | Fixação articular mínima | s | | | | Achados do caso
+  passos: |
+    {{#se articular}}Superfície articular reduzida e fixada com parafusos percutâneos.{{/se}}
+    Fios finos passados nos corredores seguros, afastados da articulação, com tornozelo e joelho posicionados ao cruzar músculos.
+    Montagem de {{aneis}} anéis paralelos às articulações. Fios tensionados e pinos na diáfise.
+    Eixo e comprimento corrigidos na escopia. Espaço entre pele e anéis conferido.
+  fechamento: Curativo nos fios e pinos.
+  pos: carga progressiva conforme o traço, movimento das articulações e cuidado diário com os fios
+  refs: [C59.11, C59.15, R63]
+- id: placa-tibia
+  titulo: Placa – tíbia extra-articular
+  regiao: tibia
+  lado: f
+  tags: [tíbia, placa, mipo, distal, proximal]
+  diagnostico: fratura {{local}} da tíbia
+  procedimento: osteossíntese com placa na tíbia
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - local | Local | e | do terço proximal;diafisária;do terço distal
+    - tecnica | Técnica | e | percutânea, em ponte;aberta, com parafuso de tração
+    - furos | Furos da placa | n | 8;10;12
+    - fibula | Fíbula fixada | s | | | | Achados do caso
+  passos: |
+    {{#se fibula}}Fíbula reduzida e fixada primeiro, para o comprimento.{{/se}}
+    Redução {{tecnica}}, preservando as partes moles. Safeno protegido no acesso medial distal.
+    Placa moldada de {{furos}} furos, com boa fixação acima e abaixo do foco.
+    Escopia com eixo e rotação corretos. Pele sem tensão.
+  pos: movimento precoce de joelho e tornozelo e sem carga por 6 a 8 semanas
+  refs: [R63]
+- id: troca-haste-tibia
+  titulo: Troca de haste – pseudartrose da tíbia
+  regiao: tibia
+  lado: f
+  tags: [pseudartrose, tíbia, troca de haste, dinamização]
+  diagnostico: pseudartrose asséptica da tíbia
+  procedimento: troca da haste intramedular da tíbia
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - antiga | Haste retirada | t | 9 mm;10 mm
+    - nova | Haste nova (diâmetro x comprimento) | t | 11 x 340 mm;12 x 360 mm
+    - fibula | Fibulectomia parcial | s | | | | Achados do caso
+  passos: |
+    Bloqueios e haste de {{antiga}} retirados. Material do canal enviado para cultura.
+    {{#se fibula}}Retirado segmento de 2 a 2,5 cm da fíbula.{{/se}}
+    Fresagem progressiva até 1 mm acima da nova haste. Haste de {{nova}} introduzida.
+    Bloqueio distal primeiro, compressão do foco e depois bloqueio proximal.
+    Escopia com eixo corrigido e foco fechado.
+  pos: carga total incentivada, movimento livre de joelho e tornozelo e antibiótico conforme culturas
+  refs: [C64.10]
+- id: fixador-delta-tornozelo
+  titulo: Fixador externo em delta – tornozelo ou pilão
+  regiao: tornozelo
+  lado: m
+  tags: [fixador, delta, pilão, tornozelo, primeiro tempo]
+  diagnostico: "{{lesao}} do tornozelo"
+  procedimento: redução e fixação externa transarticular do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - lesao | Lesão | e | fratura do pilão tibial;fratura-luxação instável
+    - antepe | Pino no antepé | s | | sim
+  passos: |
+    Dois pinos de 5 mm na tíbia, longe da futura placa. Pino transcalcâneo de medial para lateral.
+    Tração e alinhamento pelo calcâneo, com comprimento, eixo e tálus centrado na escopia.
+    Barras montadas em triângulo e travadas.{{#se antepe}} Pino no antepé para evitar equino.{{/se}}
+    Pele sem sofrimento, calcanhar livre e pulsos presentes.
+  fechamento: Curativo nos pinos.
+  pos: elevação, TC após o fixador e cirurgia definitiva quando a pele enrugar, em geral entre 10 e 21 dias
+  refs: [R64, R11]
+- id: pilao-posterolateral
+  titulo: Pilão posterior – via posterolateral
+  regiao: tornozelo
+  lado: m
+  tags: [pilão, posterior, posterolateral, sural]
+  diagnostico: fratura do pilão posterior no tornozelo
+  procedimento: osteossíntese do pilão por via posterolateral no tornozelo
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - furos | Furos da placa | n | 4;5;6
+    - fibula | Fíbula fixada pela mesma via | s | | | | Achados do caso
+  passos: |
+    Incisão entre o Aquiles e os fibulares, com o nervo sural protegido.
+    Flexor longo do hálux levantado e afastado medialmente. Ligamento tibiofibular posterior preservado.
+    Fragmento aberto, impacção corrigida e redução pela ponta da cortical.
+    Placa posterior de apoio de {{furos}} furos.{{#se fibula}} Fíbula fixada pela mesma via.{{/se}}
+    Escopia com articulação congruente e sindesmose estável.
+  pos: tala, elevação, movimento após a cicatrização e sem carga por 8 a 12 semanas
+  refs: [C59.7, R64]
+- id: sindesmose
+  titulo: Fixação da sindesmose
+  regiao: tornozelo
+  lado: m
+  tags: [sindesmose, maisonneuve, tornozelo, botão]
+  diagnostico: "{{lesao}} do tornozelo"
+  procedimento: redução e fixação da sindesmose do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - lesao | Lesão | e | lesão da sindesmose;fratura de Maisonneuve
+    - reducao | Redução | e | aberta;fechada | aberta | | Achados do caso
+    - fixacao | Fixação | e | um parafuso 3,5 mm;dois parafusos 3,5 mm;botão com sutura;parafuso e botão com sutura
+    - deltoide | Deltoide reparado | s | | | | Achados do caso
+  passos: |
+    Redução {{reducao}} da fíbula na incisura, com comprimento e rotação conferidos.
+    Pinça leve entre fíbula e tíbia. Fixação com {{fixacao}}, 2 a 3 cm acima da articulação e paralela a ela.
+    {{#se deltoide}}Deltoide reinserido com âncora por acesso medial.{{/se}}
+    Teste em rotação externa sem abertura. Encaixe simétrico em AP, mortise e perfil.
+  pos: bota ou gesso sem carga por 6 semanas e carga progressiva depois
+  refs: [C94.2, R65]
+- id: haste-fibula
+  titulo: Haste intramedular da fíbula
+  regiao: tornozelo
+  lado: m
+  tags: [fíbula, haste, tornozelo, idoso, pele]
+  diagnostico: fratura instável do tornozelo
+  procedimento: osteossíntese da fíbula com haste no tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - haste | Haste | t | 3,0 x 145 mm;3,0 x 180 mm
+    - medial | Maléolo medial fixado | s | | | | Achados do caso
+    - sindesmose | Parafuso pela sindesmose | s
+  passos: |
+    Incisão de 1 cm abaixo da ponta da fíbula. Fio-guia no centro do canal em duas incidências.
+    Fíbula reduzida com tração e rotação. Canal preparado e haste de {{haste}} introduzida.
+    Bloqueio distal, comprimento ajustado e bloqueio proximal{{#se sindesmose}}, com parafuso pela sindesmose{{/se}}.
+    {{#se medial}}Maléolo medial reduzido e fixado com parafusos.{{/se}}
+    Encaixe simétrico e sindesmose estável no teste.
+  pos: bota, carga conforme qualidade óssea e estabilidade e cuidado com a pele
+  refs: [R65]
+- id: talus-corpo
+  titulo: Osteossíntese do corpo do tálus
+  regiao: pe
+  lado: m
+  tags: [tálus, corpo, osteotomia do maléolo]
+  diagnostico: fratura desviada do corpo do tálus
+  procedimento: redução aberta e osteossíntese do corpo do tálus
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - osteotomia | Osteotomia do maléolo medial | s | | | | Achados do caso
+    - implantes | Implantes | t | parafusos 2,7 mm;parafusos 3,5 mm;parafusos sem cabeça
+  passos: |
+    Vias anteromedial e anterolateral, preservando o deltoide e a circulação do tálus.
+    {{#se osteotomia}}Osteotomia do maléolo medial, com furos feitos antes, para expor a cúpula.{{/se}}
+    Fragmentos reduzidos, com superfície do tornozelo e da subtalar conferidas, e fixados com {{implantes}} sepultados.
+    {{#se osteotomia}}Maléolo reduzido e fixado com parafusos.{{/se}}
+    Movimento livre e escopia satisfatória.
+  pos: tala, movimento após a cicatrização, sem carga por 10 a 12 semanas e vigilância de osteonecrose
+  refs: [R66]
+- id: talus-processo-lateral
+  titulo: Processo lateral do tálus
+  regiao: pe
+  lado: m
+  tags: [tálus, processo lateral, snowboard]
+  diagnostico: fratura do processo lateral do tálus
+  procedimento: tratamento cirúrgico do processo lateral do tálus
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - tratamento | Tratamento | e | fixado com parafusos;fixado com miniplaca;ressecado, por cominuição
+  passos: |
+    Via do seio do tarso, da ponta da fíbula em direção ao quarto metatarso. Ramos sensitivos protegidos.
+    Articulação subtalar lavada e pequenos fragmentos soltos retirados.
+    Fragmento principal {{tratamento}}, com a superfície subtalar congruente.
+    Cápsula e ligamento fibulotalar anterior reparados.
+  pos: tala, movimento após 2 semanas e sem carga por 6 semanas
+  refs: [C93.9, R66]
+- id: luxacao-subtalar
+  titulo: Luxação subtalar – redução aberta
+  regiao: pe
+  lado: m
+  tags: [subtalar, luxação, peritalar]
+  diagnostico: luxação subtalar {{direcao}} irredutível do pé
+  procedimento: redução aberta da luxação subtalar do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - direcao | Direção | e | medial;lateral
+    - bloqueio | Estrutura interposta | t | extensor curto dos dedos;tendão tibial posterior;cápsula talonavicular
+    - estabilizacao | Estabilização | e | sem fixação, estável;fios de Kirschner;fixador externo | | | Achados do caso
+  passos: |
+    Incisão {{#se direcao = lateral}}sobre a talonavicular, ampliada medialmente{{senao}}anterolateral do tornozelo ao cuboide{{/se}}, com nervos e tendões protegidos.
+    Redução impedida por {{bloqueio}}, afastado da articulação.
+    Subtalar e talonavicular reduzidas com alavanca e tração. Fragmentos soltos retirados.
+    Estabilização: {{estabilizacao}}. Escopia congruente e boa perfusão do pé.
+  pos: tala e TC de controle, imobilização por 4 a 6 semanas e retirada dos fios ou do fixador nesse prazo, se usados
+  refs: [C93.10, R66]
+- id: calcaneo-percutaneo
+  titulo: Calcâneo – fixação percutânea
+  regiao: pe
+  lado: m
+  tags: [calcâneo, língua, essex-lopresti, percutânea, tuberosidade]
+  diagnostico: fratura {{tipo}} do calcâneo
+  procedimento: redução e fixação percutânea do calcâneo
+  anestesia: raqui
+  posicao: em decúbito ventral
+  campos:
+    - tipo | Tipo | e | em língua;extra-articular desviada;por avulsão da tuberosidade
+    - parafusos | Parafusos canulados | n | 2;3;4
+  passos: |
+    Dois pinos na tuberosidade, um medial e um lateral, seguindo o traço.
+    Redução com flexão plantar do pé e alavanca nos pinos. Alargamento corrigido com compressão lateral.
+    Fixação com {{parafusos}} parafusos canulados, sem invadir a articulação.
+    Escopia em perfil, axial e Broden com ângulo de Böhler recuperado. Pele posterior sem tensão.
+  pos: tala em leve equino no início, sem carga por 8 a 10 semanas
+  alertas:
+    - { se: "tipo = por avulsão da tuberosidade", texto: "Avulsão da tuberosidade ameaça a pele posterior: trate como urgência (Rockwood 10ª, cap. 67)." }
+    - { se: "tipo = em língua", texto: "Fratura em língua pode comprimir a pele posterior. Reavalie a pele e não adie se houver sofrimento." }
+  refs: [C93.4, C93.5, R67]
+- id: navicular
+  titulo: Osteossíntese do navicular
+  regiao: pe
+  lado: m
+  tags: [navicular, mediopé, coluna medial]
+  diagnostico: fratura desviada do navicular do pé
+  procedimento: redução aberta e osteossíntese do navicular do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | parafusos;miniplaca e parafusos;placa em ponte da coluna medial
+    - enxerto | Enxerto ósseo | s | | | | Achados do caso
+  passos: |
+    Via dorsomedial entre os tibiais, com pouco descolamento.
+    Coluna medial distraída e articulações talonavicular e naviculocuneiforme limpas.
+    Superfície reduzida usando a cabeça do tálus como molde.{{#se enxerto}} Falha preenchida com enxerto.{{/se}}
+    Fixação com {{fixacao}}. Escopia com comprimento da coluna medial restaurado e sem degrau.
+  pos: tala, sem carga por 6 a 8 semanas e retirada da placa em ponte depois, se usada
+  refs: [R68]
+- id: cuboide
+  titulo: Osteossíntese do cuboide
+  regiao: pe
+  lado: m
+  tags: [cuboide, quebra-nozes, coluna lateral]
+  diagnostico: fratura com encurtamento do cuboide do pé
+  procedimento: redução aberta e osteossíntese do cuboide do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - enxerto | Enxerto ósseo | s | | sim
+    - fixacao | Fixação | e | miniplaca;placa em ponte;fixador externo lateral
+  passos: |
+    Via dorsolateral sobre o cuboide, com fibulares e nervo sural protegidos.
+    Coluna lateral distraída até o comprimento correto. Superfície articular elevada.
+    {{#se enxerto}}Falha preenchida com enxerto.{{/se}}
+    Fixação com {{fixacao}}. Escopia com calcaneocuboidea e metatarsos alinhados.
+  pos: tala e sem carga por 6 a 8 semanas
+  refs: [R68]
+- id: artrodese-lisfranc
+  titulo: Artrodese primária de Lisfranc
+  regiao: pe
+  lado: m
+  tags: [lisfranc, artrodese, tarsometatarsal]
+  diagnostico: lesão de Lisfranc do pé
+  procedimento: artrodese tarsometatarsal primária do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - raios | Raios artrodesados | e | primeiro;primeiro e segundo;primeiro ao terceiro
+    - fixacao | Fixação | e | parafusos cruzados;placas dorsais;grampos de compressão
+    - lateral | Fios no quarto e quinto raios | s | | | | Achados do caso
+  passos: |
+    Vias dorsais, com o pedioso e o nervo fibular profundo protegidos.
+    Cartilagem retirada mantendo o contorno, e osso subcondral perfurado.
+    Alinhamento a partir do segundo metatarso, sem elevar o primeiro. Raios artrodesados: {{raios}}, com {{fixacao}}.
+    {{#se lateral}}Quarto e quinto raios reduzidos e mantidos com fios, sem artrodese.{{/se}}
+    Escopia em AP, oblíqua e perfil com arco e alinhamento restaurados.
+  pos: tala, sem carga por 6 a 8 semanas e carga progressiva em bota até consolidar
+  refs: [C93.12, R68]
+- id: metatarsos
+  titulo: Osteossíntese de metatarsos
+  regiao: pe
+  lado: m
+  tags: [metatarso, antepé, fios, miniplaca]
+  diagnostico: fratura desviada {{raios}} do pé
+  procedimento: osteossíntese {{raios}} do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - raios | Metatarsos | t | do primeiro metatarso;do segundo metatarso;do segundo ao quarto metatarsos
+    - reducao | Redução | e | fechada;aberta por via dorsal | | | Achados do caso
+    - fixacao | Fixação | t | fios de Kirschner intramedulares;miniplaca e parafusos;placa terço de tubo e parafusos
+  passos: |
+    Redução {{reducao}}, com nervos sensitivos e tendões protegidos.
+    Comprimento e altura das cabeças restaurados. Fixação com {{fixacao}}.
+    Apoio plantar palpado, sem cabeça proeminente. Escopia satisfatória.
+  pos: elevação, calçado de solado rígido com apoio no calcanhar e retirada dos fios em 4 a 6 semanas, se usados
+  refs: [R68]
+- id: fasciotomia-pe
+  titulo: Fasciotomia do pé
+  regiao: pe
+  lado: m
+  tags: [síndrome compartimental, pé, fasciotomia]
+  diagnostico: síndrome compartimental aguda do pé
+  procedimento: fasciotomia do pé
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - estabilizacao | Estabilização associada | e | nenhuma;fios de Kirschner;fixador externo | nenhuma | | Achados do caso
+  passos: |
+    Duas incisões dorsais, sobre o segundo e o quarto metatarsos, e uma medial.
+    Interósseos, adutor, compartimentos medial, lateral, superficial e central profundo liberados.
+    Feixe plantar protegido no acesso medial. Músculos viáveis.{{#se estabilizacao != nenhuma}} Ossos estabilizados com {{estabilizacao}}.{{/se}}
+    Dedos com boa perfusão.
+  fechamento: Hemostasia. Feridas deixadas abertas com pressão negativa ou curativo úmido.
+  pos: elevação na altura do coração, revisão em 24 a 48 horas e fechamento ou enxerto em 5 a 7 dias
+  refs: [R68, R17]
+- id: amputacao-transmetatarsal
+  titulo: Amputação transmetatarsal
+  regiao: pe
+  lado: m
+  tags: [amputação, antepé, transmetatarsal, esmagamento]
+  diagnostico: lesão sem viabilidade do antepé do pé
+  procedimento: amputação transmetatarsal do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - fechamento_ferida | Ferida | e | fechada;deixada aberta para revisão | | | Achados do caso
+  passos: |
+    Incisão dorsal no nível do corte ósseo e retalho plantar longo, com gordura e músculo.
+    Metatarsos cortados em curva suave, chanfrados embaixo e cada vez mais curtos para lateral.
+    Nervos cortados em tração e vasos ligados. Tendões cortados altos.
+    Retalho plantar com bom sangramento, levado ao dorso sem tensão. Ferida {{fechamento_ferida}}.
+  fechamento: Lavagem com SF 0,9%, hemostasia e curativo acolchoado.
+  pos: tala em neutro para evitar equino, sem carga até cicatrizar e palmilha com preenchimento depois
+  refs: [C17.7, R21]
+- id: morel-lavallee
+  titulo: Lesão de Morel-Lavallée – drenagem
+  regiao: geral
+  tags: [morel-lavallée, desenluvamento, coxa, pelve]
+  diagnostico: lesão de Morel-Lavallée {{local}}
+  procedimento: drenagem e desbridamento percutâneo de lesão de Morel-Lavallée {{local}}
+  anestesia: geral
+  posicao: em {{posicao}}
+  campos:
+    - local | Local e lado | t | da coxa direita;da coxa esquerda;da região trocantérica direita
+    - posicao | Posição | e | decúbito dorsal;decúbito lateral;decúbito ventral | decúbito dorsal
+    - volume | Volume drenado | n | 100;200;500 | | mL
+  passos: |
+    Duas incisões de 2 cm, na parte mais baixa e na mais alta da lesão.
+    Drenados {{volume}} mL, com amostra para cultura. Gordura solta retirada com escova.
+    Cavidade lavada até sair líquido limpo. Dreno a vácuo em toda a extensão. Pele viável.
+  fechamento: Fechamento firme das incisões e curativo compressivo.
+  pos: dreno mantido até sair menos de 30 mL em 24 horas e antibiótico até 24 horas após a retirada
+  refs: [C58.1]

@@ -33,7 +33,7 @@
   plano_cirurgico: Tala axilopalmar, TC e programação de osteossíntese com placa dupla. No idoso com cominuição discutir artroplastia do cotovelo.
   porque: O cotovelo enrijece rápido quando fica imobilizado. A cirurgia restaura a articulação e permite mexer cedo.
   cuidados: [Registrar o nervo ulnar antes da cirurgia]
-  cirurgias: [placa-umero-distal]
+  cirurgias: [placa-umero-distal, capitulo-umeral, atc-fratura]
   refs: [R39, C62.9]
 - id: ps-luxacao-cotovelo
   titulo: Luxação do cotovelo e tríade terrível
@@ -75,7 +75,7 @@
   retorno: 5 a 7 dias com novo RX
   porque: Na luxação simples o osso ainda dá estabilidade e o risco maior é a rigidez, então se mobiliza cedo. Com fratura do coronoide e da cabeça do rádio, o cotovelo tende a subluxar mesmo imobilizado.
   cuidados: [Reduzir com urgência, Testar mediano e ulnar e pulso antes e depois, Pedir TC se houver qualquer fratura]
-  cirurgias: [triade-terrivel, cabeca-radio]
+  cirurgias: [triade-terrivel, cabeca-radio, coronoide-medial, fixador-interno-cotovelo]
   alertas:
     - { se: "estavel = não reduzida", texto: "Cotovelo não reduzido: urgência, programar redução em centro cirúrgico." }
   refs: [R40, C62.11]
@@ -142,7 +142,7 @@
   plano_cirurgico: Tala axilopalmar e programação de osteossíntese com placa ou banda de tensão.
   porque: O tríceps puxa o fragmento e tira a extensão ativa. Quando a extensão está presente e não há desvio, a fratura é estável. No idoso de baixa demanda o resultado funcional sem cirurgia costuma ser aceitável, com menos complicação de ferida.
   cuidados: [Conferir o alinhamento radiocapitelar para não perder uma Monteggia]
-  cirurgias: [placa-olecrano]
+  cirurgias: [placa-olecrano, triceps-distal]
   refs: [R40, C62.13]
 - id: ps-antebraco
   titulo: Fratura dos ossos do antebraço
@@ -176,7 +176,7 @@
   plano_cirurgico: Tala axilopalmar e programação de osteossíntese com placa.
   porque: Rádio e ulna funcionam como uma articulação. Pequenos desvios reduzem a pronossupinação, por isso no adulto a regra é redução anatômica e placa. A exceção é a ulna isolada pouco desviada.
   cuidados: [RX deve incluir cotovelo e punho, Vigiar síndrome compartimental]
-  cirurgias: [placa-antebraco]
+  cirurgias: [placa-antebraco, fasciotomia-antebraco]
   refs: [R41, C62.14]
 - id: ps-monteggia
   titulo: Fratura-luxação de Monteggia
@@ -205,7 +205,7 @@
   plano_cirurgico: Tala axilopalmar e programação de placa na ulna, com conferência da redução da cabeça do rádio.
   porque: A cabeça do rádio só fica no lugar com a ulna no comprimento e no eixo corretos. No adulto o gesso não mantém isso.
   cuidados: [A linha do rádio deve cruzar o centro do capítulo em toda incidência, Registrar o interósseo posterior]
-  cirurgias: [placa-antebraco, placa-olecrano]
+  cirurgias: [monteggia, placa-olecrano, cabeca-radio]
   refs: [R41, C62]
 - id: ps-galeazzi
   titulo: Fratura-luxação de Galeazzi
@@ -232,7 +232,7 @@
   plano_cirurgico: Tala axilopalmar e programação de placa no rádio, com teste da radioulnar distal na cirurgia.
   porque: O encurtamento do rádio luxa a radioulnar distal. Sem restaurar o rádio, o punho segue instável e perde rotação.
   cuidados: [Suspeitar quando há fratura isolada do rádio]
-  cirurgias: [placa-antebraco]
+  cirurgias: [galeazzi]
   alertas:
     - { se: "distancia <= 7.5", texto: "Traço a até 7,5 cm da articulação: maior chance de instabilidade radioulnar distal (Rockwood 10ª, cap. 41)." }
   refs: [R41, C62]
@@ -286,7 +286,7 @@
   plano_cirurgico: Tala antebraquiopalmar e programação de osteossíntese. Placa volar bloqueada é a primeira opção na maioria.
   porque: Valores normais são cerca de 11 graus de inclinação volar, 22 graus de inclinação radial e 11 a 12 mm de altura. Inclinação dorsal acima de 10 graus piora a função no paciente ativo. O mais importante é prever se a redução vai se manter, e os critérios de Lafontaine ajudam nisso.
   cuidados: [Examinar escafoide e semilunar no mesmo RX, Reavaliar mediano após a redução, RX semanal nas 3 primeiras semanas]
-  cirurgias: [placa-volar-radio-distal, fios-radio-distal, fixador-punho, placa-ponte-punho]
+  cirurgias: [placa-volar-radio-distal, fios-radio-distal, fixador-punho, placa-ponte-punho, placa-dorsal-radio-distal]
   alertas:
     - { se: "inclinacao_volar < -10", texto: "Inclinação dorsal acima de 10 graus: associada a pior função (Rockwood 10ª, cap. 43)." }
     - { se: "degrau >= 2", texto: "Degrau articular de 2 mm ou mais: considerar TC e cirurgia." }
@@ -360,4 +360,5 @@
   cuidados: [Lesão perdida no pronto-socorro com frequência - olhar o perfil, Compressão progressiva do mediano é urgência]
   alertas:
     - { se: "tipo", texto: "Reduzir com urgência e reavaliar o nervo mediano (Rockwood 10ª, cap. 44)." }
+  cirurgias: [perilunar]
   refs: [R44, C74]

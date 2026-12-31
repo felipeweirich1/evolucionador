@@ -1,0 +1,272 @@
+- id: umero-proximal-crianca
+  titulo: Úmero proximal – pinagem (criança)
+  regiao: ombro
+  lado: m
+  tags: [criança, pediatria, úmero proximal, neer-horwitz]
+  diagnostico: fratura desviada do úmero proximal no ombro
+  procedimento: redução fechada e pinagem percutânea do úmero proximal no ombro
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - fios | Fios | n | 2;3
+  passos: |
+    Redução com abdução, flexão e leve rotação externa, conferida em duas incidências.
+    Fixação com {{fios}} fios divergentes, da diáfise lateral para a cabeça, com o nervo axilar evitado.
+    Estável ao mover o braço, sem fio na articulação.
+  fechamento: Fios dobrados fora da pele, curativo e tipoia.
+  pos: tipoia, movimento suave e retirada dos fios em 3 a 4 semanas
+  refs: [C38.1]
+- id: condilo-lateral-crianca
+  titulo: Côndilo lateral do úmero (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [criança, pediatria, côndilo lateral, milch, cotovelo]
+  diagnostico: fratura desviada do côndilo lateral do úmero no cotovelo
+  procedimento: redução aberta e fixação do côndilo lateral no cotovelo
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | dois fios de Kirschner;três fios de Kirschner;parafuso canulado
+  passos: |
+    Via lateral, com exposição só anterior, sem descolar atrás para preservar a circulação.
+    Hematoma lavado. Superfície articular reduzida sob visão, conferida na borda da tróclea.
+    Fixação com {{fixacao}}, de forma divergente, até a cortical medial.
+    Estável no estresse sob escopia.
+  fechamento: Fechamento por planos, fios fora da pele quando usados e tala axilopalmar a 90 graus.
+  pos: imobilização por 4 a 6 semanas, com RX semanal no início e retirada dos fios após o calo
+  refs: [C38.6]
+- id: epicondilo-medial-crianca
+  titulo: Epicôndilo medial do úmero (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [criança, pediatria, epicôndilo medial, cotovelo]
+  diagnostico: fratura do epicôndilo medial do úmero no cotovelo
+  procedimento: redução aberta e fixação do epicôndilo medial no cotovelo
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - encarcerado | Fragmento preso na articulação | s | | | | Achados do caso
+    - fixacao | Fixação | e | parafuso canulado com arruela;parafuso canulado;fios de Kirschner
+  passos: |
+    Incisão medial, com o nervo ulnar identificado e protegido.
+    {{#se encarcerado}}Fragmento retirado de dentro da articulação com a musculatura presa a ele.{{/se}}
+    Leito limpo, fragmento reduzido com o punho e o cotovelo fletidos e fixado com {{fixacao}}.
+    Cotovelo estável em valgo, com movimento livre. Nervo ulnar sem tensão.
+  pos: tala por 1 a 2 semanas e movimento ativo precoce se a fixação for com parafuso
+  refs: [C38.9]
+- id: colo-radio-crianca
+  titulo: Colo do rádio – Métaizeau (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [criança, pediatria, colo do rádio, metaizeau, judet]
+  diagnostico: fratura desviada do colo do rádio no cotovelo
+  procedimento: redução e fixação intramedular do colo do rádio no cotovelo
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - haste | Haste elástica | t | 2,0 mm;2,5 mm
+    - auxilio | Fio percutâneo como alavanca | s | | | | Achados do caso
+  passos: |
+    Pequena incisão radial acima da fise distal, com o ramo sensitivo do radial protegido.
+    Haste de {{haste}} levada até o foco.{{#se auxilio}} Cabeça levantada com fio percutâneo como alavanca.{{/se}}
+    Epífise fixada e haste girada 180 graus, reduzindo a cabeça sob o capítulo.
+    Pronossupinação livre e escopia satisfatória.
+  pos: tala por 2 a 3 semanas, movimento depois e retirada da haste após consolidar
+  refs: [C38.12]
+- id: antebraco-crianca
+  titulo: Hastes flexíveis – antebraço (criança)
+  regiao: antebraco
+  lado: m
+  tags: [criança, pediatria, antebraço, haste elástica, esin]
+  diagnostico: fratura dos ossos do antebraço
+  procedimento: fixação intramedular elástica do antebraço
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - radio | Haste do rádio | t | 2,0 mm;2,5 mm;3,0 mm
+    - ulna | Haste da ulna | t | 2,0 mm;2,5 mm;3,0 mm
+    - foco | Abertura do foco | e | não foi necessária;feita por miniacesso | | | Achados do caso
+  passos: |
+    Rádio com entrada distal, acima da fise, com o ramo sensitivo do radial protegido. Haste de {{radio}} moldada para refazer o arco.
+    Ulna com entrada proximal, pelo olécrano ou lateral a ele, e haste de {{ulna}}.
+    Fraturas reduzidas e hastes passadas. Abertura do foco {{foco}}.
+    Pronossupinação livre. Compartimentos macios ao final.
+  pos: tala por 3 a 4 semanas, vigilância de síndrome compartimental e retirada das hastes após 6 meses
+  refs: [C38.14]
+- id: radio-distal-crianca
+  titulo: Rádio distal – pinagem (criança)
+  regiao: punho
+  lado: m
+  tags: [criança, pediatria, rádio distal, fise, salter-harris]
+  diagnostico: fratura desviada do rádio distal no punho
+  procedimento: redução fechada e pinagem percutânea do rádio distal no punho
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - fios | Fios lisos | n | 1;2
+  passos: |
+    Redução com tração e pouca força, sem insistir sobre a fise.
+    Fixação com {{fios}} fio(s) liso(s) do estiloide para a cortical ulnar proximal.
+    Escopia satisfatória e radioulnar distal estável.
+  fechamento: Fios dobrados fora da pele, curativo e gesso curto aberto.
+  pos: retirada dos fios e do gesso em 3 a 4 semanas e órtese removível por mais 4 semanas
+  refs: [C38.15]
+- id: colo-femur-crianca
+  titulo: Colo do fêmur (criança)
+  regiao: quadril
+  lado: m
+  tags: [criança, pediatria, colo do fêmur, delbet]
+  diagnostico: fratura do colo do fêmur, Delbet {{delbet}}, no quadril
+  procedimento: redução e fixação do colo do fêmur no quadril
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - delbet | Delbet | e | I;II;III;IV
+    - reducao | Redução | e | fechada;aberta por via anterolateral | | | Achados do caso
+    - parafusos | Parafusos canulados | n | 2;3
+    - gesso | Gesso pelvipodálico | s
+  passos: |
+    Redução {{reducao}}, com as corticais conferidas em AP e perfil. Hematoma da cápsula drenado.
+    Fios-guia por acesso lateral. Fixação com {{parafusos}} parafusos no colo, sem cruzar a fise sempre que possível.
+    Escopia com redução anatômica e sem implante na articulação.
+    {{#se gesso}}Gesso pelvipodálico para proteger a fixação.{{/se}}
+  pos: sem carga por 6 a 8 semanas e RX seriado pelo risco de osteonecrose, coxa vara e fechamento da fise
+  refs: [C38.17, C38.18]
+- id: epifisiolise
+  titulo: Epifisiólise – fixação in situ
+  regiao: quadril
+  lado: m
+  tags: [criança, adolescente, epifisiólise, scfe, loder]
+  diagnostico: epifisiólise proximal do fêmur, {{estabilidade}}, no quadril
+  procedimento: fixação in situ da epífise femoral no quadril
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - estabilidade | Loder | e | estável;instável
+    - parafusos | Parafusos canulados | n | 1;2
+    - outro | Quadril oposto fixado de forma preventiva | s
+  passos: |
+    Entrada na face anterior do colo, marcada na pele em AP e perfil. Sem manobra de redução forçada.
+    Fio-guia perpendicular à fise, no centro da epífise. Fixação com {{parafusos}} parafuso(s) canulado(s).
+    Ponta a pelo menos 4 mm do osso subcondral. Escopia em movimento sem penetração.
+    {{#se outro}}Quadril oposto fixado da mesma forma.{{/se}}
+  pos: carga parcial com muletas por 6 semanas, ou sem carga se instável, e seguimento do outro quadril
+  refs: [C38.21]
+- id: fise-femur-distal
+  titulo: Fise distal do fêmur (criança)
+  regiao: joelho
+  lado: m
+  tags: [criança, pediatria, fise, fêmur distal, salter-harris]
+  diagnostico: fratura fisária do fêmur distal, Salter-Harris {{salter}}, no joelho
+  procedimento: redução e fixação da epífise distal do fêmur no joelho
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - salter | Salter-Harris | e | I;II;III;IV
+    - reducao | Redução | e | fechada;aberta | | | Achados do caso
+    - fixacao | Fixação | e | fios lisos cruzados;parafusos na metáfise;parafusos na epífise, paralelos à fise
+  passos: |
+    Redução {{reducao}} com tração e pouca alavanca, sem instrumento sobre a fise.
+    Fixação com {{fixacao}}, sem rosca atravessando a fise.
+    Superfície articular e eixo conferidos na escopia. Pulsos presentes.
+  fechamento: Curativo e imobilização em leve flexão.
+  pos: sem carga por 6 semanas, retirada dos fios em 4 a 6 semanas, se usados, e seguimento do crescimento
+  alertas:
+    - { se: "salter", texto: "Fise distal do fêmur: risco alto de parada do crescimento. Explique à família e acompanhe comprimento e eixo." }
+  refs: [C38.25]
+- id: patela-sleeve
+  titulo: Avulsão em manga da patela (criança)
+  regiao: joelho
+  lado: m
+  tags: [criança, pediatria, patela, sleeve, manga]
+  diagnostico: fratura-avulsão em manga da patela no joelho
+  procedimento: redução aberta e fixação da patela no joelho
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | suturas por túneis na patela;parafusos canulados e banda de tensão com fio inabsorvível
+  passos: |
+    Incisão mediana, foco limpo e manga de cartilagem identificada.
+    Fragmento reduzido, com a superfície articular palpada sem degrau.
+    Fixação com {{fixacao}}. Retináculos reparados.
+    Reparo estável em flexão suave e altura da patela correta.
+  pos: imobilização em leve flexão por 3 a 4 semanas e movimento progressivo depois
+  refs: [C38.28]
+- id: espinha-tibial
+  titulo: Espinha tibial – fixação
+  regiao: joelho
+  lado: m
+  tags: [criança, adolescente, espinha tibial, eminência, meyers, LCA]
+  diagnostico: fratura da espinha tibial, Meyers e McKeever {{tipo}}, no joelho
+  procedimento: redução {{via}} e fixação da espinha tibial no joelho
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tipo | Tipo | e | II;III;IV
+    - via | Via | e | artroscópica;aberta | artroscópica
+    - fixacao | Fixação | e | suturas por túneis na tíbia;parafuso canulado na epífise
+    - menisco | Menisco interposto | s | | | | Achados do caso
+  passos: |
+    Hemartrose lavada e leito limpo.{{#se menisco}} Menisco interposto afastado e preservado.{{/se}}
+    Fragmento reduzido, com o cruzado anterior inserido nele e tenso.
+    Fixação com {{fixacao}}, poupando a fise quando aberta.
+    Estável em todo o arco, sem bloqueio da extensão.
+  pos: imobilização em extensão, movimento precoce protegido e carga conforme a estabilidade
+  refs: [C38.29]
+- id: tuberosidade-tibial
+  titulo: Tuberosidade anterior da tíbia (adolescente)
+  regiao: joelho
+  lado: m
+  tags: [adolescente, tuberosidade, ogden, tíbia]
+  diagnostico: fratura-avulsão da tuberosidade anterior da tíbia no joelho
+  procedimento: redução aberta e fixação da tuberosidade anterior da tíbia no joelho
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - parafusos | Parafusos canulados | n | 2;3
+    - articular | Extensão articular | s | | | | Achados do caso
+  passos: |
+    Incisão anterior, com o ramo infrapatelar do safeno protegido. Periósteo interposto retirado do foco.
+    Joelho em extensão e fragmento reduzido.{{#se articular}} Superfície articular conferida, com meniscos preservados.{{/se}}
+    Fixação com {{parafusos}} parafusos paralelos à articulação. Periósteo reparado.
+    Estável na flexão. Compartimento anterior macio ao final.
+  pos: imobilização em extensão por 4 semanas, flexão progressiva e vigilância de síndrome compartimental
+  refs: [C38.30]
+- id: triplanar-tillaux
+  titulo: Fratura triplanar ou de Tillaux
+  regiao: tornozelo
+  lado: m
+  tags: [adolescente, triplanar, tillaux, tornozelo, fise]
+  diagnostico: fratura {{tipo}} do tornozelo
+  procedimento: redução e fixação da tíbia distal no tornozelo
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tipo | Tipo | e | triplanar;de Tillaux
+    - reducao | Redução | e | fechada, em rotação interna;aberta por via anterolateral;aberta por via anteromedial | | | Achados do caso
+    - parafusos | Parafusos | n | 1;2;3
+  passos: |
+    Redução {{reducao}}. Superfície articular sem degrau.
+    Fixação da epífise com {{parafusos}} parafuso(s), sem entrar na articulação{{#se tipo = triplanar}}, e da metáfise conforme o traço{{/se}}.
+    Escopia satisfatória, sem implante na articulação.
+  pos: gesso ou bota sem carga por 4 a 6 semanas e seguimento da fise
+  refs: [C38.32, C38.33]

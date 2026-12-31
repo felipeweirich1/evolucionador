@@ -26,7 +26,7 @@
   plano_cirurgico: Imobilização, TC, profilaxia de TEV conforme protocolo e programação de fixação, de preferência em 24 a 48 horas.
   porque: Os gastrocnêmios puxam o fragmento distal para trás e o gesso não controla isso. A articulação precisa ficar congruente e o joelho precisa mexer cedo para não perder flexão.
   cuidados: [Hoffa passa despercebida no AP - pedir TC, Conferir pulsos pela proximidade da artéria poplítea]
-  cirurgias: [placa-femur-distal, haste-femur-retrograda]
+  cirurgias: [placa-femur-distal, haste-femur-retrograda, hoffa, condilo-femoral-medial, dupla-placa-femur-distal, fixador-femur]
   refs: [R58, C59]
 - id: ps-patela
   titulo: Fratura da patela
@@ -65,7 +65,7 @@
   plano_cirurgico: Imobilizador em extensão e programação de osteossíntese com banda de tensão ou parafusos.
   porque: A pergunta mais importante é se o paciente eleva a perna com o joelho estendido. Se consegue, os retináculos seguram a patela. Se não consegue, o quadríceps abre a fratura a cada contração.
   cuidados: [Se a dor impedir o teste - aspirar e anestesiar a articulação, Patela bipartida simula fratura no canto superolateral]
-  cirurgias: [cerclagem-patela]
+  cirurgias: [cerclagem-patela, patela-parafusos, patelectomia-parcial]
   alertas:
     - { se: "extensor = ausente", texto: "Sem extensão ativa: indicação de cirurgia (Rockwood 10ª, cap. 60)." }
     - { se: "afastamento >= 3", texto: "Afastamento de 3 mm ou mais: indicação habitual de cirurgia." }
@@ -166,7 +166,7 @@
   plano_cirurgico: Internação para exame vascular seriado (4 a 6, 24 e 48 horas), imobilização ou fixador externo se instável, RM e programação de reconstrução ligamentar.
   porque: O risco que ameaça o membro é a lesão da artéria poplítea, que pode existir mesmo com pulso. O índice tornozelo-braquial acima de 0,9 permite observar com exames repetidos. Abaixo disso é preciso estudar o vaso.
   cuidados: [Metade pode chegar já reduzida - suspeitar em joelho instável em vários planos, Registrar o nervo fibular]
-  cirurgias: [fasciotomia-perna]
+  cirurgias: [fasciotomia-perna, canto-posterolateral, avulsao-lcp, fixador-femur]
   alertas:
     - { se: "itb < 0.9", texto: "ITB menor que 0,9: angio-TC e cirurgia vascular agora (Rockwood 10ª, cap. 61)." }
     - { se: "reducao = irredutível", texto: "Irredutível: redução aberta de urgência." }
@@ -213,7 +213,7 @@
   plano_cirurgico: Internação, TC, elevação e vigilância de compartimentos. Fixador externo provisório se partes moles ruins e fixação definitiva quando a pele permitir.
   porque: O joelho tolera algum degrau, mas não tolera instabilidade nem desvio do eixo. Por isso, além de medir o afundamento, é preciso testar varo e valgo em extensão. Nas de alta energia a pele define o momento da cirurgia.
   cuidados: [Schatzker IV a VI - ITB e compartimentos seriados, Pesquisar lesão meniscal e ligamentar]
-  cirurgias: [planalto-lateral, planalto-bicondilar, fasciotomia-perna]
+  cirurgias: [planalto-lateral, planalto-bicondilar, fasciotomia-perna, planalto-posteromedial, planalto-afundamento, fixador-circular, fixador-femur]
   alertas:
     - { se: "alargamento > 5", texto: "Alargamento acima de 5 mm: critério de cirurgia (Rockwood 10ª, cap. 62)." }
     - { se: "instabilidade > 5", texto: "Instabilidade acima de 5 graus: critério de cirurgia (Rockwood 10ª, cap. 62)." }
@@ -257,7 +257,7 @@
   retorno: 7 dias com novo RX, semanal nas primeiras 4 semanas
   porque: A tíbia aceita gesso quando o alinhamento é bom e fica assim. A haste permite apoiar e mexer mais cedo e evita perda da redução. A pele e os compartimentos têm prioridade sobre o osso.
   cuidados: [Dor desproporcional ou à extensão passiva - síndrome compartimental até prova em contrário, Espiral distal - procurar fratura do maléolo posterior]
-  cirurgias: [haste-tibia, fixador-tibia, fasciotomia-perna, desbridamento-exposta]
+  cirurgias: [haste-tibia, fixador-tibia, fasciotomia-perna, desbridamento-exposta, placa-tibia, fixador-circular, troca-haste-tibia]
   alertas:
     - { se: "coronal >= 5", texto: "Varo ou valgo de 5 graus ou mais: fora do aceitável (Rockwood 10ª, cap. 63)." }
     - { se: "encurtamento > 12", texto: "Encurtamento acima de 12 mm: fora do aceitável (Rockwood 10ª, cap. 63)." }
@@ -296,7 +296,7 @@
   plano_cirurgico: Fixador externo provisório, elevação e TC após o fixador. Fixação definitiva quando o edema regredir e as rugas voltarem.
   porque: A pele do tornozelo é fina e sofre com a energia do trauma. Operar com edema aumenta necrose e infecção. Por isso se estabiliza primeiro com fixador e se reconstrói a articulação depois.
   cuidados: [Vigiar compartimentos, TC depois do fixador para planejar]
-  cirurgias: [pilao-estagiado]
+  cirurgias: [pilao-estagiado, fixador-delta-tornozelo, pilao-posterolateral, fixador-circular]
   alertas:
     - { se: "pele != edema leve com rugas presentes", texto: "Partes moles ruins: estagiar com fixador externo (Rockwood 10ª, cap. 64)." }
   refs: [R64, C59.6]
@@ -343,7 +343,7 @@
   retorno: 7 dias com novo RX em carga, e de novo em 6 semanas
   porque: O que decide é se o tálus fica centrado. A fíbula isolada com lado medial íntegro é estável e vai bem com órtese. Lesão dos dois lados deixa o tálus se deslocar, e pequenos desvios já reduzem muito a área de contato.
   cuidados: [Palpar a fíbula proximal (Maisonneuve), Reduzir luxação antes do RX se houver sofrimento de pele, Diabético - neuropatia muda o tempo e a proteção]
-  cirurgias: [maleolos, maleolo-posterior]
+  cirurgias: [maleolos, maleolo-posterior, sindesmose, haste-fibula, fixador-delta-tornozelo]
   alertas:
     - { se: "espaco > 4", texto: "Espaço claro medial acima de 4 mm: suspeitar de instabilidade (Rockwood 10ª, cap. 65)." }
     - { se: "talus != centrado", texto: "Tálus desviado: reduzir já e indicar cirurgia." }

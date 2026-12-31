@@ -318,7 +318,7 @@
   lado: m
   tags: [placa ponte, rádio distal, politrauma]
   diagnostico: fratura cominutiva do rádio distal
-  procedimento: fixação do punho com placa dorsal em ponte
+  procedimento: fixação com placa dorsal em ponte no punho
   anestesia: plexo
   posicao: em decúbito dorsal com mesa de mão
   garrote: true
@@ -419,7 +419,7 @@
   diagnostico: fratura supracondiliana do úmero
   procedimento: redução incruenta e fixação percutânea do úmero distal
   anestesia: geral
-  antibiotico: cefazolina 30 mg/kg EV na indução
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
   posicao: em decúbito dorsal
   campos:
     - gartland | Gartland | e | IIB;III;IV
