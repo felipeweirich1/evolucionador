@@ -1,0 +1,744 @@
+- id: descompressao-lombar
+  titulo: Estenose lombar – descompressão
+  regiao: coluna
+  tags: [estenose, laminectomia, laminotomia, claudicação neurogênica]
+  diagnostico: estenose do canal lombar em {{niveis}}
+  procedimento: descompressão lombar em {{niveis}}
+  anestesia: geral
+  posicao: em decúbito ventral, com o abdome livre
+  campos:
+    - niveis | Níveis | t | L3-L4;L4-L5;L3-L4 e L4-L5
+    - tecnica | Técnica | e | laminectomia;descompressão bilateral por acesso unilateral
+    - dura | Dura-máter | e | íntegra;aberta e reparada | íntegra | | Achados do caso
+  passos: |
+    Nível conferido na escopia. Incisão mediana e musculatura afastada, com as facetas preservadas.
+    Feita {{tecnica}}. Ligamento amarelo retirado.
+    Recessos laterais e forames abertos, mantendo mais da metade da pars e das facetas.
+    Raízes livres à palpação. Dura-máter {{dura}}.
+  fechamento: Hemostasia, dreno se necessário, fechamento por planos e curativo.
+  pos: andar no primeiro dia, exame neurológico seriado, atenção a hematoma epidural e sem peso por 6 semanas
+  alertas:
+    - { se: "dura = aberta e reparada", texto: "Durotomia: registrar o reparo e vigiar cefaleia postural e saída de líquor." }
+  refs: [C46.15, C46.16]
+- id: artrodese-lombar
+  titulo: Artrodese lombar – TLIF, PLIF ou posterolateral
+  regiao: coluna
+  tags: [tlif, plif, artrodese, espondilolistese, pedicular]
+  diagnostico: "{{doenca}} em {{niveis}}"
+  procedimento: descompressão e artrodese lombar {{tipo}} em {{niveis}}
+  anestesia: geral
+  posicao: em decúbito ventral, com o abdome livre
+  campos:
+    - doenca | Diagnóstico | t | espondilolistese degenerativa;espondilolistese ístmica;estenose com instabilidade;discopatia degenerativa
+    - niveis | Níveis | t | L4-L5;L5-S1;L4 a S1
+    - tipo | Tipo | e | TLIF;PLIF;posterolateral
+    - parafusos | Parafusos pediculares | n | 4;6;8
+    - enxerto | Enxerto | t | osso local;osso local e ilíaco
+    - dura | Dura-máter | e | íntegra;aberta e reparada | íntegra | | Achados do caso
+  passos: |
+    Nível conferido na escopia e via posterior mediana.
+    {{parafusos}} parafusos pediculares, com trajeto palpado e posição conferida.
+    Descompressão com raízes livres. Dura-máter {{dura}}.
+    {{#se tipo != posterolateral}}Disco retirado, platôs preparados e espaçador com enxerto colocado, com a raiz protegida.{{/se}}
+    Hastes fixadas com lordose mantida. Processos transversos decorticados e enxerto de {{enxerto}} aplicado.
+  fechamento: Lavagem, hemostasia, dreno, fechamento por planos e curativo.
+  pos: andar no primeiro dia, sem peso nem flexão do tronco e RX seriado
+  alertas:
+    - { se: "dura = aberta e reparada", texto: "Durotomia: registrar o reparo e vigiar cefaleia postural e saída de líquor." }
+  refs: [C46.11, C46.13, C46.17]
+- id: artrodese-lombar-anterior
+  titulo: Artrodese lombar – ALIF ou via lateral
+  regiao: coluna
+  tags: [alif, llif, olif, artrodese, anterior]
+  diagnostico: "{{doenca}} em {{niveis}}"
+  procedimento: artrodese intersomática por via {{via}} em {{niveis}}
+  anestesia: geral
+  posicao: conforme a via
+  campos:
+    - doenca | Diagnóstico | t | discopatia degenerativa;estenose foraminal;espondilolistese
+    - niveis | Níveis | t | L5-S1;L4-L5;L3-L4
+    - via | Via | e | anterior;lateral
+    - complemento | Fixação complementar | t | placa anterior;parafusos pediculares percutâneos;parafusos no espaçador
+  passos: |
+    Nível conferido na escopia. Acesso retroperitoneal, com {{#se via = lateral}}psoas atravessado sob monitorização do plexo{{senao}}peritônio e ureter afastados e vasos ilíacos protegidos{{/se}}.
+    Disco retirado por inteiro e platôs preparados sem violar o osso.
+    Espaçador com enxerto encaixado, com altura e lordose restauradas.
+    Fixação com {{complemento}}. Vasos íntegros, com pulsos presentes.
+  pos: dieta progressiva, andar no primeiro dia, sem peso nem torção e profilaxia de trombose
+  refs: [C46.10, C46.18]
+- id: revisao-discectomia
+  titulo: Hérnia lombar recidivada – revisão
+  regiao: coluna
+  tags: [recidiva, hérnia, discectomia, revisão]
+  diagnostico: hérnia discal lombar recidivada em {{nivel}}
+  procedimento: revisão da discectomia lombar em {{nivel}}
+  anestesia: geral
+  posicao: em decúbito ventral, com o abdome livre
+  campos:
+    - nivel | Nível e lado | t | L4-L5 à direita;L4-L5 à esquerda;L5-S1 à direita;L5-S1 à esquerda
+    - dura | Dura-máter | e | íntegra;aberta e reparada | íntegra | | Achados do caso
+  passos: |
+    Acesso pela cicatriz prévia, com o nível conferido na escopia.
+    Cicatriz solta a partir de dura sadia, com pequena ampliação óssea.
+    Raiz identificada e afastada. Fragmento retirado e espaço revisado.
+    Raiz livre. Dura-máter {{dura}}.
+  pos: andar no mesmo dia, sem peso por 6 semanas e controle neurológico
+  refs: [C46.7]
+- id: espondilolise-reparo
+  titulo: Espondilólise – reparo da pars
+  regiao: coluna
+  tags: [espondilólise, pars, buck, adolescente]
+  diagnostico: espondilólise de {{nivel}}
+  procedimento: reparo direto da pars de {{nivel}} com parafusos
+  anestesia: geral
+  posicao: em decúbito ventral
+  campos:
+    - nivel | Nível | e | L5;L4;L3
+  passos: |
+    Nível conferido na escopia. Incisão mediana e defeito da pars exposto dos dois lados.
+    Defeito limpo até osso que sangra, com o disco e as facetas preservados.
+    Fio-guia da lâmina ao pedículo, cruzando o defeito, e parafuso de 4,5 mm em cada lado.
+    Enxerto esponjoso de ilíaco no defeito.
+  pos: andar no primeiro dia, sem esporte até consolidar e TC de controle
+  refs: [C42.2]
+- id: espondilolistese-alto-grau
+  titulo: Espondilolistese de alto grau
+  regiao: coluna
+  tags: [espondilolistese, alto grau, displásica, l5-s1]
+  diagnostico: espondilolistese L5-S1 Meyerding {{grau}}
+  procedimento: descompressão, redução parcial e artrodese lombossacra
+  anestesia: geral
+  posicao: em decúbito ventral, com neuromonitorização
+  campos:
+    - grau | Meyerding | e | III;IV;V
+    - extensao | Artrodese | t | L5 a S1;L4 a S1;L4 ao ilíaco
+  passos: |
+    Via posterior. Arco solto de L5 retirado e raízes de L5 acompanhadas até fora do forame.
+    Parafusos pediculares e sacrais posicionados na escopia.
+    Redução parcial e lenta, com correção do ângulo lombossacro e sinais neurológicos estáveis.
+    Disco L5-S1 preparado, com suporte anterior. Artrodese {{extensao}} com enxerto.
+    Movimento dos pés conferido.
+  fechamento: Lavagem, hemostasia, dreno, fechamento por planos e curativo.
+  pos: controle neurológico rigoroso de L5, colete por 3 a 4 meses conforme a fixação e RX seriado
+  refs: [C42.4, C42.5, C42.6]
+- id: escoliose
+  titulo: Escoliose – artrodese posterior
+  regiao: coluna
+  tags: [escoliose, lenke, artrodese, deformidade]
+  diagnostico: escoliose {{tipo}}, Cobb {{cobb}} graus
+  procedimento: correção e artrodese posterior de {{niveis}}
+  anestesia: geral
+  posicao: em decúbito ventral, com neuromonitorização
+  campos:
+    - tipo | Tipo | t | idiopática do adolescente;neuromuscular;congênita
+    - cobb | Cobb | n | 50;55;60;70
+    - niveis | Níveis | t | T4 a L1;T3 a L3;T2 ao ilíaco
+    - acido_tranexamico | Ácido tranexâmico | s | | sim
+  passos: |
+    Via posterior até os processos transversos.{{#se acido_tranexamico}} Feito ácido tranexâmico.{{/se}}
+    Facetas ressecadas em todos os níveis e parafusos pediculares conferidos na escopia.
+    Hastes moldadas, com translação, rotação das vértebras e compressão ou distração.
+    Potenciais evocados estáveis após a correção. Ombros e tronco equilibrados.
+    Decorticação e enxerto em toda a extensão.
+  fechamento: Lavagem, hemostasia, dreno, fechamento por planos e curativo.
+  pos: controle neurológico seriado, analgesia multimodal, andar no primeiro dia e sem esporte até consolidar
+  refs: [C40.6, C40.14]
+- id: osteotomia-coluna
+  titulo: Deformidade do adulto – osteotomia de subtração pedicular
+  regiao: coluna
+  tags: [pso, osteotomia, desequilíbrio sagital, deformidade]
+  diagnostico: deformidade sagital rígida da coluna
+  procedimento: osteotomia de subtração pedicular em {{nivel}} e artrodese de {{extensao}}
+  anestesia: geral
+  posicao: em decúbito ventral, com neuromonitorização
+  campos:
+    - nivel | Nível da osteotomia | t | L3;L4
+    - extensao | Extensão da artrodese | t | T10 ao ilíaco
+    - correcao | Correção obtida | n | 25;30;35 | | graus
+  passos: |
+    Via posterior e parafusos acima e abaixo do nível.
+    Elementos posteriores e pedículos retirados, com dura e raízes protegidas.
+    Cunha no corpo vertebral, com haste temporária e parede posterior impactada para a frente.
+    Fechamento controlado, com {{correcao}} graus e canal amplo. Potenciais evocados estáveis.
+    Hastes definitivas e enxerto.
+  fechamento: Lavagem, hemostasia, dreno, fechamento por planos e curativo.
+  pos: UTI no primeiro dia, controle neurológico e de hemoglobina e mobilização precoce
+  refs: [C47.1]
+- id: cervical-posterior-degenerativa
+  titulo: Cervical – foraminotomia, laminoplastia ou laminectomia
+  regiao: coluna-cervical
+  tags: [foraminotomia, laminoplastia, mielopatia, radiculopatia]
+  diagnostico: "{{doenca}} em {{niveis}}"
+  procedimento: "{{cirurgia}} em {{niveis}}"
+  anestesia: geral
+  posicao: em decúbito ventral, com a cabeça em fixador e o pescoço neutro
+  campos:
+    - doenca | Diagnóstico | t | radiculopatia cervical;mielopatia cervical
+    - niveis | Níveis | t | C5-C6 à direita;C6-C7 à esquerda;C3 a C6
+    - cirurgia | Cirurgia | e | foraminotomia posterior;laminoplastia;laminectomia e artrodese
+  passos: |
+    Nível conferido na escopia. Via mediana pelo ligamento nucal.
+    {{#se cirurgia = foraminotomia posterior}}Borda da lâmina e parte medial da faceta retiradas, com menos da metade da faceta. Raiz solta até o forame.{{/se}}
+    {{#se cirurgia = laminoplastia}}Lâminas cortadas de um lado e dobradas do outro. Canal aberto e mantido com placas.{{/se}}
+    {{#se cirurgia = laminectomia e artrodese}}Parafusos de massa lateral, lâminas retiradas em bloco, hastes em lordose e enxerto nas facetas.{{/se}}
+    Medula e raízes livres. Dura-máter íntegra.
+  pos: controle neurológico, atenção à força do deltoide (C5), colar por conforto e mobilização precoce
+  refs: [C45.4, C45.5, "Campbell 15ª ed., cap. 45 (mielopatia cervical)"]
+- id: artroplastia-cervical
+  titulo: Prótese de disco cervical
+  regiao: coluna-cervical
+  tags: [disco, prótese, cervical, radiculopatia]
+  diagnostico: hérnia discal cervical em {{nivel}}
+  procedimento: discectomia anterior e prótese de disco em {{nivel}}
+  anestesia: geral
+  posicao: em decúbito dorsal, com o pescoço neutro
+  campos:
+    - nivel | Nível | t | C5-C6;C6-C7
+    - tamanho | Prótese | t
+  passos: |
+    Via anterior, entre a bainha carotídea e a traqueia com o esôfago. Nível conferido.
+    Disco retirado e osteófitos posteriores removidos, com medula e raízes livres.
+    Platôs preparados sem perder a cortical. Linha média marcada na escopia.
+    Prótese {{tamanho}} centrada em AP e perfil, com movimento presente.
+    Esôfago e vasos íntegros.
+  pos: vigiar respiração e hematoma cervical, dieta pastosa no início e movimento conforme tolerância
+  refs: ["Campbell 15ª ed., cap. 45 (artroplastia do disco cervical)"]
+- id: biopsia-vertebral
+  titulo: Biópsia vertebral transpedicular
+  regiao: coluna
+  tags: [biópsia, vértebra, espondilodiscite, metástase]
+  diagnostico: lesão vertebral de {{nivel}} a esclarecer
+  procedimento: biópsia transpedicular de {{nivel}}
+  anestesia: geral
+  antibiotico: suspenso até a coleta do material
+  posicao: em decúbito ventral
+  campos:
+    - nivel | Nível | t
+    - lado_acesso | Pedículo | e | direito;esquerdo
+    - fragmentos | Fragmentos | n | 3;4;5
+  passos: |
+    Pedículo {{lado_acesso}} de {{nivel}} localizado na escopia em AP e perfil.
+    Pequena incisão e trocarte pelo centro do pedículo até a lesão, sem romper a parede medial.
+    Colhidos {{fragmentos}} fragmentos, enviados para anatomopatológico e culturas.
+    Sangramento controlado e posição final conferida.
+  fechamento: Ponto na pele e curativo.
+  pos: controle neurológico por 24 horas e conduta conforme os resultados
+  refs: ["Campbell 15ª ed., cap. 49 (biópsia vertebral)"]
+- id: espondilodiscite
+  titulo: Espondilodiscite ou abscesso – drenagem
+  regiao: coluna
+  tags: [espondilodiscite, abscesso epidural, infecção, coluna]
+  diagnostico: "{{infeccao}} em {{niveis}}"
+  procedimento: descompressão e desbridamento em {{niveis}}
+  anestesia: geral
+  antibiotico: conforme infectologia, após coleta das culturas
+  posicao: em decúbito ventral, com o abdome livre
+  campos:
+    - infeccao | Diagnóstico | e | espondilodiscite;abscesso epidural
+    - niveis | Níveis | t
+    - fixacao | Fixação associada | s
+  passos: |
+    Nível conferido e via posterior. Laminectomia, com dura e raízes protegidas.
+    Pus e tecido enviados para cultura e anatomopatológico.
+    Coleção drenada e disco infectado desbridado, com lavagem abundante.
+    {{#se fixacao}}Fixação pedicular fora da área infectada, com alinhamento mantido.{{/se}}
+    Canal livre ao final.
+  fechamento: Hemostasia, dreno, fechamento por planos e curativo.
+  pos: antibiótico guiado por cultura com a infectologia, controle neurológico e de VHS e PCR e mobilização com colete
+  refs: ["Campbell 15ª ed., cap. 49 (infecções da coluna)"]
+- id: brostrom
+  titulo: Instabilidade lateral do tornozelo – Broström-Gould
+  regiao: tornozelo
+  lado: m
+  tags: [broström, entorse, instabilidade, fibulotalar anterior]
+  diagnostico: instabilidade lateral crônica do tornozelo
+  procedimento: reparo ligamentar lateral do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - fixacao | Fixação | t | duas âncoras;três âncoras;furos ósseos
+    - fita | Reforço com fita | s
+    - articulacao | Articulação | t | sem lesão condral;sinovite anterior desbridada | sem lesão condral | | Achados do caso
+  passos: |
+    Incisão anterolateral, com os ramos do fibular superficial e o sural protegidos.
+    Articulação revisada, {{articulacao}}.
+    Fibulotalar anterior e calcaneofibular frouxos, soltos da fíbula e encurtados.
+    Reinserção com {{fixacao}}, com o pé neutro e em leve eversão. Reforço com o retináculo extensor.{{#se fita}} Fita de sutura associada.{{/se}}
+    Gaveta anterior e inclinação do tálus negativas.
+  pos: tala por 2 semanas, bota com carga progressiva, sem inversão por 8 semanas e propriocepção
+  refs: [C94.3]
+- id: artroscopia-tornozelo
+  titulo: Artroscopia do tornozelo
+  regiao: tornozelo
+  lado: m
+  tags: [artroscopia, impacto, lesão osteocondral, tálus]
+  diagnostico: "{{doenca}} do tornozelo"
+  procedimento: artroscopia do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | e | impacto anterior;lesão osteocondral do tálus;corpo livre
+    - tamanho | Tamanho da lesão (se osteocondral) | n? | 5;8;10;12 | | mm | Achados do caso
+  passos: |
+    Portais anteromedial e anterolateral, com o fibular superficial marcado e protegido.
+    {{#se doenca = impacto anterior}}Sinovite e osteófitos anteriores retirados, com dorsiflexão livre.{{/se}}
+    {{#se doenca = lesão osteocondral do tálus}}Lesão do domo{{#se tamanho}} de {{tamanho}} mm{{/se}} com cartilagem solta. Bordas regularizadas e leito perfurado até sangrar.{{/se}}
+    {{#se doenca = corpo livre}}Corpo livre retirado e recessos revisados.{{/se}}
+    Restante da cartilagem preservado.
+  fechamento: Pontos nos portais e curativo compressivo.
+  pos: bota com carga conforme tolerância, ou sem carga por 4 a 6 semanas se feitas perfurações, e movimento precoce
+  refs: [C55.1, C94.13]
+- id: osteocondral-talus
+  titulo: Lesão osteocondral do tálus – enxerto
+  regiao: tornozelo
+  lado: m
+  tags: [oats, tálus, osteocondral, osteotomia do maléolo]
+  diagnostico: lesão osteocondral do tálus no tornozelo
+  procedimento: transferência osteocondral para o tálus no tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tamanho | Tamanho da lesão | n | 8;10;12 | | mm
+    - osteotomia | Osteotomia do maléolo medial | s
+  passos: |
+    {{#se osteotomia}}Osteotomia em chevron do maléolo medial, com furos dos parafusos feitos antes.{{senao}}Artrotomia sobre a lesão.{{/se}}
+    Lesão de {{tamanho}} mm retirada em cilindro, em ângulo reto com a superfície.
+    Enxerto colhido do joelho, em área sem carga, e encaixado rente à cartilagem.
+    {{#se osteotomia}}Maléolo reduzido e fixado com parafusos.{{/se}}
+    Superfície contínua e movimento livre.
+  pos: sem carga por 6 semanas, movimento após cicatrizar a pele e impacto só depois de 4 a 6 meses
+  refs: [C94.12]
+- id: artrodese-tornozelo
+  titulo: Artrodese do tornozelo
+  regiao: tornozelo
+  lado: m
+  tags: [artrodese, tibiotársica, artrose]
+  diagnostico: artrose do tornozelo
+  procedimento: artrodese tibiotalar do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | t | placa anterior;três parafusos canulados
+    - enxerto | Enxerto | s
+  passos: |
+    Via anterior, com o feixe neurovascular e o fibular superficial protegidos.
+    Cartilagem retirada e osso subcondral perfurado.{{#se enxerto}} Enxerto aplicado.{{/se}}
+    Pé em posição neutra, com leve valgo e rotação externa simétrica ao outro lado.
+    Fixação com {{fixacao}}, com compressão.
+    Escopia com bom contato e alinhamento.
+  pos: sem carga por 6 a 8 semanas, bota com carga progressiva e RX seriado
+  refs: [C12.4]
+- id: artrodese-ttc
+  titulo: Artrodese tibiotalocalcaneana
+  regiao: tornozelo
+  lado: m
+  tags: [ttc, artrodese, haste retrógrada, charcot, salvamento]
+  diagnostico: "{{doenca}} do tornozelo"
+  procedimento: artrodese tibiotalocalcaneana do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | artrose do retropé;osteonecrose do tálus;artropatia de Charcot
+    - fixacao | Fixação | e | haste retrógrada bloqueada;placa lateral bloqueada
+  passos: |
+    Via lateral, com a fíbula distal ressecada e usada como enxerto.
+    Superfícies tibiotalar e subtalar preparadas até sangrar.
+    Pé neutro, calcanhar em 5 graus de valgo e rotação conferida.
+    Fixação com {{fixacao}} e compressão dos dois focos.
+    Alinhamento satisfatório na escopia.
+  pos: sem carga por 6 a 8 semanas, depois bota com carga progressiva e RX seriado
+  refs: [C12.5]
+- id: artroplastia-tornozelo
+  titulo: Artroplastia total do tornozelo
+  regiao: tornozelo
+  lado: m
+  tags: [att, prótese, tornozelo, artrose]
+  diagnostico: artrose do tornozelo
+  procedimento: artroplastia total do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - tibial | Componente tibial | t
+    - talar | Componente talar | t
+    - polietileno | Polietileno | t
+  passos: |
+    Via anterior entre tibial anterior e extensor do hálux, com o feixe protegido.
+    Osteófitos retirados e guia alinhado ao eixo da tíbia na escopia.
+    Cortes da tíbia e do tálus com os maléolos íntegros.
+    Implantados tibial {{tibial}}, talar {{talar}} e polietileno {{polietileno}}.
+    Tornozelo estável, com dorsiflexão além do neutro. Retináculo fechado com cuidado.
+  pos: tala, toque do pé ao solo até a pele cicatrizar, bota com carga progressiva e profilaxia de trombose
+  refs: [C11.1]
+- id: artrodese-retrope
+  titulo: Artrodese subtalar ou tríplice
+  regiao: pe
+  lado: m
+  tags: [subtalar, tríplice, artrodese, pé plano rígido, artrose]
+  diagnostico: "{{doenca}} no pé"
+  procedimento: artrodese {{tipo}} no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | artrose subtalar;plano-valgo rígido;sequela de fratura do calcâneo
+    - tipo | Tipo | e | subtalar;tríplice
+    - parafusos | Parafusos | n | 2;3;4;5
+  passos: |
+    Via lateral sobre o seio do tarso, com o sural e os fibulares protegidos.{{#se tipo = tríplice}} Via medial para a talonavicular.{{/se}}
+    Cartilagem retirada e osso perfurado até sangrar.
+    Calcanhar em cerca de 5 graus de valgo{{#se tipo = tríplice}} e antepé plantígrado{{/se}}.
+    Fixação com {{parafusos}} parafusos em compressão.
+    Escopia com bom contato e alinhamento.
+  pos: tala, sem carga por 6 semanas, bota com carga progressiva e RX seriado
+  refs: [C90.7, C90.10]
+- id: lapidus
+  titulo: Hálux valgo – Lapidus
+  regiao: pe
+  lado: m
+  tags: [lapidus, hálux valgo, joanete, artrodese]
+  diagnostico: hálux valgo no pé
+  procedimento: artrodese da primeira cuneometatarsal no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | t | placa medial e parafuso;dois parafusos
+    - akin | Osteotomia de Akin | s
+  passos: |
+    Liberação lateral do hálux e exostose medial retirada.
+    Primeira cuneometatarsal exposta e cartilagem removida, com encurtamento mínimo.
+    Metatarso corrigido em varo e rotação, sem elevar, e articulação comprimida.
+    Fixação com {{fixacao}}.{{#se akin}} Osteotomia de Akin associada.{{/se}}
+    Cápsula medial ajustada. Hálux alinhado e sesamoides centrados.
+  pos: sem carga no antepé por 6 semanas, bota depois e RX seriado
+  refs: [C87.15, C87.16]
+- id: halux-proximal-mica
+  titulo: Hálux valgo – osteotomia proximal, Akin ou percutânea
+  regiao: pe
+  lado: m
+  tags: [mica, akin, crescente, percutânea, hálux valgo]
+  diagnostico: hálux valgo no pé
+  procedimento: "{{tecnica}} para correção do hálux no pé"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tecnica | Técnica | e | osteotomia percutânea distal;osteotomia crescente proximal;osteotomia de Akin
+    - akin | Akin associada | s
+    - fixacao | Fixação | t | dois parafusos canulados;um parafuso
+  passos: |
+    {{#se tecnica = osteotomia percutânea distal}}Osteotomia do colo do primeiro metatarso com broca, por mínima incisão e com irrigação. Cabeça levada para lateral.{{/se}}
+    {{#se tecnica = osteotomia crescente proximal}}Liberação lateral e exostose retirada. Osteotomia curva na base do metatarso, girada até fechar o ângulo.{{/se}}
+    {{#se tecnica = osteotomia de Akin}}Cunha medial na falange proximal, com a cortical lateral íntegra e os tendões protegidos.{{/se}}
+    Fixação com {{fixacao}}.{{#se akin}} Osteotomia de Akin associada.{{/se}}
+    Hálux alinhado e sesamoides centrados na escopia.
+  pos: sandália de solado rígido com apoio no calcanhar por 4 a 6 semanas, elevação e RX seriado
+  refs: [C87.3, C87.9, C87.10]
+- id: halux-rigido
+  titulo: Hálux rígido – queilectomia ou artrodese
+  regiao: pe
+  lado: m
+  tags: [hálux rígido, queilectomia, artrodese, metatarsofalangiana]
+  diagnostico: hálux rígido no pé
+  procedimento: "{{cirurgia}} da primeira metatarsofalangiana no pé"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - cirurgia | Cirurgia | e | queilectomia;artrodese
+    - fixacao | Fixação (se artrodese) | t? | placa dorsal e parafuso;dois parafusos cruzados
+  passos: |
+    Via dorsal, com o extensor longo e o nervo digital protegidos.
+    {{#se cirurgia = artrodese}}Superfícies preparadas em cúpula e hálux em 15 a 25 graus de dorsiflexão, com leve valgo e rotação neutra. Fixação{{#se fixacao}} com {{fixacao}}{{/se}}, estável.{{senao}}Osteófitos retirados, com até um terço dorsal da cabeça. Dorsiflexão perto de 70 graus.{{/se}}
+    Posição conferida com apoio simulado.
+  pos: sandália de solado rígido com carga, movimento precoce se queilectomia e RX se artrodese
+  refs: [C87.26, C87.32]
+- id: dedos-menores
+  titulo: Dedo em garra ou martelo e metatarsalgia
+  regiao: pe
+  lado: m
+  tags: [dedo em martelo, garra, weil, metatarsalgia]
+  diagnostico: "{{doenca}} {{dedos}} no pé"
+  procedimento: correção de {{doenca}} {{dedos}} no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | dedo em martelo;dedo em garra
+    - dedos | Dedos | t | do segundo dedo;do segundo e terceiro dedos
+    - weil | Osteotomia de Weil | s
+    - fio | Fio de Kirschner | s | | sim
+  passos: |
+    Incisão dorsal na interfalangiana proximal, com os feixes protegidos.
+    Cabeça da falange proximal ressecada e dedo alinhado sem tensão.
+    Extensor e cápsula da metatarsofalangiana liberados.
+    {{#se weil}}Osteotomia de Weil paralela ao apoio, com a cabeça recuada e fixada com parafuso.{{/se}}
+    {{#se fio}}Fio de Kirschner axial.{{/se}} Boa perfusão dos dedos.
+  pos: sandália de solado rígido por 4 a 6 semanas, fio retirado em 3 a 4 semanas se usado e curativo em posição
+  refs: [C89.11, C89.14]
+- id: neuroma-morton
+  titulo: Neuroma de Morton – ressecção
+  regiao: pe
+  lado: m
+  tags: [morton, neuroma, interdigital]
+  diagnostico: neuroma de Morton {{espaco}} no pé
+  procedimento: ressecção de neuroma interdigital no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - espaco | Espaço | e | do terceiro espaço;do segundo espaço | do terceiro espaço
+  passos: |
+    Incisão dorsal no espaço e ligamento intermetatarsal cortado.
+    Neuroma exposto com pressão plantar e separado dos vasos.
+    Ramos digitais cortados e nervo seccionado bem proximal, com o coto fora da área de apoio.
+    Dedos com boa perfusão. Material enviado para anatomopatológico.
+  pos: carga com sandália rígida conforme tolerância e dormência entre os dedos esperada
+  refs: [C92.4]
+- id: bunionette-sesamoide
+  titulo: Quinto metatarso (bunionette) ou sesamoide
+  regiao: pe
+  lado: m
+  tags: [bunionette, alfaiate, quinto metatarso, sesamoide]
+  diagnostico: "{{doenca}} no pé"
+  procedimento: "{{cirurgia}} no pé"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | e | joanete do quinto dedo;sesamoidite crônica
+    - cirurgia | Cirurgia | e | osteotomia do quinto metatarso;ressecção do sesamoide medial;ressecção do sesamoide lateral
+    - fixacao | Fixação (se osteotomia) | t? | parafuso;fio de Kirschner
+  passos: |
+    {{#se cirurgia = osteotomia do quinto metatarso}}Incisão lateral, proeminência retirada e osteotomia distal em chevron, com a cabeça levada para medial.{{#se fixacao}} Fixação com {{fixacao}}.{{/se}} Cápsula ajustada.{{senao}}Incisão junto ao sesamoide, com o nervo digital protegido. Sesamoide retirado inteiro, com o flexor longo do hálux íntegro e o flexor curto reparado.{{/se}}
+    Dedo alinhado e apoio plantar livre.
+  pos: sandália de solado rígido por 4 semanas e carga conforme tolerância
+  refs: [C87.34, C89.28]
+- id: fascia-plantar
+  titulo: Fascite plantar – liberação
+  regiao: pe
+  lado: m
+  tags: [fascite plantar, esporão, baxter]
+  diagnostico: fascite plantar refratária no pé
+  procedimento: liberação parcial da fáscia plantar no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - baxter | Descompressão do primeiro ramo do plantar lateral | s
+  passos: |
+    Incisão medial no calcanhar, com o ramo calcâneo medial protegido.
+    {{#se baxter}}Fáscia profunda do abdutor aberta, com o nervo livre.{{/se}}
+    Terço medial da fáscia plantar seccionado, com o restante preservado.
+    Arco mantido. Hemostasia conferida.
+  pos: sem carga por 2 semanas, depois progressiva com calçado macio e alongamento do tríceps sural
+  refs: [C88.28]
+- id: aquiles-insercional
+  titulo: Tendinopatia do Aquiles – desbridamento
+  regiao: pe
+  lado: m
+  tags: [aquiles, insercional, haglund, fhl]
+  diagnostico: tendinopatia {{tipo}} do Aquiles
+  procedimento: desbridamento do tendão do Aquiles
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - tipo | Tipo | e | insercional;não insercional
+    - ancoras | Âncoras (se reinserido) | n? | 2;4
+    - fhl | Transferência do flexor longo do hálux | s
+  passos: |
+    Incisão posterior com retalhos espessos e o sural protegido.
+    Tendão aberto na linha média e tecido degenerado retirado.
+    {{#se tipo = insercional}}Bursa e proeminência posterossuperior do calcâneo ressecadas.{{/se}}
+    {{#se fhl}}Flexor longo do hálux transferido ao calcâneo, com o tornozelo em leve equino.{{/se}}
+    Tendão fechado{{#se ancoras}} e reinserido com {{ancoras}} âncoras{{/se}}, sem falha à palpação.
+  pos: sem carga até a pele cicatrizar, bota com calços retirados aos poucos e fortalecimento após 6 a 8 semanas
+  refs: [C88.14, C88.15, C88.17]
+- id: aquiles-cronico
+  titulo: Ruptura crônica do Aquiles
+  regiao: pe
+  lado: m
+  tags: [aquiles, ruptura crônica, v-y, fhl]
+  diagnostico: ruptura crônica do tendão do Aquiles
+  procedimento: reconstrução do tendão do Aquiles
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - falha | Falha após limpeza | n | 2;3;4;5 | | cm | Achados do caso
+    - tecnica | Técnica | e | avanço em V-Y;retalho do gastrocnêmio;transferência do flexor longo do hálux
+  passos: |
+    Incisão posteromedial, com o sural protegido e o paratendão preservado.
+    Cicatriz retirada até tendão sadio, com falha de {{falha}} cm.
+    Reconstrução com {{tecnica}}.
+    Sutura firme com fio inabsorvível, na tensão do lado oposto.
+    Paratendão fechado, sem tensão na pele.
+  pos: imobilização em equino, ganho gradual até neutro em 6 a 8 semanas e reforço prolongado
+  refs: [C53.18, C88.17]
+- id: pe-plano-adulto
+  titulo: Pé plano adquirido do adulto – reconstrução
+  regiao: pe
+  lado: m
+  tags: [pé plano, tibial posterior, fdl, calcâneo, evans]
+  diagnostico: insuficiência do tibial posterior, com plano-valgo flexível do pé
+  procedimento: transferência tendínea e osteotomia para correção do plano-valgo do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - osteotomia | Osteotomia | e | medialização do calcâneo;alongamento da coluna lateral;medialização e alongamento lateral
+    - triceps | Alongamento do tríceps sural | s
+  passos: |
+    {{#se triceps}}Tríceps sural alongado, com dorsiflexão adequada.{{/se}}
+    Via lateral, com o sural protegido. Feita {{osteotomia}}, com fixação estável.
+    Via medial. Tibial posterior doente retirado e flexor longo dos dedos passado por túnel no navicular, com o pé em leve inversão.
+    Ligamento mola avaliado e reforçado.
+    Arco restaurado e calcanhar alinhado, sem hipercorreção.
+  pos: tala em leve equinovaro, sem carga por 6 a 8 semanas, bota e palmilha
+  refs: [C88.2, C88.5, C88.7]
+- id: pe-cavo
+  titulo: Pé cavo-varo – correção
+  regiao: pe
+  lado: m
+  tags: [cavo, varo, dwyer, jones, charcot-marie-tooth]
+  diagnostico: deformidade em cavo-varo do pé
+  procedimento: correção da deformidade em cavo-varo do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - metatarso | Osteotomia do primeiro metatarso | s
+    - jones | Transferência do extensor do hálux (Jones) | s
+  passos: |
+    Fáscia plantar liberada.
+    Osteotomia do calcâneo com cunha lateral, protegendo o sural e os fibulares. Fixação com parafuso.
+    {{#se metatarso}}Osteotomia da base do primeiro metatarso, elevando o primeiro raio.{{/se}}
+    {{#se jones}}Extensor longo do hálux transferido ao colo do metatarso e interfalangiana artrodesada.{{/se}}
+    Calcanhar em leve valgo e pé plantígrado.
+  pos: sem carga por 6 semanas, bota com carga progressiva e órtese se houver doença neurológica
+  refs: [C92.6, C92.7, C92.9, C92.11]
+- id: coalizao-tarsal
+  titulo: Coalizão tarsal – ressecção
+  regiao: pe
+  lado: m
+  tags: [coalizão, barra, calcaneonavicular, talocalcânea, adolescente]
+  diagnostico: coalizão {{tipo}} no pé
+  procedimento: ressecção de coalizão tarsal no pé
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tipo | Tipo | e | calcaneonavicular;talocalcânea
+    - interposicao | Interposição | e | extensor curto dos dedos;gordura
+  passos: |
+    Via {{#se tipo = talocalcânea}}medial sobre o sustentáculo, com o feixe e os tendões protegidos{{senao}}lateral sobre o seio do tarso, com os ramos sensitivos protegidos{{/se}}.
+    Barra retirada em bloco até ver cartilagem normal dos dois lados.
+    Movimento subtalar recuperado.
+    Cera no osso e interposição de {{interposicao}}.
+  pos: gesso por 2 a 3 semanas sem carga e depois movimento e carga progressiva
+  refs: [C88.12, C88.13]
+- id: fibulares
+  titulo: Tendões fibulares – reparo ou luxação
+  regiao: tornozelo
+  lado: m
+  tags: [fibulares, luxação, retináculo, sulco]
+  diagnostico: "{{doenca}} no tornozelo"
+  procedimento: "{{cirurgia}} no tornozelo"
+  anestesia: raqui
+  posicao: em decúbito lateral
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | luxação dos fibulares;ruptura do fibular curto
+    - cirurgia | Cirurgia | e | reparo do retináculo dos fibulares;reparo tendíneo dos fibulares;tenodese dos fibulares
+    - sulco | Aprofundamento do sulco | s
+  passos: |
+    Incisão atrás da fíbula, com o sural protegido, e tendões revisados.
+    {{#se cirurgia = reparo tendíneo dos fibulares}}Fenda desbridada e tendão tubulizado.{{/se}}
+    {{#se cirurgia = tenodese dos fibulares}}Segmento doente retirado e tendão suturado ao vizinho sadio.{{/se}}
+    {{#se sulco}}Sulco da fíbula aprofundado, com superfície lisa.{{/se}}
+    Retináculo reinserido na borda da fíbula. Tendões estáveis em todo o arco.
+  pos: tala por 2 semanas, bota com carga progressiva e eversão contra resistência após 6 semanas
+  refs: [C53.35, C53.36, C88.24]
+- id: tunel-tarso
+  titulo: Túnel do tarso – descompressão
+  regiao: tornozelo
+  lado: m
+  tags: [túnel do tarso, tibial, plantar]
+  diagnostico: síndrome do túnel do tarso no tornozelo
+  procedimento: descompressão do nervo tibial no tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - lesao | Lesão que comprime | t | nenhuma;cisto;varizes | nenhuma | | Achados do caso
+  passos: |
+    Incisão atrás do maléolo medial e retináculo dos flexores aberto, com o ramo calcâneo protegido.
+    Nervo tibial e ramos plantares seguidos até o abdutor do hálux, com a fáscia liberada.
+    Lesão expansiva no trajeto: {{lesao}}.
+    Nervo livre e íntegro. Garrote solto e hemostasia.
+  pos: tala por 10 a 14 dias e depois carga e movimento progressivos
+  refs: [C92.1]
+- id: unha-encravada
+  titulo: Unha encravada – matricectomia
+  regiao: pe
+  lado: m
+  tags: [onicocriptose, winograd, matricectomia, unha]
+  diagnostico: onicocriptose do hálux no pé
+  procedimento: ressecção parcial da unha e da matriz no pé
+  anestesia: local
+  posicao: em decúbito dorsal
+  campos:
+    - borda | Borda | e | lateral;medial;bilateral
+  passos: |
+    Bloqueio digital e garrote no hálux.
+    Borda da unha retirada até a base, cerca de um quarto da largura. Lado: {{borda}}.
+    Matriz correspondente e tecido de granulação removidos até o osso.
+    Garrote retirado, com boa perfusão.
+  fechamento: Lavagem, pontos se necessário e curativo não aderente.
+  pos: elevação por 48 horas, curativo diário, calçado aberto e retorno em 1 semana
+  refs: [C89.45]
+- id: antepe-reumatoide
+  titulo: Antepé reumatoide – reconstrução
+  regiao: pe
+  lado: m
+  tags: [reumatoide, antepé, hoffmann, artrodese]
+  diagnostico: deformidade reumatoide do antepé, no pé
+  procedimento: ressecção das cabeças dos metatarsos menores e artrodese do hálux no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  passos: |
+    Cabeças do segundo ao quinto metatarsos ressecadas em arco regular, com bordas lisas.
+    Dedos realinhados e fixados com fios de Kirschner.
+    Artrodese da primeira metatarsofalangiana, com placa e parafuso, em leve dorsiflexão e valgo.
+    Apoio plantar sem saliências e dedos com boa perfusão.
+  pos: apoio no calcanhar por 4 semanas, fios por 4 a 6 semanas e ajuste dos imunossupressores com a reumatologia
+  refs: [C90.4, C87.32]
+- id: charcot-pe
+  titulo: Pé de Charcot – ressecção ou artrodese
+  regiao: pe
+  lado: m
+  tags: [charcot, neuropático, diabetes, úlcera]
+  diagnostico: artropatia de Charcot no pé
+  procedimento: "{{cirurgia}} no pé"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - cirurgia | Cirurgia | e | ressecção de proeminência óssea;artrodese do mediopé
+    - ulcera | Úlcera | e | ausente;presente, sem osteomielite;presente, com osteomielite | | | Achados do caso
+    - fixacao | Fixação (se artrodese) | t? | parafusos longos e placa;fixador circular
+  passos: |
+    Úlcera {{ulcera}}. Pulsos conferidos antes da cirurgia.
+    {{#se cirurgia = ressecção de proeminência óssea}}Incisão fora da área de apoio e saliência plantar retirada até ficar lisa.{{senao}}Articulações do mediopé preparadas até sangrar, cunha corretiva retirada e arco realinhado. Fixação{{#se fixacao}} com {{fixacao}}{{/se}}, estável.{{/se}}
+    Fragmento ósseo enviado para cultura e anatomopatológico.
+    Pé plantígrado, sem saliência.
+  pos: sem carga por 10 a 12 semanas se artrodese, controle glicêmico rigoroso e calçado especial
+  refs: [C91.1, "Campbell 15ª ed., cap. 91"]

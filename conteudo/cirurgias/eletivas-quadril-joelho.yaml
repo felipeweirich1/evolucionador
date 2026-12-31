@@ -1,0 +1,680 @@
+- id: atq-anterior
+  titulo: Artroplastia total do quadril – via anterior direta
+  regiao: quadril
+  lado: m
+  tags: [atq, prótese, coxartrose, via anterior]
+  diagnostico: coxartrose do quadril
+  procedimento: artroplastia total por via anterior direta do quadril
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - copa | Copa | t | 50 mm;52 mm;54 mm
+    - haste | Haste | t
+    - cabeca | Cabeça | t | 32 mm;36 mm
+    - acido_tranexamico | Ácido tranexâmico | s | | sim
+  passos: |
+    Incisão anterior e fáscia aberta sobre o tensor, protegendo o cutâneo lateral da coxa.{{#se acido_tranexamico}} Feito ácido tranexâmico.{{/se}}
+    Intervalo entre tensor e sartório. Vasos circunflexos coagulados, cápsula aberta e colo cortado.
+    Acetábulo fresado e copa {{copa}} firme, com posição conferida na escopia.
+    Membro em extensão, adução e rotação externa. Fêmur preparado e haste {{haste}} implantada, com cabeça {{cabeca}}.
+    Quadril estável, com comprimento equilibrado.
+  pos: carga conforme tolerância com andador, profilaxia de trombose e RX de controle
+  refs: [C4.7]
+- id: revisao-atq
+  titulo: Revisão de artroplastia do quadril
+  regiao: quadril
+  lado: m
+  tags: [revisão, atq, soltura, osteotomia trocantérica, prótese]
+  diagnostico: "{{motivo}} da artroplastia do quadril"
+  procedimento: revisão {{componentes}} da artroplastia do quadril
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - motivo | Motivo | e | soltura asséptica;instabilidade;desgaste do polietileno
+    - componentes | Componentes revisados | e | acetabular;femoral;acetabular e femoral
+    - implantes | Implantes novos | t
+    - osteotomia | Osteotomia trocantérica estendida | s
+    - enxerto | Enxerto ósseo | s | | | | Achados do caso
+  passos: |
+    Acesso pela cicatriz prévia e via posterolateral, com o ciático protegido. Líquido e tecidos enviados para cultura.
+    {{#se osteotomia}}Osteotomia trocantérica estendida, com o vasto lateral preso ao fragmento.{{/se}}
+    Prótese luxada e estabilidade de cada componente testada. Retirada com perda óssea mínima.
+    {{#se enxerto}}Falhas preenchidas com enxerto.{{/se}}
+    Osso preparado até área firme e implantados {{implantes}}.
+    {{#se osteotomia}}Fragmento trocantérico reduzido e fixado com cabos.{{/se}}
+    Quadril estável, com comprimento equilibrado.
+  pos: carga protegida conforme a fixação, cuidados para evitar luxação, profilaxia de trombose e aguardar culturas
+  refs: [C4.15, C4.21, C4.29]
+- id: dair-quadril
+  titulo: Infecção de prótese do quadril – desbridamento com retenção (DAIR)
+  regiao: quadril
+  lado: m
+  tags: [dair, infecção, prótese, desbridamento]
+  diagnostico: infecção aguda da artroplastia do quadril
+  procedimento: desbridamento, troca dos componentes modulares e retenção da prótese do quadril
+  anestesia: geral
+  antibiotico: conforme infectologia, após coleta das culturas
+  posicao: em decúbito lateral
+  campos:
+    - amostras | Amostras para cultura | n | 5;6
+    - modulares | Componentes trocados | t | cabeça e polietileno;cabeça
+  passos: |
+    Acesso pela cicatriz prévia. Prótese luxada, com {{modulares}} retirados.
+    Colhidas {{amostras}} amostras de líquido e tecidos.
+    Desbridamento por planos, com retirada de todo tecido desvitalizado. Componentes firmes.
+    Superfícies escovadas e lavagem abundante com soro e antisséptico.
+    Campos, luvas e instrumentais trocados. Colocados novos {{modulares}} e quadril reduzido, estável.
+  fechamento: Hemostasia, dreno, fechamento por planos com fio monofilamentar e curativo.
+  pos: antibiótico guiado por cultura com a infectologia, carga conforme tolerância e profilaxia de trombose
+  refs: [C4.8]
+- id: espacador-quadril
+  titulo: Infecção de prótese do quadril – retirada e espaçador
+  regiao: quadril
+  lado: m
+  tags: [infecção, espaçador, dois tempos, prótese]
+  diagnostico: infecção crônica da artroplastia do quadril
+  procedimento: retirada da prótese e colocação de espaçador com antibiótico no quadril
+  anestesia: geral
+  antibiotico: conforme infectologia, após coleta das culturas
+  posicao: em decúbito lateral
+  campos:
+    - amostras | Amostras para cultura | n | 5;6
+    - antibiotico_cimento | Antibiótico no cimento | t
+    - osteotomia | Osteotomia trocantérica estendida | s
+  passos: |
+    Acesso pela cicatriz prévia, com o ciático protegido. Colhidas {{amostras}} amostras.
+    {{#se osteotomia}}Osteotomia trocantérica estendida para retirar a haste.{{/se}}
+    Copa, haste e todo o cimento retirados. Desbridamento até tecido sadio e canal fresado.
+    Lavagem abundante. Espaçador de cimento com {{antibiotico_cimento}} moldado e colocado.
+    {{#se osteotomia}}Fragmento trocantérico fixado com cabos.{{/se}}
+    Quadril reduzido e estável.
+  fechamento: Hemostasia, dreno, fechamento por planos e curativo.
+  pos: carga parcial, antibiótico guiado por cultura, controle de VHS e PCR e reimplante em segundo tempo
+  refs: ["Campbell 15ª ed., cap. 4 (infecção na artroplastia do quadril)"]
+- id: girdlestone
+  titulo: Ressecção da cabeça femoral (Girdlestone)
+  regiao: quadril
+  lado: m
+  tags: [girdlestone, ressecção, infecção, salvamento]
+  diagnostico: "{{motivo}} do quadril"
+  procedimento: artroplastia de ressecção do quadril
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - motivo | Motivo | e | artrite séptica com destruição;falha de osteossíntese infectada;infecção da prótese
+  passos: |
+    Acesso ao quadril com o ciático protegido. Coleção drenada e amostras enviadas para cultura.
+    Cabeça e colo ressecados na linha intertrocantérica, com a borda alisada.
+    Cartilagem e osso doente do acetábulo retirados até sangrar.
+    Lavagem abundante. Membro sem bloqueio ao movimento.
+  fechamento: Hemostasia, dreno, fechamento frouxo e curativo.
+  pos: tração ou repouso com o membro alinhado no início, antibiótico guiado por cultura e marcha com apoio
+  refs: [C24.17]
+- id: descompressao-cabeca-femoral
+  titulo: Descompressão da cabeça femoral – osteonecrose
+  regiao: quadril
+  lado: m
+  tags: [osteonecrose, descompressão, ficat, necrose avascular]
+  diagnostico: osteonecrose da cabeça femoral, Ficat {{ficat}}, no quadril
+  procedimento: descompressão percutânea da cabeça femoral no quadril
+  anestesia: raqui
+  posicao: em mesa de tração
+  campos:
+    - ficat | Ficat | e | I;IIA;IIB
+    - passagens | Passagens do pino | n | 2;3
+    - enxerto | Enxerto ou concentrado de medula | s
+  passos: |
+    Pino de 3,2 mm por entrada lateral única, na altura da parte superior do trocanter menor.
+    Avanço pelo colo até a lesão, com controle em AP e perfil.
+    Feitas {{passagens}} passagens na área de necrose, sem perfurar a cartilagem.
+    {{#se enxerto}}Enxerto ou concentrado de medula aplicado pelo trajeto.{{/se}}
+  fechamento: Ponto único na pele e curativo.
+  pos: carga de cerca de 50% por 5 a 6 semanas, depois progressiva, sem impacto
+  alertas:
+    - { se: "ficat = IIB", texto: "O resultado da descompressão é melhor em lesões pequenas, Ficat I e IIA (Campbell 15ª, cap. 7)." }
+  refs: [C7.6]
+- id: osteotomia-periacetabular
+  titulo: Osteotomia periacetabular (Ganz)
+  regiao: quadril
+  lado: m
+  tags: [displasia, ganz, periacetabular, preservação]
+  diagnostico: displasia acetabular do quadril
+  procedimento: osteotomia periacetabular no quadril
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - parafusos | Parafusos | n | 3;4
+    - osteocondroplastia | Osteocondroplastia do colo | s
+  passos: |
+    Via anterior modificada, com o cutâneo lateral da coxa protegido e os abdutores preservados.
+    Osteotomias do ísquio, do ramo púbico e do ilíaco, com a coluna posterior íntegra, sob escopia.
+    Fragmento liberado e girado para cobrir a cabeça na frente e na lateral, sem retroversão.
+    Fixação com {{parafusos}} parafusos do ilíaco ao fragmento.
+    {{#se osteocondroplastia}}Junção cabeça-colo remodelada.{{/se}}
+    Movimento sem impacto e cobertura corrigida na escopia.
+  pos: carga parcial por 6 a 8 semanas, flexão até 90 graus, sem exercício resistido e profilaxia de trombose
+  refs: [C7.3, C7.4]
+- id: artroscopia-quadril
+  titulo: Artroscopia do quadril – impacto e lábio
+  regiao: quadril
+  lado: m
+  tags: [artroscopia, impacto femoroacetabular, came, pincer, lábio]
+  diagnostico: impacto femoroacetabular do tipo {{tipo}} no quadril
+  procedimento: artroscopia do quadril
+  anestesia: geral
+  posicao: em decúbito dorsal, em mesa de tração
+  campos:
+    - tipo | Tipo | e | came;pincer;misto
+    - labio | Lábio | e | reparado com âncoras;desbridado;íntegro | | | Achados do caso
+    - ancoras | Âncoras (se usadas) | n? | 2;3;4
+    - corpos | Corpos livres retirados | s | | | | Achados do caso
+  passos: |
+    Tração e portais anterolateral e anterior sob escopia. Capsulotomia entre os portais.
+    Lábio {{labio}}{{#se ancoras}}, com {{ancoras}} âncora(s){{/se}}.{{#se corpos}} Corpos livres retirados.{{/se}}
+    {{#se tipo != came}}Rebordo acetabular regularizado.{{/se}}
+    {{#se tipo != pincer}}Sem tração, junção cabeça-colo remodelada com broca, poupando os vasos retinaculares.{{/se}}
+    Teste dinâmico sem impacto. Cápsula reparada.
+  fechamento: Pontos nos portais e curativo.
+  pos: toque do pé ao solo por 2 semanas, movimento precoce sem extremos e sem impacto por 2 a 3 meses
+  refs: [C56.34, C56.35, C56.38]
+- id: isquiotibiais-proximais
+  titulo: Reinserção proximal dos isquiotibiais
+  regiao: quadril
+  lado: f
+  tags: [isquiotibiais, avulsão, ísquio, esporte]
+  diagnostico: avulsão proximal dos isquiotibiais da coxa
+  procedimento: reinserção dos isquiotibiais no ísquio na coxa
+  anestesia: geral
+  posicao: em decúbito ventral
+  campos:
+    - ancoras | Âncoras | n | 2;3;4;5
+  passos: |
+    Incisão na prega glútea, com o cutâneo posterior da coxa protegido e o glúteo máximo afastado para cima.
+    Hematoma drenado, tendões identificados e ciático isolado e protegido.
+    Ísquio limpo até sangrar e {{ancoras}} âncora(s) na inserção.
+    Tendões suturados e trazidos ao ísquio com o joelho fletido. Reparo sem tensão.
+  pos: órtese evitando flexão do quadril com extensão do joelho, carga parcial por 4 a 6 semanas e reforço depois de 3 meses
+  refs: [C53.28]
+- id: ressalto-externo
+  titulo: Ressalto externo do quadril – trato iliotibial
+  regiao: quadril
+  lado: m
+  tags: [ressalto, coxa saltans, trato iliotibial, bursite]
+  diagnostico: ressalto externo do quadril
+  procedimento: alongamento do trato iliotibial no quadril
+  anestesia: raqui
+  posicao: em decúbito lateral
+  passos: |
+    Incisão de 10 cm sobre o trocanter maior e trato iliotibial aberto no sentido das fibras.
+    Bursa inflamada retirada.
+    Seis cortes transversos de 1,5 cm, alternados na frente e atrás.
+    Quadril movido em adução e rotação, sem ressalto.
+  fechamento: Lavagem, hemostasia, trato deixado aberto, pele fechada e curativo.
+  pos: carga livre, muletas por 3 a 5 dias e alongamento progressivo
+  refs: [C7.9]
+- id: artrodese-quadril
+  titulo: Artrodese do quadril
+  regiao: quadril
+  lado: m
+  tags: [artrodese, quadril, placa]
+  diagnostico: artropatia terminal do quadril
+  procedimento: artrodese com dupla placa do quadril
+  anestesia: geral
+  posicao: em decúbito lateral
+  passos: |
+    Via de Watson-Jones, com osteotomia do trocanter e da espinha anteroinferior.
+    Quadril luxado, cartilagem retirada e cabeça recolocada em contato amplo.
+    Posição de 20 a 30 graus de flexão, com adução e rotação externa discretas, conferida.
+    Placa lateral do ilíaco ao fêmur, com compressão, e placa anterior de reforço.
+    Trocanter fixado. Escopia com contato ósseo e posição mantidos.
+  pos: carga protegida por 10 a 12 semanas e profilaxia de trombose
+  refs: [C6.3]
+- id: atj-unicompartimental
+  titulo: Artroplastia unicompartimental do joelho
+  regiao: joelho
+  lado: m
+  tags: [unicompartimental, uni, prótese, gonartrose]
+  diagnostico: gonartrose {{compartimento}} do joelho
+  procedimento: artroplastia unicompartimental do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - compartimento | Compartimento | e | medial;lateral | medial
+    - femur | Fêmur | t
+    - tibia | Tíbia | t
+    - polietileno | Polietileno | n | 8;9;10 | | mm
+  passos: |
+    Incisão ao lado do tendão patelar e artrotomia sem abrir o vasto. Demais compartimentos e cruzado anterior preservados.
+    Osteófitos retirados. Corte da tíbia com guia, poupando a inserção dos cruzados.
+    Espaços em flexão e extensão iguais. Fêmur preparado e menisco restante retirado.
+    Fêmur {{femur}} e tíbia {{tibia}} cimentados, com polietileno de {{polietileno}} mm. Excesso de cimento retirado.
+    Arco completo, estável e sem hipercorreção.
+  pos: carga conforme tolerância, movimento no primeiro dia e profilaxia de trombose
+  refs: [C8.12]
+- id: artroplastia-patelofemoral
+  titulo: Artroplastia patelofemoral
+  regiao: joelho
+  lado: m
+  tags: [patelofemoral, prótese, patela]
+  diagnostico: artrose patelofemoral isolada do joelho
+  procedimento: artroplastia patelofemoral do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - troclea | Componente troclear | t
+    - patela | Componente patelar | t
+  passos: |
+    Incisão mediana e artrotomia medial, sem lesar os meniscos. Compartimentos femorotibiais preservados.
+    Corte anterior do fêmur perpendicular à linha de Whiteside, sem entalhe na cortical.
+    Leito da tróclea preparado e patela cortada, mantendo a espessura.
+    Cimentados tróclea {{troclea}} e patela {{patela}}.
+    Patela centrada em todo o arco, sem ressalto.
+  pos: carga conforme tolerância, movimento precoce e profilaxia de trombose
+  refs: [C8.13]
+- id: revisao-atj
+  titulo: Revisão de artroplastia do joelho
+  regiao: joelho
+  lado: m
+  tags: [revisão, atj, prótese, soltura]
+  diagnostico: "{{motivo}} da artroplastia do joelho"
+  procedimento: revisão da artroplastia do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - motivo | Motivo | e | soltura asséptica;instabilidade;rigidez;desgaste do polietileno;segundo tempo de infecção
+    - femur | Fêmur (com haste) | t
+    - tibia | Tíbia (com haste) | t
+    - polietileno | Polietileno | t
+    - falha | Falha óssea | e | tratada com cunhas metálicas;tratada com cones;tratada com enxerto;pequena, preenchida com cimento | | | Achados do caso
+  passos: |
+    Acesso pela cicatriz prévia e artrotomia medial. Sinovectomia e amostras enviadas para cultura.
+    Componentes soltos do cimento com serras e osteótomos finos, com perda óssea mínima.
+    Tíbia refeita primeiro, depois espaços em flexão e extensão equilibrados. Falha óssea {{falha}}.
+    Implantados fêmur {{femur}}, tíbia {{tibia}} e polietileno {{polietileno}}.
+    Joelho estável, com extensão completa e patela centrada.
+  fechamento: Lavagem, hemostasia, fechamento por planos e curativo.
+  pos: carga conforme a fixação, movimento conforme a pele, profilaxia de trombose e aguardar culturas
+  refs: ["Campbell 15ª ed., cap. 8 (revisão da artroplastia do joelho)"]
+- id: espacador-joelho
+  titulo: Infecção de prótese do joelho – desbridamento ou espaçador
+  regiao: joelho
+  lado: m
+  tags: [infecção, espaçador, dair, prótese]
+  diagnostico: infecção da artroplastia do joelho
+  procedimento: "{{conduta}} no joelho"
+  anestesia: geral
+  antibiotico: conforme infectologia, após coleta das culturas
+  posicao: em decúbito dorsal
+  campos:
+    - conduta | Cirurgia | e | desbridamento com troca do polietileno e retenção da prótese;retirada da prótese e colocação de espaçador com antibiótico
+    - amostras | Amostras para cultura | n | 5;6
+    - cimento | Antibiótico no cimento (se espaçador) | t?
+  passos: |
+    Acesso pela cicatriz prévia. Colhidas {{amostras}} amostras de líquido e tecidos. Sinovectomia ampla.
+    {{#se conduta = desbridamento com troca do polietileno e retenção da prótese}}Polietileno retirado, componentes firmes e escovados.{{senao}}Componentes e cimento retirados, canais e osso desbridados.{{/se}}
+    Lavagem abundante com soro e antisséptico. Campos, luvas e instrumentais trocados.
+    {{#se conduta = desbridamento com troca do polietileno e retenção da prótese}}Polietileno novo colocado, joelho estável.{{senao}}Espaçador de cimento{{#se cimento}} com {{cimento}}{{/se}} colocado, com o joelho alinhado e estável.{{/se}}
+  fechamento: Hemostasia, dreno, fechamento por planos e curativo.
+  pos: antibiótico guiado por cultura com a infectologia, controle de VHS e PCR e carga conforme a estabilidade
+  refs: ["Campbell 15ª ed., cap. 8 (infecção na artroplastia do joelho)"]
+- id: artrodese-joelho
+  titulo: Artrodese do joelho
+  regiao: joelho
+  lado: m
+  tags: [artrodese, joelho, haste, salvamento]
+  diagnostico: "{{motivo}} do joelho"
+  procedimento: artrodese do joelho
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - motivo | Motivo | e | falha de artroplastia infectada;artropatia terminal;perda do aparelho extensor
+    - fixacao | Fixação | e | haste longa bloqueada;dupla placa;fixador externo circular
+  passos: |
+    Acesso pela cicatriz prévia e retirada de todo tecido fibroso. Material enviado para cultura.
+    Fêmur e tíbia preparados até osso que sangra, com contato amplo.
+    Joelho em discreta flexão e valgo, com rotação conferida.
+    Fixação com {{fixacao}}, com compressão do foco e enxerto nas falhas.
+    Escopia com bom contato e eixo.
+  pos: carga parcial inicial, progressiva conforme a consolidação
+  refs: [C8.14, C9.2]
+- id: osteotomia-tibial-alta
+  titulo: Osteotomia tibial alta – cunha de abertura medial
+  regiao: joelho
+  lado: m
+  tags: [osteotomia, tibial alta, varo, gonartrose]
+  diagnostico: gonartrose medial com varo do joelho
+  procedimento: osteotomia valgizante da tíbia proximal no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - abertura | Abertura | n | 8;10;12 | | mm
+    - enxerto | Enxerto na abertura | s
+  passos: |
+    Incisão medial, com o tendão patelar protegido e afastador atrás da tíbia para os vasos.
+    Dois fios-guia em direção à cabeça da fíbula, a mais de 1,5 cm da articulação.
+    Osteotomia com 1 cm de dobradiça lateral preservada e abertura lenta de {{abertura}} mm.
+    {{#se enxerto}}Falha preenchida com enxerto.{{/se}}
+    Eixo mecânico e inclinação da tíbia conferidos. Placa medial bloqueada.
+    Dobradiça lateral íntegra na escopia.
+  pos: movimento precoce, toque do pé ao solo por 6 semanas, carga conforme o calo e profilaxia de trombose
+  refs: [C10.11]
+- id: osteotomia-femoral-distal
+  titulo: Osteotomia femoral distal – cunha de abertura lateral
+  regiao: joelho
+  lado: m
+  tags: [osteotomia, valgo, fêmur distal]
+  diagnostico: gonartrose lateral com valgo do joelho
+  procedimento: osteotomia varizante do fêmur distal no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - abertura | Abertura | n | 6;8;10 | | mm
+    - enxerto | Enxerto na abertura | s | | sim
+  passos: |
+    Via lateral, com o vasto levantado do septo, perfurantes coaguladas e vasos poplíteos protegidos.
+    Fio-guia em direção ao tubérculo dos adutores, parando a 1 cm da cortical medial.
+    Osteotomia com a dobradiça medial preservada e abertura lenta de {{abertura}} mm.
+    {{#se enxerto}}Falha preenchida com enxerto.{{/se}}
+    Eixo mecânico conferido. Placa lateral bloqueada.
+  pos: movimento precoce, toque do pé ao solo por 6 semanas, carga conforme o calo e profilaxia de trombose
+  refs: [C10.14]
+- id: mpfl
+  titulo: Instabilidade patelar – reconstrução medial
+  regiao: joelho
+  lado: m
+  tags: [mpfl, luxação da patela, instabilidade, ligamento patelofemoral medial]
+  diagnostico: instabilidade recorrente da patela no joelho
+  procedimento: reconstrução do ligamento patelofemoral medial no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - enxerto | Enxerto | e | semitendíneo;grácil | grácil
+    - cartilagem | Cartilagem | t | sem lesão relevante;condropatia da patela | sem lesão relevante | | Achados do caso
+  passos: |
+    Artroscopia com patela lateralizada e cartilagem {{cartilagem}}.
+    Retirado enxerto de {{enxerto}}. Fixação na borda superomedial da patela e quadríceps.
+    Enxerto passado entre o retináculo e a cápsula, fora da articulação.
+    Túnel femoral entre o tubérculo dos adutores e o epicôndilo, conferido na escopia em perfil.
+    Isometria testada e fixação com parafuso de interferência, sem tensão excessiva.
+    Patela centrada, com movimento completo.
+  pos: imobilizador por poucos dias, carga com muletas e ganho progressivo de movimento
+  refs: [C52.1]
+- id: tuberosidade-tibial-realinhamento
+  titulo: Osteotomia da tuberosidade tibial (Fulkerson)
+  regiao: joelho
+  lado: m
+  tags: [fulkerson, tat, tuberosidade, instabilidade patelar]
+  diagnostico: desalinhamento patelofemoral do joelho
+  procedimento: anteromedialização da tuberosidade tibial no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - medial | Medialização | n | 8;10;12 | | mm
+    - parafusos | Parafusos | n | 2;3
+  passos: |
+    Incisão lateral ao tendão patelar e tuberosidade exposta, com o compartimento anterior protegido.
+    Osteotomia oblíqua, com a ponta distal mantida como dobradiça.
+    Tuberosidade levada {{medial}} mm para medial e para a frente.
+    Trajeto da patela testado e fixação com {{parafusos}} parafusos com cabeça sepultada.
+    Patela centrada. Retináculo medial ajustado.
+  pos: imobilizador em extensão, carga parcial por 6 semanas e flexão progressiva
+  refs: [C52.3]
+- id: lcp-reconstrucao
+  titulo: Reconstrução do ligamento cruzado posterior
+  regiao: joelho
+  lado: m
+  tags: [lcp, cruzado posterior, artroscopia]
+  diagnostico: lesão do ligamento cruzado posterior do joelho
+  procedimento: reconstrução artroscópica do ligamento cruzado posterior do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - enxerto | Enxerto | t | flexores autólogos;tendão do quadríceps;tendão de banco
+    - diametro | Diâmetro | n | 8;9;10 | | mm
+  passos: |
+    Artroscopia confirma a lesão. Restos do ligamento limpos, preservando as fibras boas.
+    Portal posteromedial e face posterior da tíbia exposta, com os vasos protegidos.
+    Túnel tibial sob escopia, saindo na inserção anatômica, e túnel femoral no côndilo medial.
+    Passado enxerto de {{enxerto}} de {{diametro}} mm, fixado primeiro no fêmur.
+    Fixação na tíbia com o joelho fletido e gaveta posterior reduzida.
+    Gaveta negativa e arco completo. Pulsos presentes.
+  pos: órtese em extensão com apoio posterior da tíbia, flexão passiva em prono e sem isquiotibiais ativos no início
+  refs: [C56.25]
+- id: canto-posterolateral-reconstrucao
+  titulo: Reconstrução do canto posterolateral
+  regiao: joelho
+  lado: m
+  tags: [canto posterolateral, laprade, colateral lateral, poplíteo]
+  diagnostico: instabilidade posterolateral do joelho
+  procedimento: reconstrução anatômica do canto posterolateral do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - enxerto | Enxerto | t | tendão de Aquiles de banco;flexores autólogos
+  passos: |
+    Incisão lateral em taco de hóquei, com o nervo fibular isolado e protegido.
+    Túneis na cabeça da fíbula e na tíbia proximal, com proteção posterior.
+    Inserções do colateral lateral e do poplíteo marcadas no fêmur, a cerca de 18 mm uma da outra, com dois túneis.
+    Passado enxerto de {{enxerto}}, refazendo colateral, poplíteo e poplíteo-fibular.
+    Fixação com parafusos de interferência, com o joelho em leve flexão, valgo e rotação neutra.
+    Varo e rotação externa estáveis.
+  pos: sem carga por 6 semanas, imobilizador no início e movimento protegido
+  refs: [C50.12]
+- id: lca-extra-articular
+  titulo: Reconstrução do LCA com reforço anterolateral
+  regiao: joelho
+  lado: m
+  tags: [lca, lal, ligamento anterolateral, revisão, esporte]
+  diagnostico: lesão do ligamento cruzado anterior com instabilidade rotacional do joelho
+  procedimento: reconstrução do ligamento cruzado anterior e do anterolateral do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - enxerto_lca | Enxerto do LCA | t | flexores quádruplos;tendão patelar;tendão do quadríceps
+    - diametro | Diâmetro | n | 8;9;10 | | mm
+    - reforco | Reforço lateral | e | enxerto de grácil;fita do trato iliotibial
+    - meniscos | Meniscos | t | íntegros;suturados;regularizados | íntegros | | Achados do caso
+  passos: |
+    Artroscopia confirma a lesão. Meniscos {{meniscos}}.
+    Enxerto de {{enxerto_lca}} preparado, com {{diametro}} mm.
+    Túneis femoral e tibial nas inserções anatômicas. Enxerto passado e fixado, sem impacto no teto.
+    Reforço lateral com {{reforco}}, fixado atrás e acima do epicôndilo, com o joelho em leve flexão.
+    Lachman e pivô negativos, com extensão completa.
+  pos: carga conforme tolerância, extensão completa desde o início, reabilitação por fases e volta ao esporte após critérios
+  refs: [C56.24]
+- id: sutura-meniscal
+  titulo: Sutura do menisco
+  regiao: joelho
+  lado: m
+  tags: [menisco, sutura, alça de balde, artroscopia]
+  diagnostico: lesão do menisco {{menisco}} do joelho
+  procedimento: sutura artroscópica do menisco {{menisco}} do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - menisco | Menisco | e | medial;lateral
+    - tecnica | Técnica | e | de dentro para fora;de fora para dentro;toda interna
+    - pontos | Pontos | n | 2;3;4;5
+    - lesao | Tipo de lesão | t | longitudinal na zona vermelha;alça de balde | | | Achados do caso
+  passos: |
+    Artroscopia com lesão {{lesao}}. Demais estruturas preservadas.
+    Lesão reduzida e bordas raspadas até sangrar.
+    Sutura {{tecnica}}, com {{pontos}} ponto(s) vertical(is), protegendo {{#se menisco = lateral}}o nervo fibular{{senao}}o nervo safeno{{/se}}.
+    Menisco estável à palpação e na flexão.
+  fechamento: Pontos nos portais e curativo.
+  pos: movimento de 0 a 90 graus, carga em extensão com muletas e sem agachar por 3 a 4 meses
+  refs: [C56.5, C56.6]
+- id: raiz-meniscal
+  titulo: Reparo da raiz do menisco
+  regiao: joelho
+  lado: m
+  tags: [raiz, menisco, transtibial, artroscopia]
+  diagnostico: lesão da raiz posterior do menisco {{menisco}} do joelho
+  procedimento: reparo transtibial da raiz do menisco {{menisco}} do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - menisco | Menisco | e | medial;lateral
+    - fios | Fios na raiz | n | 2;3
+  passos: |
+    Artroscopia confirma a lesão da raiz. Leito ósseo raspado.
+    Túnel tibial até a inserção anatômica, por pequena incisão anterior.
+    Passados {{fios}} fios na raiz com passador, trazidos pelo túnel.
+    Raiz reduzida e fios fixados na cortical anterior.
+    Menisco estável, sem extrusão no teste.
+  fechamento: Pontos nas incisões e curativo.
+  pos: sem carga por 6 semanas, flexão até 90 graus nesse período e sem agachar por 4 meses
+  refs: [C56.9]
+- id: menisco-discoide
+  titulo: Menisco discoide – remodelação
+  regiao: joelho
+  lado: m
+  tags: [discoide, menisco lateral, criança, artroscopia]
+  diagnostico: menisco lateral discoide sintomático do joelho
+  procedimento: meniscoplastia artroscópica lateral do joelho
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - estabilidade | Borda periférica | e | estável;instável, suturada | | | Achados do caso
+  passos: |
+    Artroscopia com menisco lateral cobrindo o planalto.
+    Parte central retirada, deixando borda equilibrada com largura de um menisco normal.
+    Borda periférica {{estabilidade}}. Cartilagem preservada.
+    Extensão completa, sem ressalto.
+  fechamento: Pontos nos portais e curativo.
+  pos: carga conforme tolerância e fortalecimento, com proteção maior se houve sutura
+  refs: [C56.4]
+- id: osteocondral-joelho
+  titulo: Lesão osteocondral do joelho
+  regiao: joelho
+  lado: m
+  tags: [osteocondrite, cartilagem, mosaicoplastia, microfratura, corpo livre]
+  diagnostico: lesão osteocondral {{local}} do joelho
+  procedimento: "{{tratamento}} no joelho"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - local | Local | t | do côndilo medial;do côndilo lateral;da tróclea;da patela
+    - tratamento | Tratamento | e | transferência osteocondral autóloga;fixação do fragmento;microfraturas;retirada de corpo livre
+    - tamanho | Tamanho da lesão | n | 10;15;20 | | mm | Achados do caso
+  passos: |
+    Artroscopia com lesão de {{tamanho}} mm, bordas instáveis e restante da articulação preservado.
+    {{#se tratamento = transferência osteocondral autóloga}}Leito preparado em ângulo reto. Cilindro retirado de área sem carga e encaixado rente à cartilagem.{{/se}}
+    {{#se tratamento = fixação do fragmento}}Leito limpo e perfurado, fragmento reduzido e fixado com parafusos sepultados.{{/se}}
+    {{#se tratamento = microfraturas}}Bordas regularizadas e osso subcondral perfurado até sangrar.{{/se}}
+    {{#se tratamento = retirada de corpo livre}}Corpo livre retirado e leito regularizado. Recessos posteriores revisados.{{/se}}
+    Superfície estável no teste.
+  pos: movimento precoce e carga conforme o tratamento, com proteção de 6 a 12 semanas se houve reparo
+  refs: [C56.11, C56.14, C56.15]
+- id: cisto-baker
+  titulo: Cisto poplíteo (Baker) – ressecção
+  regiao: joelho
+  lado: m
+  tags: [baker, cisto poplíteo]
+  diagnostico: cisto poplíteo sintomático do joelho
+  procedimento: ressecção do cisto poplíteo do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal, com o quadril em rotação externa
+  garrote: true
+  passos: |
+    Incisão posteromedial na interlinha, com o safeno protegido.
+    Cisto entre o gastrocnêmio medial e o semimembranoso, solto até a cápsula posterior.
+    Pedículo ligado na base e cisto retirado inteiro. Comunicação com a articulação fechada.
+    Material enviado para anatomopatológico.
+  pos: imobilizador por conforto, carga conforme tolerância e movimento após ceder a dor
+  refs: [C10.7]
+- id: artrofibrose-joelho
+  titulo: Rigidez do joelho – liberação
+  regiao: joelho
+  lado: m
+  tags: [artrofibrose, rigidez, quadricepsplastia, thompson, judet]
+  diagnostico: rigidez em extensão do joelho
+  procedimento: "{{tecnica}} do joelho"
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - tecnica | Técnica | e | liberação artroscópica de aderências;quadricepsplastia
+    - antes | Flexão antes | n | 30;45;60 | | graus | Achados do caso
+    - depois | Flexão ao final | n | 100;110;120 | | graus | Achados do caso
+  passos: |
+    Flexão inicial de {{antes}} graus.
+    {{#se tecnica = quadricepsplastia}}Via anterior. Reto femoral separado dos vastos, cápsula anterior aberta e vasto intermédio fibroso retirado.{{senao}}Aderências retiradas do fundo de saco, dos recessos e do intercôndilo.{{/se}}
+    Flexão suave e progressiva, sem força brusca, até {{depois}} graus.
+    Aparelho extensor íntegro. Hemostasia rigorosa.
+  fechamento: Fechamento por planos, dreno se necessário e curativo.
+  pos: analgesia multimodal, movimento passivo desde o primeiro dia e fisioterapia intensiva
+  refs: [C56.31, C50.32]
+- id: retinaculo-sinovectomia
+  titulo: Artroscopia do joelho – retináculo lateral ou sinovectomia
+  regiao: joelho
+  lado: m
+  tags: [retináculo lateral, sinovectomia, plica, artroscopia]
+  diagnostico: "{{doenca}} do joelho"
+  procedimento: "{{cirurgia}} do joelho"
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | hiperpressão patelar lateral;sinovite crônica;plica sintomática
+    - cirurgia | Cirurgia | e | liberação artroscópica do retináculo lateral;sinovectomia artroscópica;ressecção artroscópica de plica
+  passos: |
+    Artroscopia com meniscos e cruzados íntegros.
+    {{#se cirurgia = liberação artroscópica do retináculo lateral}}Retináculo lateral aberto do polo superior da patela até o tendão patelar, sem lesar o vasto lateral. Patela centrada.{{/se}}
+    {{#se cirurgia = sinovectomia artroscópica}}Sinovial retirada de todos os recessos, com portais posteriores quando preciso. Amostra enviada para anatomopatológico.{{/se}}
+    {{#se cirurgia = ressecção artroscópica de plica}}Plica retirada até a base, sem lesar a cápsula.{{/se}}
+    Hemostasia conferida com o fluxo fechado.
+  fechamento: Pontos nos portais e curativo compressivo.
+  pos: carga conforme tolerância, gelo, movimento precoce e atenção a hemartrose
+  refs: [C56.12, C56.27, C56.28]
+- id: bursectomia
+  titulo: Bursectomia – pré-patelar ou olecraniana
+  regiao: geral
+  tags: [bursite, bursectomia, pré-patelar, olécrano]
+  diagnostico: bursite {{tipo}} {{local}}
+  procedimento: bursectomia {{local}}
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tipo | Tipo | e | crônica;infecciosa
+    - local | Local e lado | t | pré-patelar direita;pré-patelar esquerda;olecraniana direita;olecraniana esquerda
+  passos: |
+    Incisão fora da área de apoio, com retalhos espessos.
+    Bursa retirada inteira, sem abrir a articulação e com o tendão íntegro.
+    Proeminências ósseas regularizadas. Material enviado para {{#se tipo = infecciosa}}cultura e {{/se}}anatomopatológico.
+  fechamento: Hemostasia após soltar o garrote, fechamento sem espaço morto e curativo compressivo.
+  pos: imobilização até a pele cicatrizar e retirada do dreno conforme débito, se usado
+  refs: [C10.6]
+- id: tendinopatia-patelar
+  titulo: Tendinopatia patelar – desbridamento
+  regiao: joelho
+  lado: m
+  tags: [tendinopatia, patelar, joelho do saltador]
+  diagnostico: tendinopatia patelar crônica do joelho
+  procedimento: desbridamento e reparo do tendão patelar no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - ancora | Reforço com âncora | s
+  passos: |
+    Incisão anterior e tendão aberto no sentido das fibras.
+    Tecido degenerado retirado, com as fibras sadias preservadas.
+    Polo inferior da patela perfurado até sangrar.{{#se ancora}} Reforço com âncora.{{/se}}
+    Tendão fechado sem tensão, firme em todo o arco.
+  pos: imobilizador por conforto, carga em extensão, movimento progressivo e esporte após recuperar a força
+  refs: [C53.20]

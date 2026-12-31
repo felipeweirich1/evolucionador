@@ -1,0 +1,609 @@
+- id: descompressao-subacromial
+  titulo: Artroscopia do ombro – subacromial, clavícula distal e calcificação
+  regiao: ombro
+  lado: m
+  tags: [acromioplastia, impacto, mumford, tendinite calcária, artroscopia]
+  diagnostico: "{{doenca}} do ombro"
+  procedimento: descompressão subacromial artroscópica do ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - doenca | Diagnóstico | t | síndrome do impacto;tendinite calcária;artrose acromioclavicular
+    - clavicula | Ressecção da clavícula distal | s
+    - calcificacao | Calcificação esvaziada | s | | | | Achados do caso
+  passos: |
+    Portal posterior e revisão da articulação. Manguito íntegro.
+    Bursectomia pelo portal lateral e acrômio regularizado até ficar plano, com o deltoide preservado.
+    {{#se clavicula}}Clavícula distal ressecada em 6 a 8 mm, com a cápsula superior mantida.{{/se}}
+    {{#se calcificacao}}Calcificação localizada com agulha, aberta no sentido das fibras e esvaziada.{{/se}}
+    Espaço livre no teste dinâmico.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: tipoia por conforto, movimento precoce e fortalecimento conforme a dor
+  refs: [C57.16, C57.25, C57.28]
+- id: manguito-aberto
+  titulo: Reparo aberto do manguito rotador
+  regiao: ombro
+  lado: m
+  tags: [manguito, aberto, mini-open, supraespinal]
+  diagnostico: ruptura do manguito rotador do ombro
+  procedimento: reparo aberto do manguito rotador do ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - tendoes | Tendões | t | supraespinal;supraespinal e infraespinal | | | Achados do caso
+    - fixacao | Fixação | e | âncoras em fileira dupla;âncoras em fileira simples;suturas transósseas
+    - biceps | Bíceps | e | preservado;tenotomia;tenodese | preservado | | Achados do caso
+  passos: |
+    Incisão superolateral, deltoide aberto entre as fibras e acromioplastia anterior.
+    Bursa retirada. Ruptura de {{tendoes}}, solta até alcançar a tuberosidade sem tensão. Bíceps: {{biceps}}.
+    Leito da tuberosidade limpo e tendão fixado com {{fixacao}}.
+    Reparo firme com o braço ao lado do corpo.
+    Deltoide reinserido no acrômio.
+  pos: tipoia por 4 a 6 semanas, movimento passivo protegido e fortalecimento após 12 semanas
+  refs: [C51.1, C51.2]
+- id: subescapular
+  titulo: Reparo artroscópico do subescapular
+  regiao: ombro
+  lado: m
+  tags: [subescapular, manguito, artroscopia]
+  diagnostico: ruptura do subescapular no ombro
+  procedimento: reparo artroscópico do subescapular no ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - ancoras | Âncoras | n | 1;2;3
+    - biceps | Bíceps | e | tenodese;tenotomia;preservado | tenodese | | Achados do caso
+  passos: |
+    Visão posterior, com o braço em rotação interna. Ruptura confirmada na tuberosidade menor.
+    Bíceps: {{biceps}}. Tendão tracionado e solto, com o nervo axilar e o plexo protegidos.
+    Leito preparado e {{ancoras}} âncora(s) na tuberosidade menor.
+    Tendão fixado, firme em rotação externa neutra.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: tipoia por 6 semanas, sem rotação externa além do neutro nesse período
+  refs: [C57.24]
+- id: biceps-tenodese
+  titulo: Tenodese do bíceps ou reparo SLAP
+  regiao: ombro
+  lado: m
+  tags: [bíceps, tenodese, slap, subpeitoral, artroscopia]
+  diagnostico: "{{doenca}} do ombro"
+  procedimento: "{{cirurgia}} no ombro"
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - doenca | Diagnóstico | t | lesão SLAP tipo II;tendinopatia da cabeça longa do bíceps
+    - cirurgia | Cirurgia | e | tenodese subpeitoral do bíceps;tenodese artroscópica do bíceps;reparo artroscópico do lábio superior
+    - fixacao | Fixação | t | parafuso de interferência;botão cortical;uma âncora;duas âncoras
+  passos: |
+    Artroscopia confirma a lesão, com manguito íntegro.
+    {{#se cirurgia = tenodese subpeitoral do bíceps}}Bíceps solto na origem. Incisão axilar na borda inferior do peitoral maior e tendão trazido, com tensão ajustada.{{/se}}
+    {{#se cirurgia = tenodese artroscópica do bíceps}}Bíceps solto na origem e fixado no alto da goteira, com tensão ajustada.{{/se}}
+    {{#se cirurgia = reparo artroscópico do lábio superior}}Rebordo superior raspado até sangrar e lábio reduzido, sem prender o bíceps.{{/se}}
+    Fixação com {{fixacao}}, estável no teste.
+  pos: tipoia por 4 semanas, movimento passivo do cotovelo e sem força de flexão por 6 semanas
+  refs: [C53.31, C57.5, C57.9]
+- id: capsulite
+  titulo: Capsulite adesiva – liberação artroscópica
+  regiao: ombro
+  lado: m
+  tags: [capsulite, ombro congelado, liberação capsular]
+  diagnostico: capsulite adesiva do ombro
+  procedimento: liberação capsular artroscópica do ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - elevacao | Elevação ao final | n | 150;160;170 | | graus | Achados do caso
+    - externa | Rotação externa ao final | n | 50;60;70 | | graus | Achados do caso
+  passos: |
+    Exame sob anestesia com perda global de movimento.
+    Intervalo rotador e cápsula anterior liberados, com o subescapular preservado.
+    Cápsula posterior e inferior abertas junto ao lábio, protegendo o nervo axilar.
+    Manipulação suave: elevação de {{elevacao}} e rotação externa de {{externa}} graus.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: analgesia com bloqueio, movimento desde o primeiro dia e fisioterapia diária
+  refs: [C57.29]
+- id: instabilidade-posterior-ombro
+  titulo: Instabilidade do ombro – posterior ou remplissage
+  regiao: ombro
+  lado: m
+  tags: [instabilidade, posterior, remplissage, hill-sachs, bankart]
+  diagnostico: instabilidade {{tipo}} do ombro
+  procedimento: estabilização artroscópica do ombro
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - tipo | Tipo | e | posterior;anterior com lesão de Hill-Sachs encaixante
+    - ancoras | Âncoras na glenoide | n | 3;4;5
+  passos: |
+    Artroscopia confirma a lesão do lábio {{#se tipo = posterior}}posterior{{senao}}anterior e o defeito da cabeça{{/se}}.
+    Lábio solto, rebordo raspado e fixação com {{ancoras}} âncoras, retensionando a cápsula.
+    {{#se tipo != posterior}}Defeito da cabeça preenchido com o infraespinal e a cápsula posterior, presos com âncoras.{{/se}}
+    Cabeça centrada e estável no teste.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: imobilizador por 6 semanas, movimento gradual e esporte de contato após 5 a 6 meses
+  refs: [C57.11, C57.14]
+- id: enxerto-glenoide
+  titulo: Enxerto de ilíaco na glenoide
+  regiao: ombro
+  lado: m
+  tags: [eden-hybinette, glenoide, ilíaco, instabilidade, perda óssea]
+  diagnostico: instabilidade anterior com perda óssea da glenoide no ombro
+  procedimento: reconstrução da glenoide com enxerto de ilíaco no ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - parafusos | Parafusos | n | 2;3
+  passos: |
+    Via deltopeitoral, subescapular aberto no sentido das fibras e cápsula aberta.
+    Borda anterior da glenoide preparada até sangrar.
+    Enxerto tricortical de ilíaco moldado, rente à cartilagem, com {{parafusos}} parafusos.
+    Cápsula fechada sobre o enxerto e subescapular reparado.
+    Ombro estável, com rotação externa preservada.
+  pos: imobilizador por 4 a 6 semanas e TC para conferir a consolidação antes do esporte
+  refs: [C52.7]
+- id: transferencia-tendinea-ombro
+  titulo: Transferência tendínea – manguito irreparável
+  regiao: ombro
+  lado: m
+  tags: [grande dorsal, trapézio inferior, manguito irreparável, transferência]
+  diagnostico: ruptura irreparável do manguito posterossuperior do ombro
+  procedimento: transferência do {{musculo}} para o ombro
+  anestesia: geral
+  posicao: em decúbito lateral
+  campos:
+    - musculo | Músculo | e | grande dorsal;trapézio inferior
+    - fixacao | Fixação | t | âncoras;suturas transósseas
+  passos: |
+    Acesso superolateral, bursa retirada e ruptura irreparável confirmada.
+    {{#se musculo = trapézio inferior}}Trapézio inferior solto da espinha da escápula, com o nervo acessório protegido, e alongado com aloenxerto.{{senao}}Grande dorsal solto do úmero por via posterior, com os nervos radial e axilar e o pedículo protegidos.{{/se}}
+    Tendão passado por baixo do deltoide até a tuberosidade maior.
+    Fixação com {{fixacao}}, com o braço em abdução e rotação externa.
+    Restante do manguito suturado à transferência.
+  pos: órtese em abdução e rotação externa por 6 a 8 semanas e reeducação muscular depois
+  refs: [C14.3, C14.5]
+- id: reconstrucao-capsula-superior
+  titulo: Reconstrução da cápsula superior
+  regiao: ombro
+  lado: m
+  tags: [cápsula superior, manguito irreparável, enxerto dérmico]
+  diagnostico: ruptura irreparável do supraespinal no ombro
+  procedimento: reconstrução artroscópica da cápsula superior no ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - enxerto | Enxerto | t | matriz dérmica;fáscia lata
+    - ancoras | Âncoras | t | 3 na glenoide e 4 na tuberosidade
+  passos: |
+    Artroscopia confirma tendão irreparável, com cartilagem preservada.
+    Glenoide superior e tuberosidade preparadas. Âncoras: {{ancoras}}.
+    Defeito medido e {{enxerto}} cortado com margem.
+    Enxerto levado ao espaço subacromial e fixado na glenoide e depois na tuberosidade.
+    Sutura lateral ao infraespinal. Cabeça centrada.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: tipoia por 6 semanas, só com pendulares, e movimento ativo depois
+  refs: [C57.23]
+- id: nervo-supraescapular
+  titulo: Descompressão do nervo supraescapular
+  regiao: ombro
+  lado: m
+  tags: [supraescapular, incisura, artroscopia]
+  diagnostico: compressão do nervo supraescapular no ombro
+  procedimento: descompressão artroscópica do nervo supraescapular no ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - cisto | Cisto drenado | s | | | | Achados do caso
+  passos: |
+    Bursa anteromedial retirada e ligamentos coracoclaviculares seguidos até a base do coracoide.
+    Ligamento transverso identificado, com a artéria acima afastada.
+    Nervo visto e protegido. Ligamento cortado por portal próprio.{{#se cisto}} Cisto drenado.{{/se}}
+    Nervo livre na incisura.
+  fechamento: Pontos nos portais, curativo e tipoia.
+  pos: tipoia por 2 a 3 dias e movimento livre
+  refs: [C57.30]
+- id: artrodese-ombro
+  titulo: Artrodese do ombro
+  regiao: ombro
+  lado: m
+  tags: [artrodese, ombro, plexo braquial]
+  diagnostico: "{{motivo}} do ombro"
+  procedimento: artrodese do ombro
+  anestesia: geral
+  posicao: em cadeira de praia
+  campos:
+    - motivo | Motivo | t | paralisia por lesão do plexo;sequela de infecção;falha de artroplastia
+    - furos | Furos da placa | n | 10;12;14
+  passos: |
+    Incisão da espinha da escápula à face lateral do úmero.
+    Manguito retirado. Glenoide, cabeça e face inferior do acrômio preparadas até sangrar.
+    Ombro posicionado em 30 graus de flexão, abdução e rotação interna. Mão alcança a boca.
+    Placa de reconstrução de {{furos}} furos, da espinha ao úmero, com parafusos de compressão.
+    Contato firme na escopia.
+  pos: órtese até consolidar, em geral 8 a 12 semanas, com movimento de cotovelo e mão
+  refs: [C14.1]
+- id: epicondilite
+  titulo: Epicondilite – desbridamento
+  regiao: cotovelo
+  lado: m
+  tags: [epicondilite, tenista, golfista, nirschl]
+  diagnostico: epicondilite {{tipo}} do cotovelo
+  procedimento: desbridamento da epicondilite {{tipo}} do cotovelo
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tipo | Tipo | e | lateral;medial
+    - ancora | Reinserção com âncora | s
+  passos: |
+    Incisão sobre o epicôndilo, com os ramos sensitivos protegidos{{#se tipo = medial}} e o nervo ulnar identificado{{/se}}.
+    Origem {{#se tipo = medial}}dos flexores{{senao}}do extensor radial curto do carpo{{/se}} aberta e tecido degenerado retirado, com o ligamento colateral íntegro.
+    Epicôndilo cruentizado, sem abrir a articulação.{{#se ancora}} Tendão reinserido com âncora.{{/se}}
+    Intervalo fechado. Cotovelo estável.
+  pos: tala ou tipoia por poucos dias, movimento antes de 2 semanas e esforço após 8 a 12 semanas
+  refs: [C51.7, C51.8]
+- id: rigidez-cotovelo
+  titulo: Rigidez do cotovelo – liberação
+  regiao: cotovelo
+  lado: m
+  tags: [rigidez, contratura, artrólise, ossificação heterotópica]
+  diagnostico: rigidez do cotovelo
+  procedimento: liberação capsular do cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - antes | Arco antes | t | 40 a 90 graus | | | Achados do caso
+    - depois | Arco ao final | t | 10 a 130 graus | | | Achados do caso
+    - ulnar | Nervo ulnar | e | descomprimido;transposto;não abordado
+  passos: |
+    Arco inicial de {{antes}}. Nervo ulnar {{ulnar}}.
+    Via lateral, com o colateral lateral preservado. Cápsula anterior retirada, protegendo os nervos.
+    Tríceps levantado e cápsula posterior retirada. Osteófitos do olécrano e das fossas removidos.
+    Arco final de {{depois}}, com o cotovelo estável.
+    Tecidos laterais reparados.
+  pos: tala em extensão no início, movimento precoce e fisioterapia intensiva
+  refs: [C51.9]
+- id: ligamento-cotovelo
+  titulo: Reconstrução ligamentar do cotovelo
+  regiao: cotovelo
+  lado: m
+  tags: [colateral ulnar, tommy john, docking, posterolateral, instabilidade]
+  diagnostico: instabilidade {{tipo}} do cotovelo
+  procedimento: reconstrução ligamentar do cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tipo | Tipo | e | em valgo;posterolateral rotatória
+    - enxerto | Enxerto | t | palmar longo;grácil;aloenxerto
+  passos: |
+    {{#se tipo = em valgo}}Via medial entre as fibras dos flexores, com o nervo ulnar protegido.{{senao}}Via lateral de Kocher, com a cápsula aberta e o ligamento avaliado.{{/se}}
+    Túneis na ulna e no epicôndilo, no ponto isométrico.
+    Retirado {{enxerto}}, passado nos túneis e tensionado com o cotovelo reduzido.
+    Ligamento nativo suturado ao enxerto.
+    Cotovelo estável no estresse, com arco completo.
+  pos: tala por 1 a 2 semanas, órtese articulada depois e arremesso ou esforço só após liberação
+  refs: [C52.15, C52.17]
+- id: atc-eletiva
+  titulo: Artroplastia total do cotovelo – artrose ou reumatoide
+  regiao: cotovelo
+  lado: m
+  tags: [atc, prótese, cotovelo, artrite reumatoide]
+  diagnostico: "{{doenca}} do cotovelo"
+  procedimento: artroplastia total do cotovelo
+  anestesia: geral
+  posicao: em decúbito dorsal, com o braço sobre o tórax
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | e | artrite reumatoide;artrose avançada
+    - umeral | Componente umeral | t
+    - ulnar | Componente ulnar | t
+  passos: |
+    Incisão posterior e nervo ulnar isolado e transposto.
+    Tríceps levantado em continuidade com o periósteo da ulna. Cotovelo luxado.
+    Úmero e ulna preparados com guias. Prova com arco completo.
+    Componentes umeral {{umeral}} e ulnar {{ulnar}} cimentados e acoplados.
+    Tríceps reinserido por furos no olécrano. Nervo ulnar sem tensão.
+  pos: extensão com elevação no início, sem extensão ativa contra resistência por 6 semanas e limite permanente de carga
+  refs: [C15.5]
+- id: transposicao-ulnar
+  titulo: Transposição do nervo ulnar no cotovelo
+  regiao: cotovelo
+  lado: m
+  tags: [nervo ulnar, cubital, transposição]
+  diagnostico: compressão do nervo ulnar no cotovelo
+  procedimento: transposição anterior do nervo ulnar no cotovelo
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - leito | Posição do nervo | e | subcutânea;submuscular | subcutânea
+  passos: |
+    Incisão posteromedial, com o cutâneo medial do antebraço protegido.
+    Nervo solto da arcada de Struthers até entre as cabeças do flexor ulnar do carpo, com os vasos que o acompanham.
+    Septo intermuscular medial retirado.
+    Nervo passado para a frente, em posição {{leito}}, sem dobra e sem tensão em todo o arco.
+  pos: curativo volumoso, movimento precoce e sem força por 4 a 6 semanas
+  refs: [C82.7]
+- id: nervo-radial-tunel
+  titulo: Descompressão do túnel radial
+  regiao: antebraco
+  lado: m
+  tags: [interósseo posterior, túnel radial, supinador]
+  diagnostico: compressão do nervo interósseo posterior no antebraço
+  procedimento: descompressão do nervo interósseo posterior no antebraço
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  passos: |
+    Incisão dorsal no terço proximal, entre extensor radial curto e extensor dos dedos.
+    Nervo identificado antes da arcada de Frohse.
+    Arcada e supinador superficial abertos, com os vasos recorrentes ligados.
+    Nervo livre em todo o trajeto, íntegro.
+  pos: tala por conforto, movimento precoce e acompanhamento da força
+  refs: [C82.10]
+- id: tunel-carpo-endoscopico
+  titulo: Túnel do carpo – via endoscópica
+  regiao: mao
+  lado: m
+  tags: [túnel do carpo, endoscópico, mediano]
+  diagnostico: síndrome do túnel do carpo no punho
+  procedimento: liberação endoscópica do túnel do carpo no punho
+  anestesia: local
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  passos: |
+    Incisão transversa na prega do punho e fáscia aberta.
+    Sinovial afastada da face profunda do ligamento. Endoscópio alinhado ao anular, junto ao hâmulo.
+    Ligamento visto por inteiro e cortado de distal para proximal.
+    Bordas afastadas, com mediano e tendões íntegros.
+  fechamento: Hemostasia, pontos na pele e curativo leve.
+  pos: movimento dos dedos imediato, retirada dos pontos em 10 a 14 dias e sem preensão forte por 3 a 4 semanas
+  refs: [C82.3]
+- id: rizartrose
+  titulo: Rizartrose – trapeziectomia com suspensão
+  regiao: mao
+  lado: f
+  tags: [rizartrose, trapeziectomia, lrti, polegar]
+  diagnostico: rizartrose da mão
+  procedimento: trapeziectomia com reconstrução ligamentar na mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - enxerto | Tendão usado | e | flexor radial do carpo;abdutor longo do polegar
+    - fio | Fio de Kirschner temporário | s
+  passos: |
+    Incisão na base do polegar, com o ramo sensitivo do radial e a artéria radial protegidos.
+    Trapézio retirado inteiro, com o flexor radial do carpo íntegro.
+    Túnel na base do primeiro metacarpo e suspensão com o {{enxerto}}.
+    Restante do tendão enrolado e colocado no espaço.
+    {{#se fio}}Fio de Kirschner mantendo o metacarpo suspenso.{{/se}}
+    Polegar estável, com boa abdução. Cápsula fechada.
+  pos: tala com o polegar incluído por 4 a 5 semanas e terapia da mão depois
+  refs: [C78.25]
+- id: dupuytren
+  titulo: Doença de Dupuytren – fasciectomia
+  regiao: mao
+  lado: f
+  tags: [dupuytren, fasciectomia, contratura]
+  diagnostico: contratura de Dupuytren {{dedo}} da mão
+  procedimento: fasciectomia parcial {{dedo}} da mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedo | Dedo | t | do anular;do mínimo;do anular e mínimo
+    - residual | Extensão ao final | e | completa;com pequena contratura residual | completa | | Achados do caso
+  passos: |
+    Incisão com zetaplastias planejadas e pele separada da fáscia doente.
+    Feixes digitais achados na palma e seguidos até o dedo.
+    Cordas retiradas de proximal para distal, sem abrir a bainha dos flexores.
+    Extensão {{residual}}. Garrote solto, com boa perfusão do dedo.
+  fechamento: Hemostasia, zetaplastias sem tensão, curativo volumoso e tala em extensão.
+  pos: elevação por 48 horas, movimento precoce, tala noturna e terapia da mão
+  refs: [C80.5]
+- id: artrodese-punho
+  titulo: Artrodese total do punho
+  regiao: punho
+  lado: m
+  tags: [artrodese, punho, placa]
+  diagnostico: artrose avançada do punho
+  procedimento: artrodese total do punho
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - enxerto | Enxerto | e | do rádio distal;de ilíaco | do rádio distal
+  passos: |
+    Via dorsal entre o terceiro e o quarto compartimentos. Tubérculo de Lister retirado.
+    Cartilagem radiocárpica e mediocárpica removida até sangrar.
+    Enxerto {{enxerto}} nas falhas.
+    Placa dorsal do rádio ao terceiro metacarpo, com o punho em leve extensão.
+    Dedos com movimento livre. Retináculo fechado sob o extensor longo do polegar.
+  pos: tala por 2 semanas, imobilização até consolidar e movimento dos dedos desde o primeiro dia
+  refs: [C74.41, C74.42]
+- id: carpectomia-proximal
+  titulo: Carpectomia proximal
+  regiao: punho
+  lado: m
+  tags: [carpectomia, slac, snac, punho]
+  diagnostico: artrose do carpo ({{padrao}}) no punho
+  procedimento: ressecção da fileira proximal do carpo no punho
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - padrao | Padrão | e | SLAC;SNAC;Kienböck avançado
+    - fio | Fio de Kirschner temporário | s
+  passos: |
+    Via dorsal na linha do terceiro metacarpo, com os ramos sensitivos protegidos.
+    Cápsula aberta. Cabeça do capitato e fossa do semilunar com cartilagem boa.
+    Semilunar, piramidal e escafoide retirados, com o ligamento radiocapitato preservado.
+    Capitato encaixado na fossa do semilunar, estável.{{#se fio}} Mantido com fio.{{/se}}
+    Escopia satisfatória e cápsula fechada.
+  pos: imobilização por 4 a 6 semanas, com dedos livres, e terapia da mão depois
+  refs: [C74.10]
+- id: pseudartrose-escafoide
+  titulo: Pseudartrose do escafoide – enxerto
+  regiao: punho
+  lado: m
+  tags: [pseudartrose, escafoide, enxerto, humpback]
+  diagnostico: pseudartrose do escafoide no punho
+  procedimento: enxerto e osteossíntese do escafoide no punho
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - enxerto | Enxerto | e | ilíaco em cunha;esponjoso do rádio distal;vascularizado do rádio
+    - fixacao | Fixação | t | parafuso sem cabeça;fios de Kirschner
+  passos: |
+    Via {{#se enxerto = vascularizado do rádio}}dorsorradial, com o pedículo preservado{{senao}}volar sobre o flexor radial do carpo, com a artéria radial protegida{{/se}}.
+    Foco limpo até osso que sangra e desvio do semilunar corrigido.
+    Enxerto {{enxerto}} colocado, restaurando comprimento e curvatura.
+    Fixação com {{fixacao}} no eixo central, conferida na escopia.
+    Ligamentos e cápsula reparados.
+  pos: imobilização por cerca de 8 semanas ou até sinais de consolidação e TC de controle
+  refs: [C74.13, C74.14, C74.16]
+- id: encurtamento-radio-ulna
+  titulo: Osteotomia de encurtamento – ulna ou rádio
+  regiao: punho
+  lado: m
+  tags: [impacto ulnocarpal, kienböck, encurtamento, variância ulnar]
+  diagnostico: "{{doenca}} no punho"
+  procedimento: osteotomia de encurtamento {{osso}} no punho
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | impacto ulnocarpal;doença de Kienböck
+    - osso | Osso | e | da ulna;do rádio
+    - encurtamento | Encurtamento | n | 2;3;4 | | mm
+  passos: |
+    Via {{#se osso = do rádio}}volar de Henry, com a artéria radial protegida{{senao}}ulnar entre flexor e extensor ulnar do carpo, com o ramo dorsal do nervo ulnar protegido{{/se}}.
+    Placa posicionada e rotação marcada no osso.
+    Osteotomia com serra fina e irrigação, com encurtamento de {{encurtamento}} mm.
+    Compressão e fixação com placa. Radioulnar distal estável, com rotação livre.
+    Escopia com variância corrigida.
+  pos: tala por 2 semanas, órtese por mais 4 e força após sinais de consolidação
+  refs: [C74.22, C74.31]
+- id: tfcc
+  titulo: Fibrocartilagem triangular (TFCC)
+  regiao: punho
+  lado: m
+  tags: [tfcc, fibrocartilagem, radioulnar distal, artroscopia]
+  diagnostico: lesão da fibrocartilagem triangular no punho
+  procedimento: "{{tratamento}} da fibrocartilagem triangular no punho"
+  anestesia: plexo
+  posicao: em decúbito dorsal, com tração do punho
+  garrote: true
+  campos:
+    - tratamento | Tratamento | e | desbridamento artroscópico;reparo artroscópico;reinserção aberta na fóvea
+    - fio | Radioulnar fixada com fio | s
+  passos: |
+    Lesão confirmada, com a cartilagem do carpo preservada.
+    {{#se tratamento = desbridamento artroscópico}}Borda central instável regularizada, com os ligamentos radioulnares preservados.{{senao}}Leito preparado até sangrar e fibrocartilagem fixada na ulna, com o ramo dorsal do nervo ulnar protegido.{{/se}}
+    Radioulnar distal estável ao final.{{#se fio}} Fixada em supinação com fio de Kirschner.{{/se}}
+  pos: movimento precoce se só desbridada e imobilização em supinação por 4 a 6 semanas se reparada
+  refs: [C74.23, C74.24, C74.25]
+- id: artrodese-interfalangiana
+  titulo: Artrodese interfalangiana
+  regiao: mao
+  lado: f
+  tags: [artrodese, interfalangiana, dedo, artrose]
+  diagnostico: artrose da interfalangiana {{nivel}} {{dedo}} da mão
+  procedimento: artrodese da interfalangiana {{nivel}} {{dedo}} da mão
+  anestesia: local
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - nivel | Articulação | e | proximal;distal
+    - dedo | Dedo | t | do indicador;do médio;do anular;do mínimo
+    - fixacao | Fixação | t | parafuso sem cabeça;fios de Kirschner;banda de tensão
+    - angulo | Posição | n | 0;10;25;30;40 | | graus de flexão
+  passos: |
+    Incisão dorsal, extensor aberto e colaterais soltos.
+    Cartilagem retirada, com superfícies planas em contato amplo.
+    Dedo posicionado em {{angulo}} graus de flexão, com rotação correta.
+    Fixação com {{fixacao}}, estável. Extensor reparado.
+  pos: tala na articulação operada até consolidar, com as outras livres
+  refs: [C78.14]
+- id: transferencia-radial
+  titulo: Transferência tendínea – paralisia do radial
+  regiao: antebraco
+  lado: m
+  tags: [transferência, nervo radial, mão caída]
+  diagnostico: paralisia irreversível do nervo radial no antebraço
+  procedimento: transferências tendíneas para extensão do punho e dos dedos no antebraço
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  passos: |
+    Pronador redondo solto com faixa de periósteo e passado ao extensor radial curto do carpo.
+    Flexor radial do carpo passado aos extensores dos dedos.
+    Palmar longo passado ao extensor longo do polegar.
+    Suturas entrelaçadas, com punho e dedos em extensão.
+    Tenodese testada, com abertura e fechamento equilibrados.
+  pos: tala com punho, dedos e polegar em extensão por 4 semanas e reeducação depois
+  refs: [C76.17]
+- id: oponencia
+  titulo: Transferência para oponência do polegar
+  regiao: mao
+  lado: f
+  tags: [oponência, mediano, transferência, polegar]
+  diagnostico: perda da oponência do polegar da mão
+  procedimento: transferência tendínea para oponência na mão
+  anestesia: plexo
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tendao | Tendão | e | flexor superficial do anular;extensor próprio do indicador;palmar longo
+  passos: |
+    Retirado {{tendao}}, com a bainha e os feixes preservados.
+    Tendão passado pelo subcutâneo da palma, em direção ao polegar.
+    Inserção no abdutor curto do polegar, com o polegar em oposição e o punho neutro.
+    Tenodese confirma a oposição, sem limitar a extensão.
+  pos: tala em oposição por 4 semanas e órtese protetora por mais 6
+  refs: [C76.1, C76.3, C76.5]
+- id: lesoes-mao
+  titulo: Tumores e cistos da mão – ressecção
+  regiao: mao
+  lado: f
+  tags: [cisto volar, cisto mucoso, tumor de bainha, inclusão, mão]
+  diagnostico: "{{lesao}} da mão"
+  procedimento: ressecção de {{lesao}} da mão
+  anestesia: local
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - lesao | Lesão e local | t | cisto sinovial volar;cisto de inclusão;tumor de células gigantes da bainha;cisto mucoso
+    - tamanho | Tamanho | n | 5;10;15;20 | | mm | Achados do caso
+  passos: |
+    Incisão sobre a lesão, com nervos e vasos identificados e protegidos.
+    Lesão de {{tamanho}} mm dissecada até a origem e retirada inteira, com a base.
+    Artérias íntegras e boa perfusão após soltar o garrote.
+    Material enviado para anatomopatológico.
+  pos: movimento precoce, retirada dos pontos em 2 semanas e retorno com o anatomopatológico
+  refs: [C83.2, "Campbell 15ª ed., cap. 83"]
+- id: paroniquia-panaricio
+  titulo: Paroníquia ou panarício – drenagem
+  regiao: mao
+  lado: f
+  tags: [paroníquia, panarício, abscesso, infecção]
+  diagnostico: "{{infeccao}} {{dedo}} da mão"
+  procedimento: drenagem de {{infeccao}} {{dedo}} da mão
+  anestesia: local
+  antibiotico: conforme protocolo, após coleta de cultura
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  campos:
+    - infeccao | Infecção | e | paroníquia;panarício
+    - dedo | Dedo | t | do polegar;do indicador;do médio
+    - unha | Unha retirada | s | | | | Achados do caso
+  passos: |
+    {{#se infeccao = panarício}}Incisão lateral na polpa, fora da área de contato, com os septos abertos e os nervos poupados.{{senao}}Prega ungueal levantada ou incisada sobre a flutuação.{{/se}}
+    Pus drenado e enviado para cultura.{{#se unha}} Parte da unha retirada.{{/se}}
+    Sem sinais de infecção na bainha dos flexores ou na articulação.
+    Lavagem abundante.
+  fechamento: Ferida deixada aberta, com curativo frouxo.
+  pos: elevação, curativo em 24 a 48 horas, antibiótico guiado por cultura e movimento precoce
+  refs: [C84.2, C84.3]

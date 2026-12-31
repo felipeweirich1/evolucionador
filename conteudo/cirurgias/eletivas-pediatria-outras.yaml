@@ -1,0 +1,524 @@
+- id: ponseti-tenotomia
+  titulo: Pé torto congênito – tenotomia do Aquiles
+  regiao: pe
+  lado: m
+  tags: [ponseti, pé torto, tenotomia, pediatria]
+  diagnostico: equinovaro congênito do pé
+  procedimento: tenotomia percutânea do Aquiles no pé
+  anestesia: local
+  antibiotico: não indicado
+  posicao: em decúbito dorsal
+  campos:
+    - gessos | Trocas de gesso anteriores | n | 4;5;6;7
+    - dorsiflexao | Dorsiflexão ao final | n | 15;20 | | graus
+  passos: |
+    Correção pelo método de Ponseti, com {{gessos}} gessos. Restou apenas o equino.
+    Tenotomia percutânea de medial para lateral, pouco acima da inserção, com o feixe protegido.
+    Falha palpável e dorsiflexão de {{dorsiflexao}} graus.
+    Dedos com boa perfusão. Gesso acima do joelho, com o pé em cerca de 70 graus de abdução.
+  fechamento: Compressão local e curativo.
+  pos: vigiar perfusão, gesso por 3 semanas e órtese de abdução em seguida, com adesão reforçada aos pais
+  refs: [C31.10]
+- id: tibial-anterior-transferencia
+  titulo: Transferência do tibial anterior
+  regiao: pe
+  lado: m
+  tags: [tibial anterior, pé torto, supinação, pediatria]
+  diagnostico: supinação dinâmica no pé
+  procedimento: transferência {{tipo}} do tibial anterior no pé
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - tipo | Tipo | e | total;parcial
+    - triceps | Alongamento do tríceps sural | s
+  passos: |
+    {{#se triceps}}Tríceps sural alongado antes da transferência.{{/se}}
+    Tibial anterior solto da inserção{{#se tipo = parcial}}, só na metade lateral{{/se}}, e passado sob a pele.
+    Fixado no {{#se tipo = parcial}}cuboide{{senao}}cuneiforme lateral{{/se}} por túnel ósseo, com botão plantar.
+    Pé em dorsiflexão, sem supinação. Boa perfusão.
+  pos: gesso por 6 semanas, retirada do botão e fisioterapia
+  refs: [C31.11, C35.12]
+- id: ddq-fechada
+  titulo: Displasia do quadril – redução fechada e gesso
+  regiao: quadril
+  lado: m
+  tags: [ddq, displasia, redução, gesso, pediatria]
+  diagnostico: displasia do desenvolvimento do quadril
+  procedimento: artrografia, redução fechada e gesso no quadril
+  anestesia: geral
+  antibiotico: não indicado
+  posicao: em decúbito dorsal
+  campos:
+    - adutores | Tenotomia dos adutores | s
+    - contraste | Artrografia | t | cabeça centrada, sem interposição;pequena coluna medial de contraste | cabeça centrada, sem interposição | | Achados do caso
+  passos: |
+    {{#se adutores}}Tenotomia percutânea do adutor longo.{{/se}}
+    Redução suave, com zona de segurança ampla.
+    Artrografia: {{contraste}}.
+    Gesso em flexão, com cerca de 40 a 45 graus de abdução, sem posição extrema.
+    Redução mantida na escopia após o gesso.
+  fechamento: Curativo no ponto de punção.
+  pos: TC ou RM para confirmar a redução, cuidados com o gesso e troca em 6 semanas, com total de 3 meses
+  refs: [C32.1, C32.2]
+- id: ddq-aberta
+  titulo: Displasia do quadril – redução aberta e osteotomias
+  regiao: quadril
+  lado: m
+  tags: [ddq, salter, pemberton, dega, redução aberta, pediatria]
+  diagnostico: displasia do desenvolvimento do quadril
+  procedimento: "{{cirurgia}} no quadril"
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  campos:
+    - cirurgia | Cirurgia | e | redução aberta;redução aberta e osteotomia do ilíaco;osteotomia do ilíaco
+    - iliaco | Osteotomia do ilíaco (se feita) | e | Salter;Pemberton;Dega
+    - femur | Osteotomia femoral de encurtamento | s
+  passos: |
+    Incisão em biquíni, com o cutâneo lateral protegido, e intervalo entre sartório e tensor.
+    Apófise ilíaca afastada e psoas alongado na borda da pelve.
+    {{#se cirurgia != osteotomia do ilíaco}}Cápsula aberta em T. Ligamento redondo e gordura retirados e ligamento transverso cortado. Cabeça reduzida ao fundo.{{/se}}
+    {{#se femur}}Fêmur encurtado e fixado com placa, reduzindo a tensão.{{/se}}
+    {{#se cirurgia != redução aberta}}Osteotomia de {{iliaco}}, com enxerto do próprio ilíaco e boa cobertura.{{/se}}
+    {{#se cirurgia != osteotomia do ilíaco}}Cápsula plicada.{{/se}} Quadril centrado e estável na escopia.
+  fechamento: Fechamento por planos, curativo e gesso pelvipodálico.
+  pos: TC ou RM se houve redução, gesso por 6 a 12 semanas conforme a cirurgia e controle de perfusão
+  refs: [C32.3, C32.8, C32.9, C32.11]
+- id: osteotomia-varizante-pediatrica
+  titulo: Osteotomia varizante do fêmur – Perthes ou displasia
+  regiao: quadril
+  lado: m
+  tags: [perthes, varizante, vdro, paralisia cerebral, pediatria]
+  diagnostico: "{{doenca}} do quadril"
+  procedimento: osteotomia varizante do fêmur proximal no quadril
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - doenca | Diagnóstico | t | doença de Perthes;displasia;subluxação neuromuscular
+    - angulo | Ângulo final | n | 110;115;120 | | graus
+    - derrotacao | Correção da rotação | s
+  passos: |
+    Via lateral e vasto lateral levantado.
+    Fio-guia no colo, sem cruzar a fise, conferido em AP e perfil.
+    Osteotomia intertrocantérica com cunha medial{{#se derrotacao}} e correção da rotação{{/se}}.
+    Fixação com placa, com ângulo final de {{angulo}} graus.
+    Cabeça bem contida em abdução neutra.
+  pos: gesso ou proteção de carga por 6 a 12 semanas e retirada da placa após consolidar
+  refs: [C32.7, C34.2]
+- id: paralisia-cerebral-alongamentos
+  titulo: Paralisia cerebral – alongamentos
+  regiao: geral
+  tags: [paralisia cerebral, adutores, isquiotibiais, equino, pediatria]
+  diagnostico: contraturas por paralisia cerebral, GMFCS {{gmfcs}}
+  procedimento: alongamentos musculares {{lados}}
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  campos:
+    - gmfcs | GMFCS | e | I;II;III;IV;V
+    - lados | Lado | e | bilaterais;à direita;à esquerda
+    - adutores | Adutores | s
+    - psoas | Psoas | s
+    - isquiotibiais | Isquiotibiais | s
+    - triceps | Tríceps sural | s
+  passos: |
+    {{#se adutores}}Adutor longo e grácil liberados pela virilha, com o obturador protegido. Abdução de pelo menos 45 graus.{{/se}}
+    {{#se psoas}}Tendão do psoas liberado.{{/se}}
+    {{#se isquiotibiais}}Isquiotibiais mediais alongados na junção musculotendínea, com melhora do ângulo poplíteo.{{/se}}
+    {{#se triceps}}Fáscia do gastrocnêmio cortada transversalmente e pé trazido ao neutro.{{/se}}
+    Correção sem excesso, com pulsos presentes.
+  pos: gesso ou órteses por 4 semanas, analgesia com controle do espasmo e fisioterapia precoce
+  refs: [C35.2, C35.5, C35.8]
+- id: hemiepifisiodese
+  titulo: Epifisiodese ou placa em 8
+  regiao: joelho
+  lado: m
+  tags: [placa em 8, epifisiodese, geno valgo, geno varo, dismetria, pediatria]
+  diagnostico: "{{doenca}} no joelho"
+  procedimento: "{{cirurgia}} no joelho"
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | geno valgo;geno varo;discrepância de comprimento
+    - cirurgia | Cirurgia | e | hemiepifisiodese com placa em 8;epifisiodese percutânea
+    - local | Local | t | fêmur distal medial;tíbia proximal lateral;fêmur distal
+  passos: |
+    Fise localizada na escopia. Local: {{local}}.
+    {{#se cirurgia = epifisiodese percutânea}}Pequenas incisões dos dois lados e fise curetada com broca nas porções medial e lateral.{{senao}}Pequena incisão, com o periósteo preservado. Placa centrada em perfil e um parafuso de cada lado da fise.{{/se}}
+    Posição conferida em AP e perfil.
+  pos: carga imediata com muletas, movimento precoce e RX a cada 3 a 4 meses para evitar hipercorreção
+  refs: [C31.33, C31.35]
+- id: blount
+  titulo: Tíbia vara (Blount) – osteotomia
+  regiao: tibia
+  lado: f
+  tags: [blount, tíbia vara, osteotomia, pediatria]
+  diagnostico: tíbia vara de Blount na perna
+  procedimento: osteotomia valgizante da tíbia proximal na perna
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | t | parafuso;fios de Kirschner cruzados;fixador externo
+  passos: |
+    Incisão anterior abaixo da tuberosidade, com proteção posterior.
+    Segmento de 1 a 2 cm da fíbula retirado por outra incisão.
+    Osteotomia oblíqua da tíbia, abaixo da fise, sob escopia.
+    Correção em leve valgo e rotação externa. Fixação com {{fixacao}}.
+    Fasciotomia anterior preventiva. Pulsos presentes.
+  pos: gesso, vigilância de síndrome compartimental nas primeiras 48 horas e carga conforme o calo após 4 semanas
+  refs: [C34.10]
+- id: torcicolo-congenito
+  titulo: Torcicolo congênito – liberação
+  regiao: coluna-cervical
+  tags: [torcicolo, esternocleidomastóideo, pediatria]
+  diagnostico: torcicolo muscular congênito {{lado_t}}
+  procedimento: liberação {{tipo}} do esternocleidomastóideo {{lado_t}}
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com a cabeça virada para o lado oposto
+  campos:
+    - lado_t | Lado | e | à direita;à esquerda
+    - tipo | Tipo | e | unipolar distal;bipolar
+  passos: |
+    Incisão transversa acima da clavícula e tendões esternal e clavicular isolados.
+    Tendões cortados com ressecção de pequeno segmento, com os vasos do pescoço protegidos.
+    {{#se tipo = bipolar}}Inserção na mastoide liberada, com o nervo acessório e o facial protegidos.{{/se}}
+    Faixas restantes cortadas até corrigir por completo rotação e inclinação.
+  pos: alongamento a partir de 1 semana, três vezes ao dia, por 3 a 6 meses, e colar conforme necessidade
+  refs: [C33.3]
+- id: osgood-schlatter
+  titulo: Osgood-Schlatter – retirada de ossículo
+  regiao: joelho
+  lado: m
+  tags: [osgood, ossículo, tuberosidade, adolescente]
+  diagnostico: sequela de Osgood-Schlatter no joelho
+  procedimento: ressecção de ossículo da tuberosidade tibial no joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  passos: |
+    Incisão ao lado do tendão patelar e tendão aberto no sentido das fibras.
+    Ossículo retirado da face profunda e saliência da tuberosidade regularizada.
+    Inserção do tendão preservada.
+    Tendão fechado, firme em todo o arco.
+  pos: carga com muletas, contração do quadríceps no primeiro dia e esporte após 6 a 12 semanas
+  refs: [C34.8]
+- id: osteogenese-haste
+  titulo: Osteogênese imperfeita – osteotomias e haste telescópica
+  regiao: femur
+  lado: f
+  tags: [osteogênese, fassier-duval, haste, pediatria]
+  diagnostico: deformidade do fêmur por osteogênese imperfeita na coxa
+  procedimento: osteotomias e haste telescópica do fêmur na coxa
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com manipulação cuidadosa
+  campos:
+    - osteotomias | Osteotomias | n | 1;2;3
+    - haste | Haste | t
+  passos: |
+    Deformidade localizada na escopia e {{osteotomias}} osteotomia(s) por pequenas incisões.
+    Osso alinhado e canal fresado sobre fio-guia.
+    Haste {{haste}} do trocanter à epífise distal, centrada em AP e perfil.
+    Partes proximal e distal ancoradas, com deslizamento livre.
+    Rotação simétrica.
+  pos: imobilização até consolidar, manipulação cuidadosa e bifosfonato conforme a equipe de referência
+  refs: [C34.14]
+- id: alongamento-osseo
+  titulo: Alongamento ósseo
+  regiao: geral
+  tags: [alongamento, discrepância, fixador, haste magnética]
+  diagnostico: discrepância de {{diferenca}} cm {{osso}}
+  procedimento: corticotomia e instalação de {{sistema}} {{osso}}
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - diferenca | Discrepância | n | 3;4;5;6
+    - osso | Osso e lado | t | do fêmur direito;do fêmur esquerdo;da tíbia direita;da tíbia esquerda
+    - sistema | Sistema | e | haste magnética;fixador externo circular;fixador externo monolateral
+  passos: |
+    Implante posicionado e alinhado na escopia, com nervos e vasos fora do trajeto.
+    Corticotomia de baixa energia na metáfise, com periósteo preservado.
+    Sistema travado e distração testada, com retorno ao contato.
+    Eixo e rotação mantidos. Pulsos presentes.
+  pos: espera de 5 a 7 dias, distração de cerca de 1 mm ao dia, carga parcial, fisioterapia diária e RX quinzenal
+  refs: [C31.42, "Campbell 15ª ed., cap. 31 (alongamento)"]
+- id: polidactilia
+  titulo: Polidactilia – ressecção e reconstrução
+  regiao: mao
+  lado: f
+  tags: [polidactilia, polegar duplicado, wassel, pediatria]
+  diagnostico: polidactilia {{tipo}} da mão
+  procedimento: ressecção do dedo extranumerário e reconstrução da mão
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - tipo | Tipo | e | do polegar;do lado ulnar
+    - fio | Fio de Kirschner | s
+  passos: |
+    Incisão em raquete no dedo menos desenvolvido, com os feixes do dedo mantido protegidos.
+    Dedo retirado, com ligamento colateral e faixa de periósteo preservados.
+    {{#se tipo = do polegar}}Tenares reinseridos na falange e colateral reconstruído. Cabeça do metacarpo regularizada.{{/se}}
+    {{#se fio}}Alinhamento mantido com fio de Kirschner.{{/se}}
+    Dedo alinhado, estável e com boa perfusão.
+  pos: gesso por 4 a 6 semanas se houve reconstrução, retirada do fio e movimento livre
+  refs: [C85.23]
+- id: sindactilia
+  titulo: Sindactilia – separação
+  regiao: mao
+  lado: f
+  tags: [sindactilia, comissura, enxerto, pediatria]
+  diagnostico: sindactilia {{dedos}} da mão
+  procedimento: separação de sindactilia {{dedos}} da mão
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg (máximo 2 g) EV na indução
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - dedos | Dedos | t | do terceiro e quarto dedos;do quarto e quinto dedos
+    - doadora | Área doadora | t | virilha;fossa cubital
+  passos: |
+    Retalho dorsal para a comissura e retalhos em zigue-zague desenhados.
+    Dedos separados de distal para proximal, com os feixes digitais protegidos.
+    Comissura refeita com o retalho dorsal, sem tensão.
+    Falhas cobertas com enxerto de pele total. Área doadora: {{doadora}}.
+    Garrote solto, com os dedos bem perfundidos.
+  fechamento: Curativo volumoso entre os dedos e gesso acima do cotovelo.
+  pos: elevação, vigiar perfusão, gesso por 4 a 6 semanas e controle da cicatriz
+  refs: [C85.28]
+- id: polegar-gatilho-infantil
+  titulo: Polegar em gatilho infantil
+  regiao: mao
+  lado: f
+  tags: [gatilho, polegar, polia a1, pediatria]
+  diagnostico: polegar em gatilho da mão
+  procedimento: abertura da polia A1 do polegar da mão
+  anestesia: geral
+  antibiotico: não indicado
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  passos: |
+    Incisão transversa na prega da metacarpofalangiana, com os dois nervos digitais protegidos.
+    Polia A1 aberta por inteiro sob visão direta.
+    Extensão completa, sem travamento. Nódulo do tendão deixado.
+  pos: curativo macio e movimento livre desde o início
+  refs: [C85.43]
+- id: biopsia-ossea
+  titulo: Biópsia de tumor ósseo ou de partes moles
+  regiao: geral
+  tags: [biópsia, tumor, sarcoma]
+  diagnostico: lesão {{local}} a esclarecer
+  procedimento: biópsia {{tipo}} de lesão {{local}}
+  anestesia: geral
+  antibiotico: após a coleta do material
+  posicao: conforme o local da lesão
+  campos:
+    - local | Local e lado | t | do fêmur distal direito;da tíbia proximal esquerda
+    - tipo | Tipo | e | por agulha;incisional
+    - fragmentos | Fragmentos | n | 3;4;5;6
+  passos: |
+    Trajeto planejado com a equipe que fará a cirurgia definitiva, longitudinal e em um só compartimento.
+    Acesso direto pelo músculo, longe dos vasos e nervos.
+    Colhidos {{fragmentos}} fragmentos representativos, enviados para anatomopatológico e culturas.
+    {{#se tipo = incisional}}Janela óssea pequena e arredondada, fechada com cimento quando preciso.{{/se}}
+    Hemostasia rigorosa.
+  fechamento: Fechamento por planos, com dreno alinhado à incisão se usado, e curativo.
+  pos: proteger a carga se houver risco de fratura e discutir o caso com o anatomopatológico
+  refs: ["Campbell 15ª ed., cap. 26 (biópsia)"]
+- id: curetagem-tumor
+  titulo: Tumor ósseo benigno – curetagem
+  regiao: geral
+  tags: [curetagem, encondroma, tumor de células gigantes, cisto ósseo]
+  diagnostico: "{{tumor}} {{local}}"
+  procedimento: curetagem de {{tumor}} {{local}}
+  anestesia: geral
+  posicao: conforme o local da lesão
+  campos:
+    - tumor | Tumor | t | encondroma;tumor de células gigantes;cisto ósseo;condroblastoma
+    - local | Local e lado | t | do fêmur distal direito;da tíbia proximal esquerda
+    - preenchimento | Preenchimento | e | enxerto ósseo;cimento
+    - fixacao | Fixação preventiva | s
+  passos: |
+    Acesso sobre a lesão, com as partes moles protegidas de contaminação.
+    Janela óssea ampla, do tamanho da lesão, e curetagem completa.
+    Paredes regularizadas com broca de alta rotação e lavagem abundante.
+    Cavidade preenchida com {{preenchimento}}.{{#se fixacao}} Fixação preventiva com placa.{{/se}}
+    Material enviado para anatomopatológico.
+  pos: carga conforme o risco de fratura, retorno com o anatomopatológico e RX seriado para recidiva
+  refs: ["Campbell 15ª ed., cap. 26 (curetagem)"]
+- id: osteocondroma
+  titulo: Osteocondroma – ressecção
+  regiao: geral
+  tags: [osteocondroma, exostose, tumor benigno]
+  diagnostico: osteocondroma sintomático {{local}}
+  procedimento: ressecção de osteocondroma {{local}}
+  anestesia: geral
+  posicao: conforme o local da lesão
+  campos:
+    - local | Local e lado | t | do fêmur distal direito;da tíbia proximal esquerda;do úmero proximal direito
+  passos: |
+    Incisão sobre a lesão, com vasos e nervos vizinhos protegidos.
+    Lesão separada das partes moles, com a capa de cartilagem e o pericôndrio inteiros.
+    Ressecção na base, rente à cortical, sem lesar a fise.
+    Base regularizada. Material enviado para anatomopatológico.
+  pos: carga e movimento conforme tolerância e retorno com o anatomopatológico
+  refs: ["Campbell 15ª ed., cap. 27 (osteocondroma)"]
+- id: endoprotese-femur-distal
+  titulo: Tumor maligno – ressecção e endoprótese do fêmur distal
+  regiao: joelho
+  lado: m
+  tags: [endoprótese, osteossarcoma, ressecção, tumor]
+  diagnostico: "{{tumor}} do fêmur distal no joelho"
+  procedimento: ressecção ampla do fêmur distal e endoprótese no joelho
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - tumor | Tumor | t | osteossarcoma;condrossarcoma;metástase
+    - ressecao | Comprimento ressecado | n | 12;14;16;18 | | cm
+    - margem | Margem da medula (congelação) | e | livre;comprometida, ampliada até ficar livre | | | Achados do caso
+  passos: |
+    Incisão longitudinal com o trajeto da biópsia retirado em bloco.
+    Vasos poplíteos e ciático soltos do tumor, com camada de tecido normal sobre a peça.
+    Fêmur cortado com {{ressecao}} cm. Congelação da medula {{margem}}.
+    Tíbia preparada e endoprótese cimentada, com comprimento e rotação restaurados.
+    Patela centrada. Pulsos presentes. Peça marcada e enviada para anatomopatológico.
+  fechamento: Prótese coberta com músculo, dreno, fechamento por planos e curativo.
+  pos: muletas e imobilizador no primeiro dia, movimento precoce, profilaxia de trombose e seguimento com a oncologia
+  refs: [C26.18]
+- id: haste-antibiotico
+  titulo: Osteomielite intramedular – haste com antibiótico
+  regiao: geral
+  tags: [osteomielite, haste, cimento, antibiótico, ria]
+  diagnostico: osteomielite intramedular {{osso}}
+  procedimento: desbridamento e haste de cimento com antibiótico {{osso}}
+  anestesia: geral
+  antibiotico: conforme infectologia, após coleta das culturas
+  posicao: em decúbito dorsal
+  campos:
+    - osso | Osso e lado | t | da tíbia direita;da tíbia esquerda;do fêmur direito;do fêmur esquerdo
+    - droga | Antibiótico no cimento | t
+    - diametro | Diâmetro da haste | n | 9;10;11 | | mm
+  passos: |
+    Implante prévio retirado. Canal fresado e material enviado para cultura.
+    Tecido e osso desvitalizados removidos até sangrar.
+    Canal lavado em abundância, com saída distal.
+    Haste de cimento com {{droga}}, de {{diametro}} mm, moldada em tubo e introduzida.
+    Alinhamento mantido na escopia.
+  pos: carga protegida, antibiótico guiado por cultura, controle de VHS e PCR e troca pela haste definitiva após controle da infecção
+  refs: [C23.4]
+- id: artrite-septica-outras
+  titulo: Artrite séptica – ombro, cotovelo, punho ou tornozelo
+  regiao: geral
+  tags: [artrite séptica, drenagem, pioartrite, ombro, tornozelo]
+  diagnostico: artrite séptica {{articulacao}}
+  procedimento: drenagem articular {{articulacao}}
+  anestesia: geral
+  antibiotico: conforme protocolo, após coleta de cultura
+  posicao: em decúbito dorsal
+  campos:
+    - articulacao | Articulação e lado | t | do ombro direito;do ombro esquerdo;do cotovelo direito;do tornozelo direito;do tornozelo esquerdo
+    - via | Via | e | aberta;artroscópica
+    - liquido | Líquido | e | purulento;turvo | | | Achados do caso
+    - cartilagem | Cartilagem | e | preservada;com erosões | preservada | | Achados do caso
+  passos: |
+    Drenagem {{via}}, com vasos, nervos e bainhas dos tendões protegidos.
+    Líquido {{liquido}}, enviado para cultura, celularidade e cristais.
+    Fibrina e sinovial infectada retiradas. Cartilagem {{cartilagem}}.
+    Lavagem até sair líquido claro.
+  fechamento: Dreno, fechamento frouxo e curativo.
+  pos: antibiótico guiado por cultura, repouso curto da articulação, movimento precoce e nova lavagem se não melhorar
+  refs: [C24.4, C24.18, "Campbell 15ª ed., cap. 24"]
+- id: amputacao-pe
+  titulo: Amputação de dedo, raio ou Syme
+  regiao: pe
+  lado: m
+  tags: [amputação, raio, dedo, syme, pé diabético]
+  diagnostico: "{{doenca}} no pé"
+  procedimento: amputação {{nivel}} no pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - doenca | Diagnóstico | t | gangrena;osteomielite;infecção de pé diabético
+    - nivel | Nível | e | de dedo;de raio;de Syme
+    - viabilidade | Sangramento das bordas | e | bom;reduzido | | | Achados do caso
+  passos: |
+    Incisão em pele viável, com retalhos espessos.
+    {{#se nivel = de Syme}}Tálus e calcâneo retirados junto ao osso, preservando o coxim e a artéria tibial posterior. Maléolos cortados ao nível da articulação e coxim fixado sob a tíbia.{{/se}}
+    {{#se nivel = de raio}}Dedo e metatarso retirados, com corte oblíquo e sem saliência plantar.{{/se}}
+    {{#se nivel = de dedo}}Dedo retirado com osso regularizado e tendões cortados sob tração.{{/se}}
+    Nervos cortados proximalmente. Sangramento das bordas {{viabilidade}}.
+    Osso do limite enviado para cultura e anatomopatológico.
+  fechamento: Lavagem, hemostasia, fechamento sem tensão e curativo acolchoado.
+  pos: sem carga até a pele cicatrizar, controle glicêmico e vascular e calçado ou prótese adequados
+  refs: [C17.2, C17.3, C17.5, C17.9]
+- id: desarticulacao-membro-inferior
+  titulo: Desarticulação do joelho ou do quadril
+  regiao: geral
+  tags: [desarticulação, amputação, joelho, quadril]
+  diagnostico: "{{doenca}} no membro inferior {{lado_d}}"
+  procedimento: desarticulação {{nivel}} no membro inferior {{lado_d}}
+  anestesia: geral
+  posicao: conforme o nível
+  campos:
+    - doenca | Diagnóstico | t | isquemia sem reconstrução;infecção grave;tumor maligno
+    - nivel | Nível | e | do joelho;do quadril
+    - lado_d | Lado | e | direito;esquerdo
+  passos: |
+    Retalhos desenhados em pele viável.
+    {{#se nivel = do quadril}}Vasos femorais ligados com dupla ligadura e nervo femoral cortado alto. Músculos soltos das inserções, ciático ligado e cápsula aberta, com retirada do membro.{{senao}}Tendão patelar, colaterais e cruzados cortados. Vasos poplíteos com dupla ligadura e nervos tibial e fibular cortados altos. Tendão patelar suturado aos cruzados.{{/se}}
+    Hemostasia rigorosa e massa muscular cobrindo o osso sem tensão.
+  fechamento: Dreno, fechamento por planos sem tensão e curativo acolchoado.
+  pos: analgesia multimodal para dor fantasma, controle de hemoglobina, profilaxia de trombose e reabilitação precoce
+  refs: [C18.4, C19.1]
+- id: amputacao-membro-superior
+  titulo: Amputação transradial ou transumeral
+  regiao: geral
+  tags: [amputação, transradial, transumeral, membro superior]
+  diagnostico: "{{doenca}} no membro superior {{lado_a}}"
+  procedimento: amputação {{nivel}} no membro superior {{lado_a}}
+  anestesia: geral
+  posicao: em decúbito dorsal, com o membro sobre mesa auxiliar
+  garrote: true
+  campos:
+    - doenca | Diagnóstico | t | esmagamento sem viabilidade;infecção grave;tumor maligno
+    - nivel | Nível | e | transradial;transumeral
+    - lado_a | Lado | e | direito;esquerdo
+  passos: |
+    Retalhos anterior e posterior iguais, preservando o maior comprimento possível.
+    Vasos com dupla ligadura e nervos tracionados com cuidado e cortados altos.
+    {{#se nivel = transradial}}Rádio e ulna cortados no mesmo nível, com músculo entre os ossos.{{senao}}Úmero cortado e tríceps suturado à fáscia anterior, cobrindo o osso.{{/se}}
+    Bordas alisadas. Coto coberto e sem tensão.
+  fechamento: Hemostasia após soltar o garrote, dreno, fechamento por planos e curativo compressivo.
+  pos: analgesia multimodal para dor fantasma, movimento das articulações vizinhas e encaminhar para prótese
+  refs: [C20.3, C20.7]
+- id: pseudartrose-osso-longo
+  titulo: Pseudartrose de osso longo – revisão e enxerto
+  regiao: geral
+  tags: [pseudartrose, decorticação, enxerto, placa, haste]
+  diagnostico: pseudartrose {{tipo}} {{osso}}
+  procedimento: decorticação e osteossíntese da pseudartrose {{osso}}
+  anestesia: geral
+  antibiotico: após coleta das culturas
+  posicao: conforme o osso
+  campos:
+    - tipo | Tipo | e | atrófica;oligotrófica;hipertrófica
+    - osso | Osso e lado | t | da clavícula direita;do úmero esquerdo;do fêmur direito;da tíbia esquerda
+    - fixacao | Fixação | t | placa em compressão;haste bloqueada
+    - enxerto | Enxerto de ilíaco | s
+  passos: |
+    Acesso com partes moles preservadas e implante antigo retirado, se presente. Amostras enviadas para cultura.
+    Tecido fibroso removido, canais abertos e pontas regularizadas até sangrar.
+    Decorticação em cerca de dois terços da circunferência, com as lascas presas ao periósteo.
+    Alinhamento corrigido e fixação com {{fixacao}}, com compressão do foco.
+    {{#se enxerto}}Enxerto esponjoso de ilíaco ao redor.{{/se}} Montagem estável.
+  pos: movimento precoce, carga conforme a fixação, suspender tabagismo, aguardar culturas e RX seriado
+  refs: [C64.1, C64.11]
