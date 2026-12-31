@@ -97,6 +97,52 @@ mark.pendente { background: rgb(251 113 133 / 0.16); color: var(--pendente); }
 .referencias summary { cursor: pointer; }
 .referencias li { margin-top: 6px; }
 
+/* Guia de classificações */
+.guia { border-top: 1px solid var(--linha); padding-top: 14px; display: grid; gap: 12px; min-width: 0; }
+.guia h3, .indice h3 { font-size: 14px; font-weight: 600; }
+.graus { display: grid; gap: 4px; }
+.grau { width: 100%; display: grid; grid-template-columns: minmax(56px, 0.32fr) minmax(0, 1fr) auto; gap: 12px; align-items: start; text-align: left; font-size: 14px; padding: 8px 10px; border: 1px solid transparent; border-radius: 8px; background: var(--fundo); }
+.grau.ativo { border-color: var(--acento); background: var(--acento-fraco); }
+.grau strong { font-weight: 600; overflow-wrap: anywhere; }
+.grau small { display: block; color: var(--suave); font-size: 13px; }
+.selo { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; white-space: nowrap; background: var(--painel-2); color: var(--suave); }
+.s-conservador { background: var(--acento-fraco); color: var(--acento); }
+.s-cirurgico { background: rgb(251 113 133 / 0.16); color: var(--pendente); }
+.s-individualizar { background: rgb(251 191 36 / 0.15); color: var(--alerta); }
+.uso { font-size: 13px; color: var(--suave); }
+.guia summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.guia details[open] summary { margin-bottom: 10px; }
+.porque { font-size: 14px; max-width: 68ch; }
+.criterios { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 14px 0; }
+.criterios h4, .guia h4, .indice h4 { font-size: 13px; margin-bottom: 6px; }
+.criterios li, .cuidados li { font-size: 14px; padding-left: 14px; position: relative; margin-top: 4px; }
+.criterios li::before, .cuidados li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--suave); }
+.cuidados { margin-bottom: 12px; }
+.relacionadas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--suave); }
+.relacionadas a, .abrir { color: var(--acento); text-decoration: none; border: 1px solid var(--linha); border-radius: 8px; padding: 4px 10px; }
+.relacionadas a:hover, .abrir:hover { border-color: var(--acento); }
+.indice { padding: 32px 24px 64px; max-width: 900px; margin: 0 auto; }
+.indice h1 { font-size: 26px; line-height: 1.2; }
+.indice h2 { font-size: 16px; margin: 28px 0 8px; }
+.indice .sub { margin: 8px 0 16px; }
+.lesao { border: 1px solid var(--linha); border-radius: 10px; background: var(--painel); margin-top: 8px; padding: 0 16px; }
+.lesao summary { cursor: pointer; padding: 12px 0; display: grid; gap: 2px; }
+.lesao summary strong { font-weight: 600; }
+.lesao summary span { font-size: 13px; color: var(--suave); }
+.lesao h3 { margin: 14px 0 8px; }
+.lesao .graus { margin-top: 6px; }
+.lesao .abrir { display: inline-block; margin: 14px 0 16px; font-size: 14px; }
+
+/* Lateral em seções */
+.lateral .ir-indice { width: 100%; text-align: left; }
+.lateral .ir-indice.ativo { background: var(--acento-fraco); color: var(--acento); }
+.lateral .filtro { margin-top: 8px; }
+.secao { margin-top: 12px; }
+.secao summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 6px 8px; border-radius: 8px; }
+.secao summary:hover { background: var(--painel-2); }
+.secao summary span { color: var(--suave); font-weight: 400; margin-left: 4px; }
+.lateral h3 { font-size: 12px; font-weight: 600; color: var(--suave); margin: 10px 8px 2px; }
+
 /* Paleta */
 .veu { position: fixed; inset: 0; z-index: 10; background: rgb(4 8 12 / 0.7); display: grid; justify-items: center; align-items: start; padding: 12vh 16px 16px; }
 .paleta { width: min(640px, 100%); background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); }
@@ -122,6 +168,9 @@ mark.pendente { background: rgb(251 113 133 / 0.16); color: var(--pendente); }
   .painel-inicio { padding: 24px 16px; }
   .previa { position: static; }
   .papel { max-height: none; }
+  .indice { padding: 20px 16px 48px; }
+  .grau { grid-template-columns: minmax(0, 1fr) auto; }
+  .grau .descricao { grid-column: 1 / -1; grid-row: 2; }
   .barra-copiar { position: sticky; bottom: 0; padding: 12px 0; background: var(--fundo); }
   .paleta .etiqueta { min-width: 0; }
 }

@@ -1,0 +1,178 @@
+- id: ps-metacarpo
+  titulo: Fratura de metacarpo
+  regiao: mao
+  lado: f
+  tags: [metacarpo, boxer, colo, mão]
+  hd: fratura {{local}} do {{dedo}} metacarpo da mão
+  mecanismo: [soco, queda sobre a mão, trauma direto]
+  dor: na mão
+  exame: Dor e edema no dorso da mão.
+  exame_extra: "Desvio rotacional dos dedos: {{rotacao}}."
+  nv: mao
+  rx: PA, perfil e oblíqua da mão
+  dados:
+    - dedo | Metacarpo | e | segundo;terceiro;quarto;quinto | quinto
+    - local | Local | e | da cabeça;do colo;da diáfise;da base | do colo
+    - rotacao | Desvio rotacional | e | ausente;presente
+    - angulacao | Angulação | n | 0;10;20;30;45;60 | | graus
+    - encurtamento | Encurtamento | n? | 0;3;5;6 | | mm
+  achados: "Angulação dorsal de {{angulacao}} graus{{#se encurtamento}} e encurtamento de {{encurtamento}} mm{{/se}}."
+  sistemas:
+    - nome: Angulação aceitável por dedo
+      graus:
+        - Segundo e terceiro | até 10 graus | C | carpometacarpais rígidas, compensam pouco
+        - Quarto | até 25 graus | C | mobilidade intermediária
+        - Quinto | até 45 graus | C | carpometacarpal móvel compensa
+        - Acima do limite | não reduz ou não mantém | X | perde força e deixa cabeça saliente na palma
+    - nome: Local
+      graus:
+        - Cabeça | articular | I | cirurgia se degrau
+        - Colo | fratura do boxer no quinto | C | redução se acima do limite
+        - Diáfise | transversa, oblíqua, espiral | I | espiral tende a rodar e encurtar
+        - Base | extra-articular ou carpometacarpal | I | olhar luxação carpometacarpal
+  conservador: [Sem desvio rotacional, Angulação dentro do limite do dedo, Encurtamento menor que 5 mm]
+  cirurgico: [Desvio rotacional ou dedos cruzando, Angulação acima do limite após redução, Encurtamento maior que 5 a 6 mm, Múltiplos metacarpos, Exposta, Degrau articular, Luxação carpometacarpal]
+  plano_conservador: Tala intrínseco-plus por 3 a 4 semanas, mantendo as interfalângicas livres quando possível.
+  plano_cirurgico: Tala intrínseco-plus e programação de fixação com fios, parafusos ou placa.
+  porque: O que mais atrapalha a mão é a rotação, porque o dedo cruza ao fechar. A angulação é mais tolerada no quarto e no quinto, que têm mais movimento na base.
+  cuidados: [Examinar a rotação com os dedos fletidos, Ferida sobre a cabeça após soco é mordida humana até prova em contrário]
+  cirurgias: [fios-metacarpo, placa-metacarpo]
+  alertas:
+    - { se: "rotacao = presente", texto: "Desvio rotacional é indicação de correção, em geral cirúrgica (Rockwood 10ª, cap. 45)." }
+  refs: [R45, C72]
+- id: ps-base-polegar
+  titulo: Fratura da base do polegar (Bennett e Rolando)
+  regiao: mao
+  lado: f
+  tags: [bennett, rolando, polegar, primeiro metacarpo]
+  hd: fratura da base do primeiro metacarpo da mão
+  mecanismo: [queda com o polegar em abdução, soco, trauma esportivo]
+  dor: na base do polegar da mão
+  exame: Dor e edema na base do polegar, com pinça limitada pela dor.
+  nv: mao
+  rx: PA, perfil e incidência de Robert do polegar
+  dados:
+    - tipo | Tipo | e | Bennett;Rolando;extra-articular
+    - degrau | Degrau articular | n? | 0;1;2;3 | | mm
+  achados: "Padrão: {{tipo}}.{{#se degrau}} Degrau articular de {{degrau}} mm.{{/se}}"
+  sistemas:
+    - nome: Padrão da base do primeiro metacarpo
+      graus:
+        - Extra-articular | traço fora da articulação | C | a carpometacarpal móvel tolera angulação moderada
+        - Bennett | articular parcial com fragmento volar-ulnar preso ao ligamento | X | o abdutor longo desloca a diáfise
+        - Rolando | articular completa em Y ou T | X | articulação incongruente; fixar ou distrair se cominutiva
+  conservador: [Extra-articular com angulação tolerável, Bennett sem desvio e estável em controle seriado]
+  cirurgico: [Bennett desviada ou subluxada, Rolando com fragmentos fixáveis, Exposta]
+  plano_conservador: Tala ou gesso incluindo o polegar por 4 semanas, com controle semanal.
+  plano_cirurgico: Tala com polegar e programação de redução e fixação com fios ou parafusos.
+  porque: O fragmento fica no lugar pelo ligamento, mas o resto do metacarpo é puxado para fora. Por isso o gesso costuma perder a redução na Bennett desviada.
+  cirurgias: [fios-metacarpo]
+  refs: [R45, C72]
+- id: ps-falange
+  titulo: Fratura de falange proximal ou média
+  regiao: mao
+  lado: f
+  tags: [falange, dedo, interfalângica]
+  hd: fratura da falange {{falange}} do {{dedo}} dedo da mão
+  mecanismo: [trauma direto, queda, trauma esportivo, esmagamento]
+  dor: na mão
+  exame: Dor e edema no dedo.
+  exame_extra: "Desvio rotacional: {{rotacao}}."
+  nv: mao
+  rx: PA, perfil e oblíqua do dedo
+  dados:
+    - dedo | Dedo | e | primeiro;segundo;terceiro;quarto;quinto
+    - falange | Falange | e | proximal;média | proximal
+    - rotacao | Desvio rotacional | e | ausente;presente
+    - angulacao | Angulação | n | 0;10;15;25 | | graus
+    - articular | Traço articular | s
+  achados: "Angulação de {{angulacao}} graus, {{#se articular}}com{{senao}}sem{{/se}} traço articular."
+  sistemas:
+    - nome: Padrão da falange proximal ou média
+      graus:
+        - Sem desvio | extra-articular alinhada | C | sindactilia ou tala
+        - Diáfise desviada | rotação, mais de 25 graus no perfil ou 15 graus no PA | X | aderência e dedo cruzado
+        - Condilar | um ou dois côndilos | X | instável mesmo sem desvio inicial
+        - Base volar da média, menos de 30% | fratura-luxação dorsal estável | C | bloqueio de extensão
+        - Base volar da média, 30 a 50% | estabilidade limítrofe | I | testar em flexão e controlar no perfil
+        - Base volar da média, mais de 50% | instável | X | perde o contraforte volar
+  conservador: [Sem rotação, Angulação até 25 graus no perfil e 15 graus no PA, Articulação congruente]
+  cirurgico: [Desvio rotacional, Angulação acima do limite, Degrau articular, Condilar, Exposta]
+  plano_conservador: Tala intrínseco-plus por 3 a 4 semanas ou sindactilia nas fraturas estáveis, com movimento precoce.
+  plano_cirurgico: Tala intrínseco-plus e programação de fixação com fios ou parafusos.
+  porque: Os tendões correm colados ao osso, então desvio e imobilização longa endurecem o dedo. Fraturas estáveis se movem cedo e as instáveis são fixadas para também poder mover.
+  cuidados: [Examinar rotação com o dedo fletido]
+  cirurgias: [fios-metacarpo]
+  refs: [R45, C72]
+- id: ps-falange-distal
+  titulo: Fratura da falange distal e dedo em martelo
+  regiao: mao
+  lado: f
+  tags: [mallet, dedo em martelo, tufo, leito ungueal, falange distal]
+  hd: "{{padrao}} do {{dedo}} dedo da mão"
+  mecanismo: [bola na ponta do dedo, esmagamento em porta, trauma direto]
+  dor: na mão
+  exame: Dor e edema na ponta do dedo. Lâmina ungueal aderida, sem ferida.
+  nv: mao
+  rx: PA e perfil do dedo
+  dados:
+    - dedo | Dedo | e | primeiro;segundo;terceiro;quarto;quinto
+    - padrao | Padrão | e | fratura do tufo;fratura da diáfise da falange distal;dedo em martelo ósseo;dedo em martelo tendíneo
+    - congruente | Articulação interfalângica distal | e | congruente;subluxada | congruente
+    - fragmento | Fragmento articular | n? | 20;30;50 | | %
+  achados: "Interfalângica distal {{congruente}}.{{#se fragmento}} Fragmento de {{fragmento}}% da superfície articular.{{/se}}"
+  sistemas:
+    - nome: Padrão da falange distal
+      graus:
+        - Tufo | ponta da falange | C | proteção curta; reparar o leito ungueal se lesado
+        - Diáfise | traço transverso ou longitudinal | I | fio se instável
+        - Martelo tendíneo | ruptura do extensor terminal | C | tala em extensão contínua
+        - Martelo ósseo congruente | avulsão dorsal com articulação alinhada | C | tala em extensão
+        - Martelo ósseo subluxado | falange desviada para volar | X | subluxação piora o resultado
+  conservador: [Tufo, Martelo tendíneo, Martelo ósseo com articulação congruente]
+  cirurgico: [Subluxação volar, Diáfise instável, Exposta com lesão do leito ungueal]
+  plano_conservador: Tala da interfalângica distal em extensão, sem retirar, por 6 a 8 semanas no martelo. No tufo, proteção por 2 a 3 semanas.
+  plano_cirurgico: Tala e programação de redução com fio de Kirschner.
+  porque: No martelo a extensão contínua aproxima o tendão ou o fragmento. O tamanho do fragmento pesa menos que a subluxação da articulação.
+  cuidados: [Hematoma subungueal com fratura pode indicar lesão do leito, Se a tala sair o prazo recomeça]
+  alertas:
+    - { se: "congruente = subluxada", texto: "Interfalângica subluxada: discutir cirurgia (Rockwood 10ª, cap. 45)." }
+  refs: [R45]
+- id: ps-luxacao-dedo
+  titulo: Luxação de dedo e lesão ligamentar do polegar
+  regiao: mao
+  lado: f
+  fechada: true
+  tags: [luxação, interfalângica, stener, gamekeeper, metacarpofalângica]
+  hd: luxação {{direcao}} da articulação {{articulacao}} do {{dedo}} dedo da mão
+  mecanismo: [bola na ponta do dedo, queda sobre a mão, trauma esportivo]
+  dor: na mão
+  exame: Deformidade e edema na articulação, com movimento limitado pela dor.
+  nv: mao
+  rx: PA e perfil do dedo, antes e depois da redução
+  dados:
+    - dedo | Dedo | e | primeiro;segundo;terceiro;quarto;quinto
+    - articulacao | Articulação | e | interfalângica proximal;interfalângica distal;metacarpofalângica;carpometacarpal
+    - direcao | Direção | e | dorsal;volar;lateral
+    - reducao | Resultado da redução | e | reduzida e estável;reduzida e instável;irredutível
+  achados: "Após redução incruenta sob bloqueio digital: {{reducao}}."
+  sistemas:
+    - nome: Articulação e direção
+      graus:
+        - IFP dorsal | lesão da placa volar | C | sindactilia e movimento precoce se estável
+        - IFP volar | lesão da banda central | C | tala em extensão para evitar botoeira
+        - IFD | em geral reduz fechada | C | proteção curta
+        - MCF irredutível | placa volar interposta | X | redução aberta
+        - Carpometacarpal | costuma ser instável | X | fios após a redução
+    - nome: Ligamento colateral ulnar do polegar
+      graus:
+        - Parcial | há ponto final no estresse | C | tala com polegar
+        - Completa sem Stener | sem ponto final, ligamento no lugar | I | US ou RM ajudam
+        - Lesão de Stener | aponeurose do adutor interposta | X | não cicatriza sem cirurgia
+  conservador: [Redução congruente e estável]
+  cirurgico: [Irredutível, Instável após a redução, Lesão de Stener, Exposta]
+  plano_conservador: Sindactilia ou tala conforme o padrão e movimento precoce.
+  plano_cirurgico: Tala e programação de redução aberta, reparo ou fixação com fios.
+  retorno: 7 dias
+  porque: Depois de reduzir, o que decide é a estabilidade no movimento ativo. Se a articulação fica congruente, mexer cedo evita rigidez.
+  refs: [R45]

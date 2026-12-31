@@ -1,0 +1,407 @@
+- id: cerclagem-patela
+  titulo: Banda de tensão – patela
+  regiao: joelho
+  lado: f
+  tags: [cerclagem, patela, banda de tensão]
+  diagnostico: fratura transversa da patela
+  procedimento: osteossíntese com {{implante}} da patela
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - implante | Implante | e | fios de Kirschner e banda de tensão;parafusos canulados e banda de tensão | fios de Kirschner e banda de tensão
+  passos: |
+    Acesso longitudinal anterior. Foco limpo e articulação lavada, tróclea sem lesão.
+    Fratura reduzida com pinça, com a superfície articular conferida pela palpação.
+    {{#se implante = fios de Kirschner e banda de tensão}}Dois fios de Kirschner paralelos de 2 mm e cerclagem em oito na face anterior. Pontas proximais dobradas e sepultadas.{{senao}}Dois parafusos canulados paralelos e banda de tensão em oito por dentro deles.{{/se}}
+    Retináculos medial e lateral suturados. Fixação estável com a flexão do joelho.
+  pos: imobilizador em extensão, carga conforme tolerância com o joelho estendido e flexão progressiva
+  refs: [C59.17, R60]
+- id: tendao-patelar
+  titulo: Reparo do tendão patelar
+  regiao: joelho
+  lado: m
+  tags: [tendão patelar, krackow]
+  diagnostico: ruptura completa do tendão patelar do joelho
+  procedimento: reparo do tendão patelar do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - reforco | Reforço | e | sem reforço;cerclagem de proteção;tendão flexor | sem reforço | | Achados do caso
+  passos: |
+    Acesso longitudinal anterior e abertura do paratendão. Ruptura junto ao polo inferior da patela.
+    Bordas limpas e polo da patela cruentado. Suturas em Krackow no tendão com fio inabsorvível nº 5.
+    Fios passados por túneis ósseos na patela, próximos à articulação, e amarrados com a altura da patela conferida.
+    Retináculos suturados. {{#se reforco != sem reforço}}Reforço com {{reforco}}. {{/se}}Reparo sem abertura com a flexão testada na mesa.
+  pos: imobilizador em extensão, carga conforme tolerância com o joelho estendido e flexão progressiva a partir de 2 semanas
+  refs: [C53.22, R60]
+- id: tendao-quadriceps
+  titulo: Reparo do tendão do quadríceps
+  regiao: joelho
+  lado: m
+  tags: [quadríceps, krackow]
+  diagnostico: ruptura completa do tendão do quadríceps do joelho
+  procedimento: reparo do tendão do quadríceps do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  passos: |
+    Acesso longitudinal anterior. Ruptura junto ao polo superior da patela, hematoma drenado.
+    Bordas do tendão limpas e polo superior cruentado.
+    Dois fios inabsorvíveis nº 5 em Krackow, passados por três túneis de 2 mm na patela e amarrados com o joelho estendido.
+    Retináculos suturados. Reparo firme no teste de flexão.
+  pos: imobilizador em extensão, carga conforme tolerância com o joelho estendido e flexão progressiva
+  refs: [R60, C53]
+- id: planalto-lateral
+  titulo: Placa lateral – planalto tibial
+  regiao: joelho
+  lado: m
+  tags: [schatzker, planalto, platô lateral]
+  diagnostico: fratura do planalto tibial lateral do joelho
+  procedimento: redução aberta e fixação do planalto tibial lateral com placa, joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente
+  garrote: true
+  campos:
+    - depressao | Afundamento elevado | s | | sim | | Achados do caso
+    - enxerto | Preenchimento | e | substituto ósseo;enxerto autólogo;aloenxerto;não necessário | substituto ósseo | | Achados do caso
+    - placa | Placa | t | placa em L 3,5 mm;placa em L 4,5 mm
+    - menisco | Menisco lateral | e | íntegro;lesão suturada | íntegro | | Achados do caso
+  passos: |
+    Acesso anterolateral. Artrotomia submeniscal para ver a articulação. Menisco lateral {{menisco}}.
+    {{#se depressao}}Janela na metáfise e elevação do fragmento afundado em bloco, até nivelar a superfície. {{#se enxerto = não necessário}}Sem necessidade de enxerto.{{senao}}Falha preenchida com {{enxerto}}.{{/se}}{{senao}}Traço reduzido e comprimido com pinça.{{/se}}
+    Redução segura com fios. Placa lateral ({{placa}}) com parafusos logo abaixo da articulação.
+    Escopia com superfície nivelada e largura restaurada. Joelho estável em varo e valgo.
+  pos: movimento precoce do joelho, sem carga por 6 a 8 semanas
+  refs: [C59.12, R62]
+- id: planalto-bicondilar
+  titulo: Dupla placa – planalto tibial bicondilar
+  regiao: joelho
+  lado: m
+  tags: [schatzker V, schatzker VI, bicondilar, planalto]
+  diagnostico: fratura bicondilar do planalto tibial do joelho
+  procedimento: redução aberta e fixação do planalto tibial com duas placas, joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente
+  garrote: true
+  campos:
+    - fixador | Fixador externo prévio | s | | | | Achados do caso
+    - enxerto | Preenchimento | e | não necessário;substituto ósseo;enxerto autólogo;aloenxerto | não necessário | | Achados do caso
+  passos: |
+    {{#se fixador}}Retirado o fixador externo. {{/se}}Pele com rugas, em condição de cirurgia.
+    Acesso posteromedial. Fragmento medial reduzido e apoiado com placa de 3,5 mm.
+    Acesso anterolateral separado, com boa ponte de pele. Artrotomia submeniscal, superfície lateral elevada e reduzida.{{#se enxerto != não necessário}} Falha preenchida com {{enxerto}}.{{/se}}
+    Placa lateral com parafusos abaixo da articulação, unindo os côndilos à diáfise.
+    Eixo, largura e superfície conferidos na escopia. Compartimentos livres ao final.
+  pos: movimento precoce do joelho, sem carga por 8 a 12 semanas e vigilância de compartimentos
+  refs: [C59.14, R62]
+- id: haste-tibia
+  titulo: Haste intramedular da tíbia
+  regiao: tibia
+  lado: f
+  tags: [haste, tíbia, diáfise]
+  diagnostico: fratura diafisária da tíbia
+  procedimento: osteossíntese com haste intramedular bloqueada na tíbia
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente
+  campos:
+    - via | Via | e | transpatelar;parapatelar medial;suprapatelar | transpatelar
+    - diametro | Diâmetro | n | 8;9;10;11;12 | | mm
+    - comprimento | Comprimento | n | 285;300;315;330;345;360 | | mm
+    - proximais | Parafusos proximais | n | 1;2;3
+    - distais | Parafusos distais | n | 2;3
+    - fibula | Fíbula | e | não abordada;fixada com placa | não abordada | | Achados do caso
+  passos: |
+    Via {{via}}. Entrada alinhada ao tubérculo lateral no AP e junto à borda articular anterior no perfil.
+    Fratura reduzida e fio-guia centrado na tíbia distal. Fresado sem garrote, até 1 a 1,5 mm acima da haste.
+    Haste de {{diametro}} x {{comprimento}} mm, com {{proximais}} parafuso(s) proximal(is) e {{distais}} distais.
+    Fíbula {{fibula}}. Eixo e rotação comparados com o outro lado. Compartimentos livres ao final.
+  pos: carga conforme tolerância com muletas e vigilância de compartimentos nas primeiras 24 horas
+  refs: [C59.9, R63]
+- id: fixador-tibia
+  titulo: Fixador externo – tíbia
+  regiao: tibia
+  lado: f
+  tags: [fixador externo, controle de danos, tíbia]
+  diagnostico: fratura da tíbia
+  procedimento: fixação externa {{montagem}} da tíbia
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente
+  campos:
+    - montagem | Montagem | e | uniplanar;transarticular do joelho;transarticular do tornozelo | uniplanar | | Achados do caso
+    - pinos | Nº de pinos | n | 4;5;6
+  passos: |
+    Pinos colocados pela face anteromedial da tíbia, após perfuração com proteção de partes moles e pega nas duas corticais. Total de {{pinos}} pinos.
+    Pinos afastados do foco, da articulação e da futura via de acesso.{{#se montagem != uniplanar}} Montagem estendida para {{montagem}}.{{/se}}
+    Barras montadas, fratura reduzida por tração na escopia e conexões apertadas.
+    Montagem estável, pele sem tensão nos pinos e perfusão distal mantida.
+  fechamento: Curativo nos pinos.
+  pos: elevação do membro, cuidado diário com os pinos, sem carga e programação da fixação definitiva
+  refs: [C59.10, R63]
+- id: pilao-estagiado
+  titulo: Pilão tibial – fixação definitiva
+  regiao: tornozelo
+  lado: m
+  tags: [pilão, plafond, tíbia distal]
+  diagnostico: fratura do pilão tibial do tornozelo
+  procedimento: redução aberta e fixação do pilão tibial, tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente
+  garrote: true
+  campos:
+    - via | Via | e | anterolateral;anteromedial;posterolateral;combinada | anterolateral | | Achados do caso
+    - fibula | Fíbula | e | íntegra;fixada neste tempo;já fixada no primeiro tempo | já fixada no primeiro tempo | | Achados do caso
+    - enxerto | Enxerto na metáfise | s | | | | Achados do caso
+  passos: |
+    Pele com rugas e sem bolhas. Retirado o fixador do primeiro tempo. Fíbula {{fibula}}.
+    Via {{via}}, com retalho de espessura total e pouca manipulação da pele.
+    Superfície articular montada a partir do fragmento posterior, depois medial, central e anterolateral, segura com fios.{{#se enxerto}} Falha metafisária preenchida com enxerto.{{/se}}
+    Bloco articular fixado com parafusos e unido à diáfise com placa.
+    Escopia com tálus centrado, comprimento e eixo restaurados.
+  pos: tala, elevação, movimento do tornozelo quando a ferida permitir e sem carga por 8 a 12 semanas
+  refs: [C59.6, R64]
+- id: maleolos
+  titulo: Osteossíntese do tornozelo (maléolos)
+  regiao: tornozelo
+  lado: m
+  tags: [maléolo, bimaleolar, weber, sindesmose, tornozelo]
+  diagnostico: fratura do tornozelo
+  procedimento: redução aberta e fixação interna do tornozelo
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - lateral | Maléolo lateral | s | | sim | | Achados do caso
+    - interfragmentario | Parafuso interfragmentário | s | | sim | | Achados do caso
+    - placa | Placa na fíbula | t | terço de tubo com 6 furos;terço de tubo com 7 furos;placa anatômica bloqueada
+    - medial | Maléolo medial | e | sem fratura;dois parafusos 4,0 mm;banda de tensão;placa de suporte | dois parafusos 4,0 mm | | Achados do caso
+    - sindesmose | Sindesmose | e | estável no teste;fixada com um parafuso;fixada com dois parafusos;fixada com botão | estável no teste | | Achados do caso
+  passos: |
+    {{#se lateral}}Acesso lateral na fíbula, protegido o nervo fibular superficial. Fratura limpa e reduzida com pinça. {{#se interfragmentario}}Parafuso interfragmentário e {{/se}}{{#se nao interfragmentario}}Fixada com {{/se}}{{placa}}.{{/se}}
+    {{#se medial != sem fratura}}Acesso medial, protegidos veia e nervo safenos. Retirado o periósteo do foco, conferida a articulação e reduzido o maléolo. Fixação: {{medial}}.{{/se}}
+    Sindesmose testada com gancho e rotação externa, {{sindesmose}}.
+    Escopia com pinça congruente e fíbula no comprimento.
+  pos: tala, elevação, movimento do tornozelo após cicatrização e carga conforme a estabilidade da fixação
+  refs: [C59.1, C59.2, R65]
+- id: maleolo-posterior
+  titulo: Fixação do maléolo posterior
+  regiao: tornozelo
+  lado: m
+  tags: [maléolo posterior, trimaleolar, posterolateral]
+  diagnostico: fratura trimaleolar do tornozelo
+  procedimento: fixação do maléolo posterior e dos demais maléolos do tornozelo
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - fixacao | Maléolo posterior | e | placa de suporte;parafusos de posterior para anterior;parafuso de anterior para posterior | placa de suporte
+    - fibula | Fíbula | e | placa posterior;placa lateral | placa posterior
+    - medial | Maléolo medial | e | dois parafusos 4,0 mm;sem fratura | dois parafusos 4,0 mm | | Achados do caso
+    - sindesmose | Sindesmose | e | estável no teste;fixada com parafuso;fixada com botão | estável no teste | | Achados do caso
+  passos: |
+    Acesso posterolateral, entre os fibulares e o tendão de Aquiles. Nervo sural protegido e flexor longo do hálux afastado.
+    Fragmento posterior reduzido sem degrau articular e fixado com {{fixacao}}.
+    Fíbula reduzida pela mesma via e fixada com {{fibula}}.
+    {{#se medial != sem fratura}}Maléolo medial fixado por via medial com {{medial}}. {{/se}}Sindesmose {{sindesmose}}.
+    Escopia com tálus centrado e articulação congruente.
+  pos: tala, elevação e sem carga por 6 semanas
+  refs: [C59.4, R65]
+- id: fasciotomia-perna
+  titulo: Fasciotomia da perna (duas incisões)
+  regiao: tibia
+  lado: f
+  tags: [compartimental, fasciotomia, perna]
+  diagnostico: síndrome compartimental da perna
+  procedimento: fasciotomia dos quatro compartimentos da perna
+  anestesia: geral
+  posicao: em decúbito dorsal
+  campos:
+    - musculo | Musculatura | e | viável, com contração e sangramento;com áreas desvitalizadas ressecadas | viável, com contração e sangramento | | Achados do caso
+    - cobertura | Ferida | e | aberta com curativo úmido;curativo por pressão negativa;elástico vascular | curativo por pressão negativa
+  passos: |
+    Incisão anterolateral longa, entre a fíbula e a crista da tíbia. Abertos os compartimentos anterior e lateral, protegido o nervo fibular superficial.
+    Incisão posteromedial, 2 cm atrás da borda da tíbia. Protegidos veia e nervo safenos e abertos os compartimentos posteriores superficial e profundo.
+    Quatro compartimentos descomprimidos. Musculatura {{musculo}}.
+    Perfusão e pulsos distais presentes ao final.
+  fechamento: "Lavagem com SF 0,9%, revisão da hemostasia. Feridas deixadas abertas, {{cobertura}}."
+  pos: membro no nível do coração, controle de função renal e CK e revisão em centro cirúrgico em 48 horas
+  refs: [C53.3]
+- id: aquiles-aberto
+  titulo: Reparo aberto do tendão de Aquiles
+  regiao: tornozelo
+  lado: m
+  tags: [aquiles, calcâneo, tendão]
+  diagnostico: ruptura completa do tendão de Aquiles
+  procedimento: reparo aberto do tendão de Aquiles
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  campos:
+    - reforco | Reforço com plantar | s | | | | Achados do caso
+  passos: |
+    Acesso posteromedial. Paratendão aberto na linha média e preservado, nervo sural protegido.
+    Cotos limpos e aproximados com o pé em equino.
+    Sutura tipo Kessler com fio inabsorvível forte, a cerca de 2,5 cm da ruptura, com reforço fino na borda.{{#se reforco}} Reforço com o tendão plantar.{{/se}}
+    Tensão comparada com o outro pé. Paratendão fechado.
+  pos: tala em equino por 2 semanas e bota com cunhas em seguida, com carga progressiva
+  refs: [C53.7]
+- id: aquiles-percutaneo
+  titulo: Reparo percutâneo do tendão de Aquiles
+  regiao: tornozelo
+  lado: m
+  tags: [aquiles, percutâneo, minimamente invasivo]
+  diagnostico: ruptura aguda do tendão de Aquiles
+  procedimento: reparo percutâneo do tendão de Aquiles
+  anestesia: raqui
+  posicao: em decúbito ventral
+  garrote: true
+  passos: |
+    Falha palpada e pequena incisão junto à ruptura. Paratendão aberto e preservado.
+    Fios passados por via percutânea nos dois cotos, com cuidado para não prender o nervo sural.
+    Cotos aproximados com o pé em equino e fios amarrados sem excesso de tensão.
+    Teste da panturrilha com flexão plantar presente ao final.
+  pos: tala em equino por 2 semanas e bota com cunhas em seguida, com carga progressiva
+  refs: [C53.12]
+- id: calcaneo-lateral
+  titulo: Calcâneo – via lateral extensa
+  regiao: pe
+  lado: m
+  tags: [calcâneo, sanders]
+  diagnostico: fratura articular do calcâneo do pé
+  procedimento: redução aberta e fixação do calcâneo do pé
+  anestesia: raqui
+  posicao: em decúbito lateral
+  garrote: true
+  campos:
+    - placa | Placa | t | placa lateral de calcâneo
+    - enxerto | Enxerto | s | | | | Achados do caso
+  passos: |
+    Pele com rugas. Incisão lateral em L e retalho de espessura total levantado junto ao osso, com os fibulares e o sural. Retalho mantido com fios no tálus, sem afastador.
+    Parede lateral afastada. Tuberosidade corrigida com pino de tração (varo, altura e largura).
+    Faceta posterior reduzida sob visão e segura com fios.{{#se enxerto}} Falha preenchida com enxerto.{{/se}}
+    Parede lateral recolocada e fixação com {{placa}}.
+    Perfil, axial e Broden na escopia com faceta congruente e Böhler restaurado.
+  fechamento: Lavagem com SF 0,9%, dreno, fechamento em dois planos sem tensão e curativo acolchoado.
+  pos: tala, elevação, movimento do tornozelo quando a ferida estiver seca e sem carga por 10 a 12 semanas
+  refs: [C93.1, R67]
+- id: calcaneo-seio-tarso
+  titulo: Calcâneo – via do seio do tarso
+  regiao: pe
+  lado: m
+  tags: [calcâneo, seio do tarso, minimamente invasivo]
+  diagnostico: fratura articular do calcâneo do pé
+  procedimento: redução e fixação do calcâneo pelo seio do tarso, pé
+  anestesia: raqui
+  posicao: em decúbito lateral
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | parafusos;placa pequena e parafusos | placa pequena e parafusos
+  passos: |
+    Incisão curta da ponta da fíbula em direção ao quarto metatarso. Fibulares e nervo sural protegidos.
+    Tuberosidade manipulada com pino para corrigir varo, altura e largura.
+    Faceta posterior elevada e reduzida sob visão, segura com fios.
+    Fixação com {{fixacao}}. Escopia com faceta congruente e eixo do calcâneo correto.
+  pos: tala, elevação, movimento precoce e sem carga por 10 a 12 semanas
+  refs: [C93.2, R67]
+- id: talus-colo
+  titulo: Osteossíntese do colo do tálus
+  regiao: pe
+  lado: m
+  tags: [tálus, hawkins]
+  diagnostico: fratura do colo do tálus do pé
+  procedimento: redução aberta e fixação do colo do tálus, pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Fixação | e | dois parafusos;parafuso medial e miniplaca lateral;duas miniplacas | parafuso medial e miniplaca lateral
+    - osteotomia | Osteotomia do maléolo medial | s | | | | Achados do caso
+  passos: |
+    Dois acessos, anteromedial e anterolateral, com pouca dissecção no colo para poupar a circulação.{{#se osteotomia}} Feita osteotomia do maléolo medial.{{/se}}
+    Fratura reduzida e fragmentos controlados com fios. Redução conferida pelos dois lados, sem varo ou rotação.
+    Fixação com {{fixacao}}.
+    Incidência de Canale com colo alinhado e articulações congruentes.
+  pos: tala, sem carga por 8 a 12 semanas e controle para necrose avascular
+  refs: [C93.8, R66]
+- id: lisfranc
+  titulo: Fixação da lesão de Lisfranc
+  regiao: pe
+  lado: m
+  tags: [lisfranc, tarsometatarsal]
+  diagnostico: lesão tarsometatarsal instável do pé
+  procedimento: redução aberta e fixação tarsometatarsal do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - fixacao | Colunas medial e média | e | parafusos;placas dorsais em ponte;parafusos e placas | parafusos e placas
+    - lateral | Quarto e quinto raios | e | estáveis, sem fixação;fixados com fios de Kirschner | estáveis, sem fixação | | Achados do caso
+  passos: |
+    Acesso dorsal entre o primeiro e o segundo raios. Artéria dorsal do pé e nervo fibular profundo identificados e protegidos.
+    Restos de ligamento e osso retirados do espaço. Primeiro raio reduzido e fixado.
+    Base do segundo metatarso reduzida contra o cuneiforme medial e fixada com parafuso oblíquo.
+    Colunas medial e média fixadas com {{fixacao}}. Quarto e quinto raios {{lateral}}.
+    Escopia com alinhamento restaurado em AP, perfil e oblíqua.
+  pos: tala e sem carga por 6 a 8 semanas
+  refs: [C93.11, R68]
+- id: quinto-metatarso
+  titulo: Parafuso intramedular – quinto metatarso
+  regiao: pe
+  lado: m
+  tags: [jones, quinto metatarso]
+  diagnostico: fratura de Jones do quinto metatarso do pé
+  procedimento: fixação intramedular do quinto metatarso do pé
+  anestesia: raqui
+  posicao: em decúbito dorsal, com coxim sob o quadril
+  garrote: true
+  campos:
+    - parafuso | Parafuso (diâmetro x comprimento) | t | 4,5 x 50 mm;5,5 x 50 mm
+    - enxerto | Enxerto | s | | | | Achados do caso
+  passos: |
+    Incisão proximal à base do quinto metatarso, com ramos do nervo sural protegidos.
+    Fio-guia com entrada alta e medial, quase paralelo ao retropé, no centro do canal em AP e perfil.
+    Broca canulada além do traço e macho para definir o diâmetro.{{#se enxerto}} Foco com enxerto.{{/se}}
+    Parafuso de {{parafuso}}, com as roscas além do foco e a cabeça sepultada. Compressão boa na escopia.
+  pos: bota sem carga por 2 semanas e carga progressiva em seguida
+  refs: [C93.13, R68]
+- id: chevron
+  titulo: Osteotomia de Chevron – hálux valgo
+  regiao: pe
+  lado: m
+  tags: [hálux valgo, joanete, chevron, akin]
+  diagnostico: hálux valgo do pé
+  procedimento: correção de hálux valgo com osteotomia de Chevron{{#se akin}} e Akin{{/se}}, pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - akin | Associar Akin | s | | | | Achados do caso
+    - desvio | Translação lateral | n | 4;5 | | mm
+    - fixacao | Fixação | e | parafuso;fio de Kirschner | parafuso
+  passos: |
+    Acesso medial, protegido o nervo dorsomedial. Cápsula aberta e eminência ressecada.
+    Osteotomia em V na cabeça do metatarso, sem descolar a cápsula lateral.
+    Cabeça levada {{desvio}} mm para lateral e fixada com {{fixacao}}. Sobra medial regularizada.
+    {{#se akin}}Cunha medial de 2 a 5 mm na falange proximal, com a cortical lateral íntegra, fechada e fixada.{{/se}}
+    Cápsula medial retensionada, com hálux alinhado e sesamoides centrados.
+  pos: sandália de solado rígido com apoio no calcanhar, elevação e curativos semanais
+  refs: [C87.4, C87.3]
+- id: scarf
+  titulo: Osteotomia de Scarf – hálux valgo
+  regiao: pe
+  lado: m
+  tags: [hálux valgo, scarf, joanete]
+  diagnostico: hálux valgo do pé
+  procedimento: correção de hálux valgo com osteotomia de Scarf, pé
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  passos: |
+    Acesso medial ao primeiro raio, preservadas as partes moles plantares da cabeça.
+    Osteotomia em Z na diáfise do primeiro metatarso.
+    Fragmento plantar e distal levado para lateral até fechar o ângulo intermetatarsal. Fixado com dois parafusos pequenos.
+    Eminência e sobra medial ressecadas. Teste de carga simulada com hálux alinhado e cabeça sobre os sesamoides.
+    Cápsula medial fechada.
+  pos: sandália de solado rígido com apoio no calcanhar, elevação e curativos semanais
+  refs: [C87.11]

@@ -1,0 +1,247 @@
+- id: ps-talus
+  titulo: Fratura do tálus
+  regiao: pe
+  lado: m
+  tags: [tálus, hawkins, canale, retropé]
+  hd: fratura do {{local}} do tálus no pé
+  mecanismo: [queda de altura, acidente de moto, acidente de carro]
+  dor: no pé
+  exame: Dor e edema no tornozelo e retropé, pele sem tensão ou sofrimento.
+  nv: mi
+  rx: AP, perfil e mortise do tornozelo e incidência de Canale
+  dados:
+    - local | Local | e | colo;corpo;processo lateral;processo posterior;cabeça | colo
+    - desvio | Desvio | n | 0;1;2;5 | | mm
+    - luxacao | Articulações | e | congruentes;subtalar subluxada ou luxada;subtalar e tornozelo luxados;subtalar, tornozelo e talonavicular luxados
+  achados: "Desvio de {{desvio}} mm. Articulações: {{luxacao}}."
+  sistemas:
+    - nome: Hawkins-Canale (colo do tálus)
+      graus:
+        - I | sem desvio | C | único que aceita conservador; confirmar com TC
+        - IIA | subtalar subluxada | X | redução e fixação
+        - IIB | subtalar luxada | X | reduzir com urgência
+        - III | subtalar e tornozelo luxados | X | urgência; alto risco de necrose
+        - IV | com luxação talonavicular | X | urgência
+  conservador: [Hawkins I confirmada na TC, Processo lateral ou posterior sem desvio]
+  cirurgico: [Qualquer desvio do colo ou corpo, Luxação, Exposta]
+  plano_conservador: Imobilização suropodálica, sem carga por 6 a 8 semanas, com controle radiográfico.
+  plano_cirurgico: Redução da luxação com urgência, tala, TC e programação de fixação por dupla via.
+  porque: O tálus é quase todo coberto por cartilagem e recebe pouco sangue. Quanto mais articulações luxadas, maior o risco de necrose. Desvio pequeno do colo já muda a posição do pé.
+  cuidados: [Dor lateral após entorse com RX normal - pensar em processo lateral, Orientar sobre necrose avascular]
+  cirurgias: [talus-colo]
+  alertas:
+    - { se: "luxacao != congruentes", texto: "Luxação associada: reduzir com urgência (Rockwood 10ª, cap. 66)." }
+  refs: [R66, C93.8]
+- id: ps-calcaneo
+  titulo: Fratura do calcâneo
+  regiao: pe
+  lado: m
+  tags: [calcâneo, sanders, bohler, essex-lopresti, retropé]
+  hd: fratura do calcâneo no pé
+  mecanismo: [queda de altura em pé, acidente de carro]
+  dor: no pé
+  exame: Dor, edema e alargamento do calcanhar. Coluna lombar sem dor à palpação.
+  exame_extra: "Partes moles: {{pele}}."
+  nv: mi
+  rx: perfil, axial do calcâneo e AP e oblíqua do pé
+  dados:
+    - pele | Partes moles | e | rugas presentes;edema importante;bolhas;pele em sofrimento posterior
+    - bohler | Ângulo de Böhler | n | 30;20;10;0 | | graus
+    - faceta | Desvio da faceta posterior | n | 0;1;2;5 | | mm
+    - fatores | Fatores de risco | m? | tabagismo;diabetes;doença vascular
+  achados: "Ângulo de Böhler de {{bohler}} graus e desvio da faceta posterior de {{faceta}} mm.{{#se fatores}} Fatores de risco para a ferida: {{fatores}}.{{/se}}"
+  sistemas:
+    - nome: Sanders (TC coronal da faceta posterior)
+      graus:
+        - I | sem desvio, seja qual for o número de traços | C | movimento precoce sem carga
+        - II | duas partes | I | melhor resultado com cirurgia no paciente apto
+        - III | três partes | I | idem, com resultado menos previsível
+        - IV | quatro partes ou mais | I | considerar artrodese subtalar primária
+    - nome: Essex-Lopresti (RX em perfil)
+      graus:
+        - Língua | traço sai pela tuberosidade | I | se ameaçar a pele posterior é urgência
+        - Depressão articular | traço sai atrás da faceta | I | conforme desvio
+  conservador: [Sem desvio, Extra-articular com desvio menor que 1 cm, Processo anterior com menos de 25% da articulação, "Doença vascular, diabetes mal controlado ou tabagismo intenso"]
+  cirurgico: [Faceta posterior desviada em paciente apto, Exposta, Fratura-luxação, Língua com sofrimento de pele]
+  plano_conservador: Elevação, gelo, tala por conforto, movimento precoce do tornozelo e subtalar e sem carga por 6 a 8 semanas.
+  plano_cirurgico: Elevação, tala, TC e cirurgia quando as rugas da pele voltarem.
+  porque: A cirurgia restaura altura, largura e faceta posterior, mas a ferida lateral complica com facilidade. O ganho depende tanto do paciente quanto da fratura. No tabagista pesado, diabético descompensado ou vascular, o risco costuma superar o benefício.
+  cuidados: ["Queda de altura - examinar coluna lombar, quadris e o outro calcâneo", Vigiar síndrome compartimental do pé]
+  cirurgias: [calcaneo-lateral, calcaneo-seio-tarso]
+  alertas:
+    - { se: "pele = pele em sofrimento posterior", texto: "Pele posterior em sofrimento: urgência, reduzir o fragmento em língua." }
+    - { se: "bohler < 20", texto: "Böhler abaixo de 20 graus: perda de altura da faceta posterior." }
+    - { se: "fatores", texto: "Fatores de risco para a ferida pesam a favor do conservador (Rockwood 10ª, cap. 67)." }
+  refs: [R67, C93]
+- id: ps-mediope
+  titulo: Fratura do navicular, cuboide e cuneiformes
+  regiao: pe
+  lado: m
+  tags: [navicular, cuboide, cuneiforme, mediopé, quebra-nozes]
+  hd: fratura do {{osso}} no pé
+  mecanismo: [torção do pé, queda de altura, trauma direto]
+  dor: no pé
+  exame: Dor e edema no mediopé, arco plantar mantido, sem equimose plantar.
+  nv: mi
+  rx: AP, perfil e oblíqua do pé
+  dados:
+    - osso | Osso | e | navicular;cuboide;cuneiforme medial;cuneiforme intermédio;cuneiforme lateral
+    - desvio | Desvio | n | 0;1;2;3 | | mm
+    - coluna | Encurtamento da coluna | s
+  achados: "Desvio de {{desvio}} mm, {{#se coluna}}com{{senao}}sem{{/se}} encurtamento da coluna do pé."
+  sistemas:
+    - nome: Sangeorzan (corpo do navicular)
+      graus:
+        - I | traço no plano coronal, sem desvio do antepé | I | cirurgia se 2 mm ou mais
+        - II | traço oblíquo com desvio medial do antepé | X | padrão mais comum
+        - III | cominutiva com desvio lateral do antepé | X | difícil reconstrução, manter comprimento
+    - nome: Cuboide e cuneiformes
+      graus:
+        - Avulsão | pequena, sem instabilidade | C | bota por 6 a 8 semanas
+        - Compressão do cuboide | quebra-nozes | I | cirurgia se encurtar a coluna lateral
+        - Desviada | 2 mm ou mais, ou mais de 1 mm articular no cuboide | X | restaurar comprimento e articulação
+  conservador: [Desvio menor que 2 mm, Comprimento das colunas mantido, Avulsões]
+  cirurgico: [Desvio de 2 mm ou mais, Desvio articular do cuboide maior que 1 mm, Coluna encurtada, Instabilidade]
+  plano_conservador: Bota ou gesso por 6 a 8 semanas, com carga conforme a estabilidade.
+  plano_cirurgico: Tala, elevação, TC e programação de fixação.
+  porque: A coluna medial precisa de comprimento e a talonavicular precisa ser congruente para o pé girar. Encurtar um lado muda a forma do pé inteiro.
+  cuidados: [Procurar lesão de Lisfranc associada, Dor crônica no navicular do atleta - pensar em fratura por estresse]
+  refs: [R68]
+- id: ps-lisfranc
+  titulo: Lesão de Lisfranc
+  regiao: pe
+  lado: m
+  tags: [lisfranc, tarsometatarsal, myerson, quenu]
+  hd: lesão tarsometatarsal (Lisfranc) do pé
+  mecanismo: [torção do pé em flexão plantar, acidente de moto, queda de altura, esmagamento]
+  dor: no pé
+  exame: Dor e edema no mediopé e dor à mobilização das articulações tarsometatarsais.
+  exame_extra: "Equimose plantar: {{equimose}}."
+  nv: mi
+  rx: AP, perfil e oblíqua do pé, com carga quando tolerado e comparação do lado oposto
+  dados:
+    - equimose | Equimose plantar | e | ausente;presente
+    - diastase | Diástase entre 1º e 2º metatarsos | n | 0;1;2;3;5 | | mm
+  achados: "Diástase entre o primeiro e o segundo metatarsos de {{diastase}} mm."
+  sistemas:
+    - nome: Myerson (a partir de Quénu-Küss)
+      graus:
+        - A | incongruência total, todos na mesma direção | X | instável
+        - B1 | incongruência parcial medial (primeiro raio) | X | instável
+        - B2 | incongruência parcial lateral | X | instável
+        - C1 | divergente parcial | X | instável
+        - C2 | divergente total | X | alta energia
+    - nome: Estabilidade em carga
+      graus:
+        - Estável | sem abertura no RX com carga | C | desalinhamento menor que 1 mm
+        - Instável | abre com carga ou no estresse | X | fixação ou artrodese primária
+  conservador: [Estável no RX com carga, Desalinhamento menor que 1 mm, Traço articular menor que 2 mm]
+  cirurgico: [Diástase maior que 2 mm, Instável em carga, Fratura-luxação, Síndrome compartimental]
+  plano_conservador: Imobilização sem carga por 6 semanas e novo RX com carga em 1 a 2 semanas.
+  plano_cirurgico: Tala, elevação, TC e programação de fixação ou artrodese primária.
+  retorno: 7 a 14 dias com RX em carga
+  porque: O segundo metatarso é a chave do arco e o ligamento de Lisfranc o prende ao cuneiforme medial. Um milímetro ou dois já deixam o arco ceder e causam artrose. No RX sem carga a lesão pode parecer normal.
+  cuidados: [Equimose plantar é muito sugestiva, Vigiar compartimentos do pé]
+  cirurgias: [lisfranc]
+  alertas:
+    - { se: "diastase >= 2", texto: "Diástase de 2 mm ou mais: suspeitar de lesão instável (Rockwood 10ª, cap. 68)." }
+    - { se: "equimose = presente", texto: "Equimose plantar: tratar como Lisfranc até RX com carga ou TC." }
+  refs: [R68, C93.11]
+- id: ps-metatarso
+  titulo: Fratura de metatarsos (1º ao 4º)
+  regiao: pe
+  lado: m
+  tags: [metatarso, antepé]
+  hd: fratura do {{qual}} metatarso do pé
+  mecanismo: [queda de objeto sobre o pé, torção do pé, acidente de moto]
+  dor: no pé
+  exame: Dor e edema no antepé, sem desvio rotacional dos dedos.
+  nv: mi
+  rx: AP, perfil e oblíqua do pé
+  dados:
+    - qual | Metatarso | e | primeiro;segundo;terceiro;quarto;segundo ao quarto
+    - desvio | Desvio | n | 0;2;3;5 | | mm
+    - angulacao | Angulação | n | 0;5;10;20 | | graus
+  achados: "Desvio de {{desvio}} mm e angulação de {{angulacao}} graus."
+  sistemas:
+    - nome: Metatarso acometido
+      graus:
+        - Primeiro estável | sem desvio no RX com carga | C | bota
+        - Primeiro instável | desvio ou abertura no estresse | X | suporta grande parte da carga do antepé
+        - Centrais isolados | segundo ao quarto | C | os vizinhos estabilizam
+        - Centrais múltiplos desviados | mais de um, com cabeça em posição ruim | I | corrigir desvio no perfil para evitar metatarsalgia
+  conservador: [Centrais com pouco desvio, Primeiro estável]
+  cirurgico: [Primeiro instável ou desviado, Vários metatarsos desviados, Desvio plantar ou dorsal da cabeça, Exposta]
+  plano_conservador: Calçado de solado rígido ou bota, carga conforme tolerância por 4 a 6 semanas.
+  plano_cirurgico: Tala, elevação e programação de fixação com fios ou placa.
+  porque: As cabeças precisam ficar na mesma altura para dividir a carga. Desvio para cima ou para baixo cria dor na planta. O primeiro raio carrega mais e tolera menos.
+  cuidados: [Fratura da base do segundo - procurar Lisfranc]
+  refs: [R68]
+- id: ps-quinto-metatarso
+  titulo: Fratura do quinto metatarso
+  regiao: pe
+  lado: m
+  tags: [jones, quinto metatarso, avulsão, torg]
+  hd: fratura do quinto metatarso do pé
+  mecanismo: [entorse em inversão, trauma esportivo, torção do pé]
+  dor: no pé
+  exame: Dor e edema na borda lateral do pé.
+  nv: mi
+  rx: AP, perfil e oblíqua do pé
+  dados:
+    - zona | Local | e | zona 1 (avulsão da tuberosidade);zona 2 (Jones);zona 3 (diáfise proximal);diáfise distal ou colo
+    - desvio | Desvio | n | 0;2;3;5 | | mm
+    - atleta | Atleta ou alta demanda | s
+  achados: "Traço em {{zona}}, desvio de {{desvio}} mm."
+  sistemas:
+    - nome: Lawrence-Botte (zonas)
+      graus:
+        - Zona 1 | avulsão da tuberosidade | C | carga conforme tolerância; fixar se desvio grande
+        - Zona 2 | Jones, na junção metáfise-diáfise | I | irrigação pobre; atleta tende ao parafuso
+        - Zona 3 | diáfise proximal, por estresse | I | consolidação lenta; parafuso no atleta
+    - nome: Torg (consolidação)
+      graus:
+        - I | aguda, traço estreito | I | conservador ou parafuso conforme demanda
+        - II | retardo, traço alargado | X | parafuso
+        - III | pseudoartrose com canal esclerosado | X | parafuso com enxerto
+    - nome: Diáfise distal
+      graus:
+        - Espiral distal | fratura do bailarino | C | bem tolerada na maioria
+  conservador: [Zona 1 com desvio até 5 mm, Zona 2 e 3 agudas sem desvio em paciente de baixa demanda, Espiral distal]
+  cirurgico: [Zona 1 com desvio maior que 5 mm, Zona 2 ou 3 em atleta ou desviada, Torg II ou III]
+  plano_conservador: Na zona 1, calçado rígido ou bota com carga conforme tolerância por 4 a 6 semanas. Nas zonas 2 e 3, imobilização sem carga por 6 a 8 semanas.
+  plano_cirurgico: Imobilização sem carga e programação de parafuso intramedular.
+  porque: A zona 1 é bem vascularizada e consolida quase sempre. A zona 2 fica numa área de pouca circulação e a zona 3 já nasce de sobrecarga, por isso as duas demoram e podem refraturar.
+  cuidados: [Perguntar dor prévia na zona 3, Observar retropé varo]
+  cirurgias: [quinto-metatarso]
+  refs: [R68]
+- id: ps-dedos-pe
+  titulo: Fratura de dedo do pé e sesamoide
+  regiao: pe
+  lado: m
+  tags: [hálux, falange, dedo do pé, sesamoide]
+  hd: fratura {{local}} do pé
+  mecanismo: [topada, queda de objeto sobre o pé]
+  dor: no pé
+  exame: Dor e edema no dedo, sem desvio rotacional. Lâmina ungueal aderida, sem sangramento do leito.
+  nv: Perfusão digital menor que 2 segundos e sensibilidade preservada.
+  rx: AP, perfil e oblíqua do antepé
+  dados:
+    - local | Local | e | da falange do hálux;da falange do segundo dedo;da falange do terceiro dedo;da falange do quarto dedo;da falange do quinto dedo;do sesamoide
+    - desvio | Desvio | e | sem desvio;com desvio reduzido;com desvio irredutível
+  achados: "Fratura {{desvio}}."
+  sistemas:
+    - nome: Local
+      graus:
+        - Dedos menores | segundo ao quinto | C | sindactilia e calçado rígido
+        - Hálux sem desvio | extra-articular ou articular estável | C | calçado rígido
+        - Hálux desviado | articular ou instável | I | fios se não mantiver
+        - Sesamoide | aguda ou por estresse | C | retirar carga do antepé; diferenciar de bipartido
+  conservador: [Quase todas]
+  cirurgico: [Hálux articular desviado, Exposta, Desvio irredutível]
+  plano_conservador: Sindactilia com o dedo vizinho e calçado de solado rígido por 3 a 4 semanas, carga conforme tolerância.
+  plano_cirurgico: Imobilização e programação de redução e fixação com fios.
+  retorno: 2 semanas
+  porque: Os dedos menores toleram desvio sem perda de função. O hálux participa do impulso da marcha, então nele se cuida mais do alinhamento.
+  cuidados: [Sangramento do leito ungueal com fratura da falange distal equivale a fratura exposta]
+  refs: [R68]

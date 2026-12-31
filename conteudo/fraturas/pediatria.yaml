@@ -1,0 +1,267 @@
+- id: ps-ped-supracondiliana
+  titulo: Fratura supracondiliana do úmero (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [pediatria, criança, gartland, supracondiliana]
+  hd: fratura supracondiliana do úmero
+  mecanismo: [queda do brinquedo com a mão espalmada, queda da própria altura, queda de bicicleta]
+  dor: no cotovelo
+  exame: Dor, edema e deformidade discreta no cotovelo. Compartimentos do antebraço livres. Sem relato que sugira maus-tratos.
+  nv: Mão corada e quente, pulso radial presente, perfusão menor que 2 segundos. Sinal do OK presente (interósseo anterior), extensão do polegar e abdução dos dedos preservadas.
+  rx: AP e perfil do cotovelo
+  dados:
+    - padrao | Padrão | e | em extensão;em flexão | em extensão
+    - linha | Linha umeral anterior | e | cruza o capítulo;não cruza o capítulo
+  achados: "Fratura {{padrao}}. A linha umeral anterior {{linha}}."
+  sistemas:
+    - nome: Gartland modificada
+      graus:
+        - I | sem desvio, coxim posterior visível | C | gesso axilopalmar por 3 semanas
+        - IIA | charneira posterior íntegra, estável | C | redução e gesso
+        - IIB | charneira íntegra com rotação, angulação ou translação | X | redução e 2 a 3 fios laterais
+        - III | desvio completo | X | redução e fios
+        - IV | instável em flexão e extensão | X | redução cuidadosa e fios
+  conservador: [Gartland I, Gartland IIA estável após redução]
+  cirurgico: [Gartland IIB a IV, Exposta, Mão mal perfundida]
+  plano_conservador: Tala ou gesso axilopalmar por 3 semanas, sem flexão excessiva do cotovelo.
+  plano_cirurgico: Tala em leve flexão, jejum e redução fechada com fixação percutânea por fios. Exame neurovascular seriado.
+  porque: A charneira posterior decide se a fratura segura. Se há rotação ou desvio completo, o gesso só manteria a redução com muita flexão, o que aperta os vasos. Os fios resolvem isso.
+  cuidados: ["Agitação, ansiedade e aumento da necessidade de analgésico sugerem síndrome compartimental", Mão sem pulso mas corada - reduzir com urgência e observar]
+  cirurgias: [pinagem-supracondiliana]
+  alertas:
+    - { se: "deficit", texto: "Mão mal perfundida é emergência: reduzir e fixar imediatamente (Campbell 15ª, cap. 38)." }
+  refs: [C38.3]
+- id: ps-ped-condilo-lateral
+  titulo: Fratura do côndilo lateral (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [pediatria, criança, milch, weiss, côndilo lateral]
+  hd: fratura do côndilo lateral do úmero
+  mecanismo: [queda com a mão espalmada, queda do brinquedo]
+  dor: no cotovelo
+  exame: Dor e edema na face lateral do cotovelo.
+  nv: ms
+  rx: AP, perfil e oblíqua interna do cotovelo
+  dados:
+    - desvio | Desvio na metáfise | n | 0;1;2;4 | | mm
+  achados: "Desvio de {{desvio}} mm na oblíqua interna."
+  sistemas:
+    - nome: Weiss
+      graus:
+        - 1 | desvio menor que 2 mm | C | gesso por 4 a 6 semanas; 5 a 10% desviam depois
+        - 2 | 2 mm ou mais, articulação congruente | X | fios percutâneos após artrografia ou estresse
+        - 3 | 2 mm ou mais, articulação incongruente | X | redução aberta
+    - nome: Milch
+      graus:
+        - I | traço através do capítulo | - | rara
+        - II | traço medial ao capítulo | - | cerca de 95%
+  conservador: [Desvio menor que 2 mm]
+  cirurgico: [Desvio de 2 mm ou mais, Perda da congruência, Desvio progressivo no gesso]
+  plano_conservador: Gesso axilopalmar por 4 a 6 semanas.
+  plano_cirurgico: Tala axilopalmar e programação de redução com fios ou parafuso.
+  retorno: 5 a 7 dias com novo RX, incluindo oblíqua interna
+  porque: É uma fratura articular que cruza a cartilagem de crescimento e o extensor puxa o fragmento. O desvio costuma ser maior do que o RX mostra, porque grande parte ainda é cartilagem.
+  alertas:
+    - { se: "desvio >= 2", texto: "Desvio de 2 mm ou mais: indicação de fixação (Campbell 15ª, cap. 38)." }
+  refs: [C38.6]
+- id: ps-ped-epicondilo-medial
+  titulo: Fratura do epicôndilo medial (criança e adolescente)
+  regiao: cotovelo
+  lado: m
+  tags: [pediatria, criança, epicôndilo medial]
+  hd: avulsão do epicôndilo medial do úmero
+  mecanismo: [queda com estresse em valgo, arremesso, luxação do cotovelo]
+  dor: no cotovelo
+  exame: Dor e edema na face medial do cotovelo, movimento sem bloqueio mecânico.
+  nv: Sensibilidade e motricidade do nervo ulnar preservadas. Mediano e radial sem alterações, pulsos presentes, perfusão menor que 2 segundos.
+  rx: AP, perfil e axial do úmero distal
+  dados:
+    - desvio | Desvio | n | 0;3;5;10 | | mm
+    - luxacao | Luxação associada | s
+    - encarcerado | Fragmento dentro da articulação | s
+  achados: "Desvio de {{desvio}} mm.{{#se luxacao}} Associada a luxação do cotovelo.{{/se}} {{#se encarcerado}}Fragmento encarcerado na articulação.{{senao}}Sem fragmento intra-articular.{{/se}}"
+  sistemas:
+    - nome: Desvio e fragmento
+      graus:
+        - Sem desvio | isolada | C | 2 a 3 semanas de imobilização
+        - Menos de 1 cm | desviada | I | resultado bom com ou sem cirurgia; atleta de arremesso pesa para fixar
+        - Mais de 1 cm | desviada | X | fixação
+        - Encarcerado | fragmento na articulação | X | indicação absoluta
+  conservador: [Sem desvio, Desvio menor que 1 cm em baixa demanda]
+  cirurgico: [Fragmento encarcerado, Associada a luxação para mover cedo, Desvio maior que 1 cm]
+  plano_conservador: Gesso ou órtese axilopalmar por 2 a 3 semanas e retorno gradual do movimento.
+  plano_cirurgico: Tala axilopalmar e programação de fixação com parafuso.
+  porque: Nele se prendem o ligamento colateral medial e os flexores. Medir o desvio no RX é difícil, por isso a conduta entre 0 e 1 cm segue em discussão.
+  alertas:
+    - { se: "encarcerado", texto: "Fragmento encarcerado: indicação absoluta de cirurgia (Campbell 15ª, cap. 38)." }
+  refs: [C38]
+- id: ps-ped-colo-radio
+  titulo: Fratura do colo do rádio (criança)
+  regiao: cotovelo
+  lado: m
+  tags: [pediatria, criança, colo do rádio]
+  hd: fratura do colo do rádio no cotovelo
+  mecanismo: [queda com a mão espalmada]
+  dor: no cotovelo
+  exame: Dor à palpação do colo do rádio, pronossupinação sem bloqueio.
+  nv: ms
+  rx: AP, perfil e radiocapitelar do cotovelo
+  dados:
+    - angulacao | Angulação | n | 0;10;20;30;60 | | graus
+  achados: "Angulação de {{angulacao}} graus."
+  sistemas:
+    - nome: Angulação
+      graus:
+        - Menos de 30 graus | rotação preservada | C | boa remodelação
+        - 30 graus ou mais | ou rotação limitada | X | redução em etapas - fechada, percutânea e só então aberta
+  conservador: [Angulação menor que 30 graus sem perda de rotação]
+  cirurgico: [Angulação que não reduz para menos de 30 graus, Bloqueio da rotação]
+  plano_conservador: Gesso axilopalmar por 3 semanas e movimento em seguida.
+  plano_cirurgico: Tala axilopalmar e redução sob anestesia, fechada ou percutânea.
+  porque: O rádio proximal remodela bem. Abrir a articulação aumenta rigidez e necrose, então a redução aberta fica por último.
+  alertas:
+    - { se: "angulacao >= 30", texto: "30 graus ou mais: indicar redução (Campbell 15ª, cap. 38)." }
+  refs: [C38]
+- id: ps-ped-antebraco
+  titulo: Fratura do antebraço e rádio distal (criança)
+  regiao: antebraco
+  lado: m
+  tags: [pediatria, criança, galho verde, torus, salter-harris, antebraço]
+  hd: fratura {{local}} no antebraço
+  mecanismo: [queda com a mão espalmada, queda do brinquedo, queda de bicicleta]
+  dor: no antebraço
+  exame: Dor, edema e deformidade discreta no antebraço. Cotovelo sem dor. Compartimentos livres.
+  nv: ms
+  rx: AP e perfil do antebraço, com cotovelo e punho
+  dados:
+    - local | Local | e | diafisária do rádio e da ulna;metafisária distal do rádio;fisária distal do rádio;isolada do rádio;isolada da ulna
+    - tipo | Tipo | e | tórus;galho verde;completa;fisária
+    - angulacao | Angulação | n | 0;5;10;15;20;30 | | graus
+    - reducao | Redução | e? | não necessária;incruenta satisfatória;incruenta insatisfatória
+  achados: "Tipo: {{tipo}}, angulação de {{angulacao}} graus. Cabeça do rádio alinhada ao capítulo.{{#se reducao}} Redução: {{reducao}}.{{/se}}"
+  sistemas:
+    - nome: Limites para a diáfise (Price)
+      uso: Referência para menores de 8 anos. O limite diminui com a idade.
+      graus:
+        - Terço distal ou médio | até 15 graus | C | remodela
+        - Terço proximal | até 10 graus | C | remodela menos
+        - Acima do limite | ou perto do fim do crescimento | X | redução; hastes flexíveis se instável
+    - nome: Salter-Harris
+      graus:
+        - I | só pela fise | C | redução suave se desviada
+        - II | fise e metáfise | C | a mais comum
+        - III | fise e epífise | X | articular; redução anatômica se desviada
+        - IV | metáfise, fise e epífise | X | articular; redução anatômica se desviada
+        - V | esmagamento da fise | I | diagnóstico tardio, risco de parada do crescimento
+  conservador: [Tórus e galho verde alinhadas, Angulação dentro do limite da idade, Fisária I e II reduzida]
+  cirurgico: [Exposta, Irredutível ou instável, Adolescente com desvio, Fratura-luxação instável]
+  plano_conservador: Redução quando indicada e gesso bem moldado (índice menor que 0,7) por 4 a 6 semanas. No tórus, tala removível por 3 semanas.
+  plano_cirurgico: Tala axilopalmar e programação de redução com fios ou hastes flexíveis.
+  porque: Cerca de 80% do crescimento do antebraço ocorre no punho, então quanto mais distal e mais nova a criança, maior a correção. A rotação não remodela. A maioria das perdas de redução ocorre nas 2 primeiras semanas.
+  cuidados: [Conferir cabeça do rádio (Monteggia), Evitar manipular fise repetidas vezes]
+  cirurgias: [fios-radio-distal]
+  refs: [C38]
+- id: ps-ped-femur
+  titulo: Fratura diafisária do fêmur (criança)
+  regiao: femur
+  lado: m
+  tags: [pediatria, criança, fêmur, pavlik, hastes flexíveis]
+  hd: fratura diafisária do fêmur
+  mecanismo: [queda da própria altura, atropelamento, queda de altura]
+  dor: no membro inferior
+  exame: Dor, edema e encurtamento da coxa. História compatível com a lesão, sem sinais de maus-tratos.
+  nv: mi
+  rx: AP da pelve, AP e perfil do fêmur
+  dados:
+    - peso | Peso | n | 10;15;20;30;45 | | kg
+    - encurtamento | Encurtamento | n | 0;10;15;20;25 | | mm
+    - traco | Traço | e | transverso;oblíquo;espiral;cominutivo
+  achados: "Traço {{traco}}, encurtamento de {{encurtamento}} mm. Peso de {{peso}} kg."
+  sistemas:
+    - nome: Conduta por idade
+      uso: A idade é o que mais pesa.
+      graus:
+        - 0 a 6 meses | lactente | C | suspensório de Pavlik ou gesso
+        - 6 meses a 5 anos | encurtamento menor que 2 cm | C | gesso pelvipodálico precoce
+        - 5 a 10 anos | escolar | X | hastes flexíveis; placa submuscular se instável
+        - Acima de 10 anos | adolescente | X | haste bloqueada com entrada trocantérica lateral
+    - nome: Desalinhamento aceito
+      graus:
+        - 0 a 2 anos | 30 graus no AP, 30 no perfil, 15 mm | C |
+        - 2 a 5 anos | 15 graus no AP, 20 no perfil, 20 mm | C |
+        - 6 a 10 anos | 10 graus no AP, 15 no perfil, 15 mm | C |
+        - 11 anos até a maturidade | 5 graus no AP, 10 no perfil, 10 mm | I |
+  conservador: [Até 5 anos com encurtamento menor que 2 cm]
+  cirurgico: [Acima de 5 anos, Politrauma, Exposta, Encurtamento acima do aceito]
+  plano_conservador: Internação, analgesia e gesso pelvipodálico precoce sob anestesia, ou Pavlik até 6 meses.
+  plano_cirurgico: Tração cutânea ou tala, analgesia com bloqueio se disponível e programação de hastes flexíveis ou haste rígida conforme idade e peso.
+  porque: A criança pequena remodela e tolera gesso. A partir da idade escolar, o gesso pesa para a família e encurta mais. Hastes flexíveis falham mais em pacientes pesados e fraturas instáveis. No adolescente a entrada na fossa piriforme deve ser evitada pelo risco de necrose da cabeça.
+  cuidados: [Menor de 3 anos - avaliar possibilidade de maus-tratos]
+  cirurgias: [hastes-flexiveis-femur]
+  alertas:
+    - { se: "idade < 3", texto: "Menor de 3 anos com fratura do fêmur: investigar maus-tratos (AAOS, citado no Campbell 15ª, cap. 38)." }
+    - { se: "encurtamento > 20", texto: "Encurtamento acima de 2 cm: gesso precoce isolado não é a melhor escolha." }
+  refs: [C38.24]
+- id: ps-ped-tibia
+  titulo: Fratura diafisária da tíbia (criança)
+  regiao: tibia
+  lado: f
+  tags: [pediatria, criança, tíbia, toddler]
+  hd: fratura diafisária da tíbia
+  mecanismo: [torção com o pé preso, queda da própria altura, atropelamento]
+  dor: na perna
+  exame: Dor à palpação da tíbia. Compartimentos livres, sem dor à extensão passiva dos dedos.
+  nv: mi
+  rx: AP e perfil da perna, com joelho e tornozelo
+  dados:
+    - traco | Traço | e | espiral;transverso;oblíquo;cominutivo
+    - fibula | Fíbula | e | íntegra;fraturada
+    - angulacao | Angulação | n | 0;5;10 | | graus
+  achados: "Traço {{traco}}, fíbula {{fibula}}, angulação de {{angulacao}} graus."
+  sistemas:
+    - nome: Padrão
+      graus:
+        - Primeiros passos (toddler) | espiral sem desvio na criança pequena | C | gesso ou bota
+        - Fíbula íntegra | tende ao varo | C | controle semanal
+        - Tíbia e fíbula | tende ao valgo | I | desvia mais nas 2 a 3 primeiras semanas
+        - Instável, exposta ou politrauma | não mantém redução | X | hastes flexíveis ou fixador
+  conservador: ["Maioria das fechadas, com redução e gesso"]
+  cirurgico: [Exposta, Síndrome compartimental, Redução perdida, Politrauma]
+  plano_conservador: Gesso inguinopodálico, membro elevado e troca para bota conforme consolidação.
+  plano_cirurgico: Tala, vigilância de compartimentos e programação de hastes flexíveis ou fixador externo.
+  porque: A maioria consolida bem no gesso. Rotação e valgo corrigem pouco com o crescimento, então são o que mais se controla.
+  cuidados: ["Agitação, ansiedade e mais analgésico sugerem síndrome compartimental"]
+  cirurgias: [hastes-flexiveis-tibia, fasciotomia-perna]
+  refs: [C38.31]
+- id: ps-ped-tornozelo
+  titulo: Fratura fisária do tornozelo (Tillaux, triplanar)
+  regiao: tornozelo
+  lado: m
+  tags: [pediatria, adolescente, tillaux, triplanar, salter-harris, fise]
+  hd: fratura fisária {{tipo}} do tornozelo
+  mecanismo: [entorse do tornozelo, trauma esportivo, queda]
+  dor: no tornozelo
+  exame: Dor e edema no tornozelo, sem deformidade.
+  nv: mi
+  rx: AP, perfil e mortise do tornozelo
+  dados:
+    - tipo | Tipo | e | da tíbia distal;da fíbula distal;de Tillaux;triplanar
+    - desvio | Desvio articular | n | 0;1;2;3 | | mm
+  achados: "Desvio de {{desvio}} mm."
+  sistemas:
+    - nome: Salter-Harris
+      graus:
+        - I | só pela fise | C | redução se desviada
+        - II | fise e metáfise | C | redução o mais anatômica possível
+        - III | fise e epífise (inclui Tillaux) | I | cirurgia se 2 mm ou mais
+        - IV | metáfise, fise e epífise (inclui triplanar) | I | cirurgia se 2 mm ou mais
+        - V | esmagamento da fise | I | acompanhar o crescimento
+  conservador: [Tipos I e II reduzidos, Articular com desvio menor que 2 mm na TC]
+  cirurgico: [Articular com 2 a 3 mm ou mais, Irredutível, Exposta]
+  plano_conservador: Gesso por 4 a 6 semanas, sem carga nas primeiras 3 semanas.
+  plano_cirurgico: Tala, TC e programação de redução com parafuso ou fios.
+  porque: No tipo III e IV o traço entra na articulação, e o degrau leva à artrose. O desvio que sobra depois da redução é o que mais prevê parada do crescimento.
+  cuidados: [TC no adolescente com dor anterolateral, Acompanhar crescimento por 1 a 2 anos]
+  alertas:
+    - { se: "desvio >= 2", texto: "Desvio articular de 2 mm ou mais: discutir cirurgia (Campbell 15ª, cap. 38)." }
+  refs: [C38]

@@ -1,4 +1,6 @@
 import { For, Match, Show, Switch, createMemo } from "solid-js";
+import PainelGuia, { GRUPO_RX } from "./Guia";
+import { satisfaz } from "../motor";
 import type { Campo, Modelo, Valor, Valores } from "../tipos";
 
 interface Props {
@@ -23,7 +25,16 @@ export default function Formulario(p: Props) {
         {([nome, campos]) => (
           <fieldset>
             <legend>{nome}</legend>
-            <For each={campos}>{(c) => <CampoUI campo={c} valor={p.valores[c.id]} alterar={(v) => p.alterar(c.id, v)} />}</For>
+            <For each={campos}>
+              {(c) => (
+                <Show when={!c.mostrar || satisfaz(c.mostrar, p.valores)}>
+                  <CampoUI campo={c} valor={p.valores[c.id]} alterar={(v) => p.alterar(c.id, v)} />
+                </Show>
+              )}
+            </For>
+            <Show when={nome === GRUPO_RX && p.modelo.guia}>
+              <PainelGuia guia={p.modelo.guia!} valores={p.valores} alterar={p.alterar} />
+            </Show>
           </fieldset>
         )}
       </For>
@@ -38,7 +49,7 @@ function CampoUI(p: { campo: Campo; valor: Valor | undefined; alterar: (v: Valor
   const vazio = () => p.valor === "" || p.valor === undefined || (Array.isArray(p.valor) && !p.valor.length);
 
   return (
-    <div class="campo" classList={{ vazio: vazio() && c.tipo !== "sim_nao" }} data-campo={c.id}>
+    <div class="campo" classList={{ vazio: vazio() && !c.opcional && c.tipo !== "sim_nao" }} data-campo={c.id}>
       <label for={id}>
         {c.rotulo}
         <Show when={c.unidade}><span class="unidade">{c.unidade}</span></Show>

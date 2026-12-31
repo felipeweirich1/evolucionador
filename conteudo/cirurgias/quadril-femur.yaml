@@ -1,0 +1,230 @@
+- id: dhs-transtrocanteriana
+  titulo: DHS – fratura transtrocanteriana
+  regiao: quadril
+  lado: m
+  tags: [dhs, parafuso deslizante, trocanter, transtrocantérica]
+  diagnostico: fratura transtrocanteriana do fêmur
+  procedimento: osteossíntese com parafuso deslizante do quadril (DHS) no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração, em decúbito dorsal
+  campos:
+    - angulo | Ângulo da placa | e | 130°;135°;140°;145°;150° | 135°
+    - furos | Furos da placa | n | 2;3;4;5
+    - parafuso | Parafuso deslizante | n | 80;85;90;95;100;105 | | mm
+    - tad | TAD | n | 15;18;20;22;25 | | mm
+    - antirrotacional | Parafuso antirrotacional | s
+  passos: |
+    Redução incruenta com tração e rotação interna, conferida na escopia em AP e perfil.
+    Acesso lateral na coxa proximal. Aberta a fáscia lata e afastado o vasto lateral.
+    Fio-guia no centro da cabeça nas duas incidências. TAD de {{tad}} mm.
+    Fresagem e colocação do parafuso deslizante de {{parafuso}} mm. Placa de {{angulo}} com {{furos}} furos fixada à diáfise com parafusos corticais.{{#se antirrotacional}} Colocado parafuso antirrotacional.{{/se}}
+    Liberada a tração e impactado o foco. Escopia final com boa redução e implante bem posicionado.
+  pos: carga conforme tolerância com andador e mobilização precoce
+  alertas:
+    - { se: "tad > 25", texto: "TAD acima de 25 mm: maior risco de cut-out (Campbell 15ª, cap. 60)." }
+  refs: [C60, R54]
+- id: haste-cefalomedular
+  titulo: Haste cefalomedular – fratura transtrocanteriana
+  regiao: quadril
+  lado: m
+  tags: [pfn, pfna, tfn, gamma, intertan, haste, transtrocantérica]
+  diagnostico: fratura transtrocanteriana do fêmur
+  procedimento: osteossíntese com haste cefalomedular {{comprimento_tipo}} no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração, em decúbito dorsal
+  campos:
+    - comprimento_tipo | Haste | e | curta;longa | curta
+    - diametro | Diâmetro | n | 9;10;11;12 | | mm
+    - comprimento | Comprimento | n | 170;200;240;340;360;380 | | mm
+    - angulo | Ângulo | e | 125°;130°;135° | 130°
+    - fixacao_cefalica | Fixação na cabeça | e | lâmina helicoidal;parafuso cefálico | lâmina helicoidal
+    - cefalico_mm | Tamanho da lâmina ou parafuso | n | 85;90;95;100;105;110 | | mm
+    - tad | TAD | n | 15;18;20;22;25 | | mm
+    - bloqueio_distal | Bloqueio distal | e | estático;dinâmico;não realizado | estático
+  passos: |
+    Redução incruenta com tração e rotação interna, conferida na escopia em AP e perfil.
+    Incisão de cerca de 3 cm proximal ao trocanter maior. Entrada na face medial da ponta do trocanter e abertura do canal.
+    Passada haste de {{diametro}} x {{comprimento}} mm, {{angulo}}, sem perder a redução.
+    Fio-guia no centro da cabeça em AP e perfil, TAD de {{tad}} mm. {{#se fixacao_cefalica = lâmina helicoidal}}Lâmina helicoidal{{senao}}Parafuso cefálico{{/se}} de {{cefalico_mm}} mm.
+    {{#se bloqueio_distal = não realizado}}Sem bloqueio distal.{{senao}}Bloqueio distal {{bloqueio_distal}}.{{/se}} Escopia final com boa redução e implante bem posicionado.
+  pos: carga conforme tolerância com andador e mobilização precoce
+  alertas:
+    - { se: "tad < 20", texto: "Com lâmina helicoidal, há migração medial descrita com TAD menor que 20 mm (Campbell 15ª, cap. 60)." }
+    - { se: "tad > 25", texto: "TAD acima de 25 mm: maior risco de cut-out (Campbell 15ª, cap. 60)." }
+  refs: [C60.5, R54]
+- id: haste-subtrocanteriana
+  titulo: Haste longa – fratura subtrocanteriana
+  regiao: femur
+  lado: m
+  tags: [subtrocantérica, atípica, haste longa, reconstrução]
+  diagnostico: fratura subtrocanteriana do fêmur
+  procedimento: osteossíntese com haste cefalomedular longa no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração, em decúbito dorsal, com o quadril fletido
+  campos:
+    - diametro | Diâmetro | n | 9;10;11;12 | | mm
+    - comprimento | Comprimento | n | 340;360;380;400;420 | | mm
+    - reducao | Redução | e | fechada;com auxílio percutâneo;aberta com pinça ou cerclagem | com auxílio percutâneo | | Achados do caso
+    - cefalicos | Fixação proximal | e | um parafuso cefálico;dois parafusos cefálicos | dois parafusos cefálicos
+  passos: |
+    Versão do fêmur conferida na escopia, comparando com o lado oposto.
+    Entrada trocantérica medial. Corrigidos o flexo, a abdução e o varo do fragmento proximal antes de fresar.
+    Redução {{reducao}}. Passado o fio-guia longo pelo foco e fresado o canal.
+    Haste de {{diametro}} x {{comprimento}} mm, com {{cefalicos}} e bloqueio distal à mão livre.
+    Conferidos rotação, comprimento e eixo. Escopia final satisfatória.
+  pos: carga conforme tolerância com muletas ou andador
+  refs: [C60.7, R55]
+- id: parafusos-canulados-colo
+  titulo: Parafusos canulados – colo do fêmur
+  regiao: quadril
+  lado: m
+  tags: [colo do fêmur, garden, canulado]
+  diagnostico: fratura do colo do fêmur
+  procedimento: fixação percutânea com parafusos canulados do colo do fêmur
+  anestesia: raqui
+  posicao: em mesa de tração, em decúbito dorsal
+  campos:
+    - reducao | Redução | e | sem necessidade de redução;incruenta;aberta | sem necessidade de redução | | Achados do caso
+    - diametro | Diâmetro | e | 6,5 mm;7,0 mm;7,3 mm | 7,0 mm
+    - tamanhos | Comprimentos | t | 80, 85 e 90 mm
+  passos: |
+    Posição da fratura conferida na escopia em AP e perfil, {{reducao}}.
+    Pequena incisão lateral na coxa. Três fios-guia paralelos em triângulo invertido, com entrada acima do nível do trocanter menor.
+    Colocados três parafusos canulados de {{diametro}} ({{tamanhos}}) com arruelas, com as roscas além do traço.
+    Movimento do quadril testado na escopia, sem parafuso na articulação.
+  pos: carga parcial com muletas ou andador por 6 semanas
+  refs: [C60.1, R53]
+- id: hemiartroplastia-quadril
+  titulo: Artroplastia parcial do quadril
+  regiao: quadril
+  lado: m
+  tags: [hemiartroplastia, bipolar, unipolar, thompson, colo do fêmur]
+  diagnostico: fratura desviada do colo do fêmur
+  procedimento: artroplastia parcial do quadril
+  anestesia: raqui
+  posicao: em decúbito lateral
+  campos:
+    - via | Via | e | posterolateral;lateral direta;anterior | posterolateral
+    - protese | Prótese | e | bipolar;unipolar | bipolar
+    - fixacao | Haste | e | cimentada;não cimentada | cimentada
+    - cabeca | Cabeça | n | 42;44;46;48;50;52 | | mm
+    - haste | Tamanho da haste | t
+  passos: |
+    Acesso por via {{via}}. Aberta a cápsula e protegido o nervo isquiático.
+    Corte do colo na altura planejada e retirada da cabeça, medida em {{cabeca}} mm. Acetábulo com cartilagem preservada.
+    Canal preparado com raspas até o tamanho {{haste}}. Teste estável, com comprimento adequado.
+    {{#se fixacao = cimentada}}Colocado restritor, lavado e secado o canal. Haste cimentada na versão planejada.{{senao}}Haste não cimentada impactada com boa fixação.{{/se}}
+    Colocada cabeça {{protese}} e reduzido o quadril, estável em todo o arco. Cápsula e rotadores reparados.
+  pos: carga conforme tolerância com andador e precauções para luxação
+  refs: [C60, C4, R53]
+- id: atq-posterolateral
+  titulo: Artroplastia total do quadril – via posterolateral
+  regiao: quadril
+  lado: m
+  tags: [atq, prótese total, coxartrose, osteonecrose]
+  diagnostico: coxartrose do quadril
+  procedimento: artroplastia total {{fixacao}} do quadril
+  anestesia: raqui
+  posicao: em decúbito lateral
+  campos:
+    - fixacao | Fixação | e | não cimentada;híbrida;cimentada | não cimentada
+    - acetabulo_mm | Acetábulo | n | 46;48;50;52;54;56;58 | | mm
+    - parafusos | Parafusos no acetábulo | n | 0;1;2;3 | 0 | | Achados do caso
+    - haste | Haste | t
+    - cabeca | Cabeça | e | 28 mm;32 mm;36 mm | 32 mm
+    - colo | Colo | t | -3,5;+0;+3,5;+7
+    - acido_tranexamico | Ácido tranexâmico | s | | sim
+  passos: |
+    Via posterolateral. Identificado e protegido o nervo isquiático. Rotadores externos e cápsula rebatidos e marcados com fios.{{#se acido_tranexamico}} Feito ácido tranexâmico.{{/se}}
+    Quadril luxado e colo cortado no nível planejado.
+    Acetábulo fresado até osso sangrante. {{#se fixacao = cimentada}}Componente de {{acetabulo_mm}} mm cimentado.{{senao}}Componente de {{acetabulo_mm}} mm colocado sob pressão{{#se parafusos > 0}}, com {{parafusos}} parafuso(s){{/se}}.{{/se}} Referência pelo ligamento transverso, com 40 a 45 graus de inclinação e 20 a 25 de anteversão.
+    Fêmur preparado com raspas. {{#se fixacao = não cimentada}}Haste {{haste}} impactada.{{senao}}Haste {{haste}} cimentada após preparo do canal.{{/se}}
+    Cabeça de {{cabeca}}, colo {{colo}}. Quadril estável e com comprimento adequado.
+    Cápsula e rotadores reinseridos no trocanter maior.
+  pos: carga conforme tolerância com andador e precauções para luxação
+  refs: [C4]
+- id: reducao-aberta-quadril
+  titulo: Redução aberta da luxação posterior do quadril
+  regiao: quadril
+  lado: m
+  tags: [luxação, kocher, quadril, irredutível]
+  diagnostico: luxação posterior irredutível do quadril
+  procedimento: redução aberta do quadril
+  anestesia: geral
+  posicao: em decúbito lateral, com o joelho fletido
+  campos:
+    - achado | O que impedia a redução | t | cápsula interposta;lábio interposto;fragmento osteocondral
+  passos: |
+    Acesso de Kocher-Langenbeck. Nervo isquiático identificado e protegido durante todo o tempo.
+    Quadrado femoral preservado. Piriforme e obturador liberados longe da inserção.
+    Retirado o que impedia a redução ({{achado}}) e lavada a articulação.
+    Quadril reduzido sob visão direta, congruente e estável no teste. Cápsula e tendões reparados.
+  pos: TC de controle, carga conforme tolerância e precauções para luxação por 6 semanas
+  refs: [C60.10, R52]
+- id: haste-femur-anterograda
+  titulo: Haste anterógrada do fêmur
+  regiao: femur
+  lado: m
+  tags: [haste intramedular, diáfise, fêmur]
+  diagnostico: fratura diafisária do fêmur
+  procedimento: osteossíntese com haste intramedular anterógrada bloqueada no fêmur
+  anestesia: raqui
+  posicao: em mesa de tração, em decúbito dorsal
+  campos:
+    - entrada | Entrada | e | trocantérica;fossa piriforme | trocantérica
+    - diametro | Diâmetro | n | 9;10;11;12;13 | | mm
+    - comprimento | Comprimento | n | 340;360;380;400;420 | | mm
+    - proximais | Parafusos proximais | n | 1;2
+    - distais | Parafusos distais | n | 1;2
+  passos: |
+    Tração e redução incruenta. Rotação ajustada pela comparação com o lado oposto.
+    Incisão proximal ao trocanter maior, entrada {{entrada}} e abertura do canal.
+    Fio-guia passado pelo foco e centrado no fêmur distal. Fresagem progressiva, 1 a 1,5 mm acima da haste.
+    Haste de {{diametro}} x {{comprimento}} mm, bloqueada com {{proximais}} parafuso(s) proximal(is) e {{distais}} distal(is).
+    Colo do fêmur sem fratura na escopia final. Comprimento, rotação e joelho conferidos ao término.
+  pos: carga conforme tolerância com muletas e mobilização do joelho
+  refs: [C59.26, R57]
+- id: haste-femur-retrograda
+  titulo: Haste retrógrada do fêmur
+  regiao: femur
+  lado: m
+  tags: [haste retrógrada, fêmur distal, joelho flutuante]
+  diagnostico: fratura do fêmur
+  procedimento: osteossíntese com haste intramedular retrógrada no fêmur
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente, joelho apoiado em coxim
+  campos:
+    - diametro | Diâmetro | n | 9;10;11;12;13 | | mm
+    - comprimento | Comprimento | n | 280;320;340;360;380;400 | | mm
+    - distais | Parafusos distais | n | 2;3;4
+    - proximais | Parafusos proximais | n | 1;2
+  passos: |
+    Acesso infrapatelar ao joelho. Fio-guia na linha da Blumensaat no perfil e centrado no AP.
+    Aberta a entrada com proteção da cartilagem e do tendão patelar.
+    Fratura reduzida, fio passado até o trocanter menor e canal fresado 1 a 1,5 mm acima da haste.
+    Haste de {{diametro}} x {{comprimento}} mm, sepultada na cartilagem. Bloqueio com {{distais}} parafusos distais e {{proximais}} proximal(is).
+    Joelho lavado para retirar restos da fresagem. Escopia final satisfatória.
+  pos: mobilização precoce do joelho e carga conforme o traço e a fixação
+  refs: [C59.27, R57]
+- id: placa-femur-distal
+  titulo: Placa lateral – fêmur distal
+  regiao: joelho
+  lado: m
+  tags: [placa bloqueada, MIPO, supracondiliana, fêmur distal]
+  diagnostico: fratura do fêmur distal
+  procedimento: osteossíntese com placa lateral bloqueada no fêmur distal
+  anestesia: raqui
+  posicao: em decúbito dorsal em mesa radiotransparente, coxim sob o quadril
+  campos:
+    - articular | Traço articular | s | | sim | | Achados do caso
+    - furos | Furos da placa | n | 9;11;13;15
+    - distais | Parafusos distais | n | 5;6;7
+    - proximais | Parafusos na diáfise | n | 3;4;5
+  passos: |
+    {{#se articular}}Acesso parapatelar lateral. Superfície articular reduzida sob visão, segura com fios e pinça e fixada com parafusos de compressão.{{senao}}Acesso lateral distal, sem abrir o foco.{{/se}}
+    Placa de {{furos}} furos passada sob o vasto lateral. Fio distal paralelo à articulação.
+    Comprimento, eixo e rotação acertados na escopia antes de fixar.
+    Colocados {{distais}} parafusos distais e {{proximais}} na diáfise, estes por incisões pequenas.
+    Joelho com bom arco e fixação estável ao final.
+  pos: movimento precoce do joelho, carga parcial até sinais de consolidação
+  refs: [C59.24, R58]

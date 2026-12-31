@@ -14,6 +14,35 @@ export interface Campo {
   unidade?: string;
   dica?: string;
   grupo?: string;
+  /** Condição (sintaxe do #se) para o campo aparecer no formulário. */
+  mostrar?: string;
+  /** Vazio é resposta válida: não destaca como pendente. */
+  opcional?: boolean;
+}
+
+export type Conduta = "conservador" | "cirúrgico" | "individualizar" | "descritivo";
+
+export interface Grau {
+  grau: string;
+  descricao: string;
+  conduta: Conduta;
+  porque?: string;
+}
+
+export interface Sistema {
+  nome: string;
+  uso?: string;
+  graus: Grau[];
+}
+
+/** Índice de classificações + critérios de conduta de uma fratura. */
+export interface Guia {
+  sistemas: Sistema[];
+  conservador: string[];
+  cirurgico: string[];
+  porque: string;
+  cuidados: string[];
+  cirurgias: string[];
 }
 
 export interface Alerta {
@@ -31,6 +60,7 @@ export interface Modelo {
   alertas: Alerta[];
   texto: string;
   referencias: string[];
+  guia?: Guia;
 }
 
 export type Segmento = { t: string } | { c: string; v: string } | { p: string };
@@ -47,6 +77,7 @@ export const NOMES_REGIAO: Record<string, string> = {
   geral: "Geral",
   "coluna-cervical": "Coluna cervical",
   coluna: "Coluna toracolombar",
+  torax: "Tórax",
   ombro: "Ombro",
   umero: "Úmero",
   cotovelo: "Cotovelo",

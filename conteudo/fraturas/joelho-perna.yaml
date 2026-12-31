@@ -1,0 +1,350 @@
+- id: ps-femur-distal
+  titulo: Fratura do fêmur distal
+  regiao: joelho
+  lado: m
+  tags: [supracondiliana, hoffa, intercondiliana, fêmur distal, 33]
+  hd: fratura do fêmur distal
+  mecanismo: [queda da própria altura, acidente de moto, queda de altura]
+  dor: no joelho
+  exame: Dor, edema e deformidade discreta acima do joelho.
+  nv: mi
+  rx: AP e perfil do joelho e do fêmur
+  dados:
+    - articular | Traço | e | extra-articular;articular parcial;articular completo
+    - desvio | Desvio | e | sem desvio;com desvio
+    - hoffa | Traço coronal (Hoffa) | s
+  achados: "Fratura {{articular}}, {{desvio}}.{{#se hoffa}} Há traço coronal do côndilo (Hoffa).{{/se}}"
+  sistemas:
+    - nome: AO/OTA 33
+      graus:
+        - 33A | extra-articular | X | haste retrógrada ou placa lateral
+        - 33B | articular parcial (inclui Hoffa em B3) | X | parafusos, com ou sem placa de suporte
+        - 33C | articular completa | X | reconstruir a articulação e depois unir à diáfise
+  conservador: [Sem desvio e estável, Paciente que não anda ou sem condição clínica]
+  cirurgico: [Maioria das desviadas, Articular, Exposta, Lesão vascular]
+  plano_conservador: Imobilizador ou gesso com o joelho em leve flexão, sem carga e controle semanal.
+  plano_cirurgico: Imobilização, TC, profilaxia de TEV conforme protocolo e programação de fixação, de preferência em 24 a 48 horas.
+  porque: Os gastrocnêmios puxam o fragmento distal para trás e o gesso não controla isso. A articulação precisa ficar congruente e o joelho precisa mexer cedo para não perder flexão.
+  cuidados: [Hoffa passa despercebida no AP - pedir TC, Conferir pulsos pela proximidade da artéria poplítea]
+  cirurgias: [placa-femur-distal, haste-femur-retrograda]
+  refs: [R58, C59]
+- id: ps-patela
+  titulo: Fratura da patela
+  regiao: joelho
+  lado: f
+  tags: [patela, mecanismo extensor]
+  hd: fratura da patela
+  mecanismo: [queda sobre o joelho, trauma direto, acidente de moto]
+  dor: na região da patela
+  exame: Dor e edema na face anterior do joelho, com derrame articular.
+  exame_extra: Extensão ativa com o membro elevado {{extensor}}.
+  nv: mi
+  rx: AP, perfil e axial da patela
+  dados:
+    - extensor | Extensão ativa | e | preservada;ausente
+    - traco | Traço | e | transverso;vertical;cominutivo;polo inferior;polo superior
+    - afastamento | Afastamento | n | 0;2;3;5;10 | | mm
+    - degrau | Degrau articular | n | 0;1;2;3 | | mm
+  achados: "Traço {{traco}}, afastamento de {{afastamento}} mm e degrau articular de {{degrau}} mm."
+  sistemas:
+    - nome: Traço e desvio
+      graus:
+        - Vertical | paralelo ao mecanismo extensor | C | não tende a abrir
+        - Transversa sem desvio | menos de 3 mm, extensão preservada | C | retináculos íntegros
+        - Transversa desviada | 3 mm ou mais | X | banda de tensão
+        - Polo inferior | avulsão do tendão patelar | X | reinserção ou fixação se perda da extensão
+        - Cominutiva | estrelada | I | conservador se sem desvio e com extensão preservada
+    - nome: AO/OTA 34
+      graus:
+        - 34A | extra-articular (polo) | I | depende da extensão ativa
+        - 34B | articular parcial, vertical | C | se sem desvio
+        - 34C | articular completa, transversa | I | cirurgia se desviada
+  conservador: [Afastamento menor que 3 mm, Extensão ativa preservada]
+  cirurgico: [Afastamento de 3 mm ou mais, Perda da extensão ativa, Fragmento solto, Exposta]
+  plano_conservador: Imobilizador em extensão, carga conforme tolerância com o joelho estendido e ganho progressivo de flexão após consolidação inicial.
+  plano_cirurgico: Imobilizador em extensão e programação de osteossíntese com banda de tensão ou parafusos.
+  porque: A pergunta mais importante é se o paciente eleva a perna com o joelho estendido. Se consegue, os retináculos seguram a patela. Se não consegue, o quadríceps abre a fratura a cada contração.
+  cuidados: [Se a dor impedir o teste - aspirar e anestesiar a articulação, Patela bipartida simula fratura no canto superolateral]
+  cirurgias: [cerclagem-patela]
+  alertas:
+    - { se: "extensor = ausente", texto: "Sem extensão ativa: indicação de cirurgia (Rockwood 10ª, cap. 60)." }
+    - { se: "afastamento >= 3", texto: "Afastamento de 3 mm ou mais: indicação habitual de cirurgia." }
+  refs: [R60, C59.17]
+- id: ps-luxacao-patela
+  titulo: Luxação da patela
+  regiao: joelho
+  lado: f
+  fechada: true
+  tags: [luxação, patela, femoropatelar]
+  hd: luxação lateral da patela
+  mecanismo: [torção do joelho com o pé apoiado, trauma direto no joelho]
+  dor: na região da patela
+  exame: Derrame articular e dor na borda medial da patela, com apreensão ao deslocamento lateral. Extensão ativa preservada após a redução.
+  nv: mi
+  rx: AP, perfil e axial da patela após a redução
+  dados:
+    - episodio | Episódio | e | primeiro episódio;recidiva | primeiro episódio
+    - fragmento | Fragmento osteocondral | s
+  achados: "{{episodio}}. Patela reduzida com extensão do joelho e pressão medial. {{#se fragmento}}Há fragmento osteocondral.{{senao}}Sem fragmento visível.{{/se}}"
+  sistemas:
+    - nome: Episódio e lesão associada
+      graus:
+        - Primeiro episódio sem fragmento | só lesão medial | C | imobilização curta e reabilitação
+        - Com fragmento osteocondral | corpo livre na articulação | X | fixar ou retirar
+        - Recidivante | instabilidade repetida | I | investigar tróclea, altura da patela e TA-GT
+  conservador: [Primeiro episódio, Patela centrada, Sem fragmento]
+  cirurgico: [Fragmento osteocondral, Patela que segue subluxada, Recidiva sintomática]
+  plano_conservador: Imobilizador em extensão por cerca de 2 semanas, carga conforme tolerância e fisioterapia para quadríceps.
+  plano_cirurgico: Imobilizador, RM e programação conforme a lesão.
+  porque: A maioria não volta a luxar depois do primeiro episódio. O que não se pode perder é o fragmento de cartilagem solto, que trava o joelho e tem tempo certo para fixar.
+  cuidados: [Derrame volumoso ou gordura na punção - pedir RM]
+  alertas:
+    - { se: "fragmento", texto: "Fragmento osteocondral: pedir RM e discutir cirurgia (Rockwood 10ª, cap. 60)." }
+  refs: [R60]
+- id: ps-aparelho-extensor
+  titulo: Ruptura do tendão patelar ou do quadríceps
+  regiao: joelho
+  lado: m
+  fechada: true
+  tags: [tendão patelar, quadríceps, extensor, ruptura]
+  hd: ruptura {{extensao}} do tendão {{tendao}} do joelho
+  mecanismo: [contração brusca com o joelho fletido, queda, salto no esporte]
+  dor: no joelho
+  exame: Dor e edema no joelho.
+  exame_extra: "Falha palpável no tendão: {{falha}}. Extensão ativa {{ativa}}."
+  nv: mi
+  rx: AP e perfil do joelho
+  dados:
+    - tendao | Tendão | e | patelar;do quadríceps
+    - extensao | Extensão da lesão | e | completa;parcial
+    - falha | Falha palpável | e | presente;ausente
+    - ativa | Extensão ativa | e | ausente;preservada
+    - patela | Altura da patela | e | normal;alta;baixa
+  achados: "Sem fratura. Patela com altura {{patela}}."
+  sistemas:
+    - nome: Extensão da lesão
+      graus:
+        - Parcial | extensão ativa preservada | C | imobilizar em extensão
+        - Completa | sem extensão ativa | X | reparo precoce
+  conservador: [Ruptura parcial com extensão ativa preservada]
+  cirurgico: [Ruptura completa]
+  plano_conservador: Imobilizador em extensão por 4 a 6 semanas e reabilitação progressiva.
+  plano_cirurgico: Imobilizador em extensão, US ou RM se dúvida e programação de reparo precoce.
+  porque: Sem o tendão o paciente não trava o joelho e cai. Quanto mais tempo passa, mais o tendão retrai e mais difícil fica o reparo.
+  cuidados: [Diferenciar de fratura do polo da patela, "Perguntar sobre corticoide, fluoroquinolona, diabetes e doença renal"]
+  cirurgias: [tendao-patelar, tendao-quadriceps]
+  refs: [R60, C53]
+- id: ps-luxacao-joelho
+  titulo: Luxação do joelho
+  regiao: joelho
+  lado: m
+  fechada: true
+  tags: [luxação, multiligamentar, schenck, poplítea, ITB]
+  hd: luxação {{direcao}} do joelho
+  mecanismo: [acidente de moto, trauma esportivo, queda de altura]
+  dor: no joelho
+  exame: Joelho com derrame e instabilidade em mais de um plano após a redução.
+  nv: Pulsos pedioso e tibial posterior presentes e simétricos, perfusão menor que 2 segundos. Dorsiflexão, eversão e sensibilidade do dorso do pé preservadas (nervo fibular íntegro). Compartimentos livres.
+  rx: AP e perfil do joelho, antes e depois da redução
+  dados:
+    - direcao | Direção | e | anterior;posterior;lateral;medial;rotatória
+    - itb | Índice tornozelo-braquial | n | 1;0.95;0.9;0.8
+    - reducao | Redução | e | reduzida;reduzida espontaneamente;irredutível
+  achados: "Joelho: {{reducao}}. Índice tornozelo-braquial de {{itb}}."
+  sistemas:
+    - nome: Schenck
+      uso: Acrescentar C se houver lesão arterial e N se houver lesão neurológica.
+      graus:
+        - KD I | um cruzado íntegro | I | conforme instabilidade e demanda
+        - KD II | os dois cruzados, colaterais íntegros | X | reconstrução
+        - KD III | dois cruzados e um colateral (M medial, L lateral) | X | reconstrução
+        - KD IV | dois cruzados e dois colaterais | X | maior risco vascular
+        - KD V | com fratura periarticular | X | tratar fratura e ligamentos
+  conservador: ["Baixa demanda ou sem condição clínica, com joelho mantido reduzido"]
+  cirurgico: [Lesão vascular, Irredutível, Exposta, Síndrome compartimental, Reconstrução ligamentar em 2 a 4 semanas na maioria]
+  plano_conservador: Internação para exame vascular seriado (4 a 6, 24 e 48 horas), imobilizador em leve flexão e RM.
+  plano_cirurgico: Internação para exame vascular seriado (4 a 6, 24 e 48 horas), imobilização ou fixador externo se instável, RM e programação de reconstrução ligamentar.
+  porque: O risco que ameaça o membro é a lesão da artéria poplítea, que pode existir mesmo com pulso. O índice tornozelo-braquial acima de 0,9 permite observar com exames repetidos. Abaixo disso é preciso estudar o vaso.
+  cuidados: [Metade pode chegar já reduzida - suspeitar em joelho instável em vários planos, Registrar o nervo fibular]
+  cirurgias: [fasciotomia-perna]
+  alertas:
+    - { se: "itb < 0.9", texto: "ITB menor que 0,9: angio-TC e cirurgia vascular agora (Rockwood 10ª, cap. 61)." }
+    - { se: "reducao = irredutível", texto: "Irredutível: redução aberta de urgência." }
+  refs: [R61]
+- id: ps-planalto
+  titulo: Fratura do planalto tibial
+  regiao: joelho
+  lado: m
+  tags: [schatzker, planalto, platô, tíbia proximal]
+  hd: fratura do planalto tibial
+  mecanismo: [atropelamento, acidente de moto, queda da própria altura, queda de altura]
+  dor: no joelho
+  exame: Dor e edema no joelho, com derrame articular. Pele sem bolhas. Dor compatível com a lesão, sem dor à extensão passiva dos dedos.
+  nv: mi
+  rx: AP, perfil e oblíquas do joelho
+  dados:
+    - degrau | Depressão ou degrau articular | n | 0;2;3;5;10 | | mm
+    - alargamento | Alargamento condilar | n | 0;3;5;8 | | mm
+    - instabilidade | Instabilidade em varo ou valgo | n? | 0;5;10 | | graus
+  achados: "Degrau articular de {{degrau}} mm e alargamento condilar de {{alargamento}} mm.{{#se instabilidade}} Abertura de {{instabilidade}} graus no estresse em extensão.{{/se}}"
+  sistemas:
+    - nome: Schatzker
+      graus:
+        - I | cisalhamento lateral | I | parafusos ou placa se desviada; olhar menisco
+        - II | cisalhamento com depressão lateral | I | elevar, enxertar e apoiar com placa
+        - III | depressão lateral pura | I | conservador se estável e pouco afundada
+        - IV | planalto medial | X | comportamento de fratura-luxação; risco vascular
+        - V | bicondilar | X | duas colunas; olhar partes moles
+        - VI | separação entre metáfise e diáfise | X | maior risco de síndrome compartimental
+    - nome: Três colunas (Luo)
+      uso: Feita na TC axial. Define a via de acesso.
+      graus:
+        - Lateral | coluna lateral | I | via anterolateral
+        - Medial | coluna medial | X | via medial ou posteromedial
+        - Posterior | coluna posterior | X | via posterior ou posteromedial
+    - nome: AO/OTA 41
+      graus:
+        - 41A | extra-articular | I | conforme alinhamento
+        - 41B | articular parcial | I | conforme degrau e estabilidade
+        - 41C | articular completa | X | em geral cirúrgica
+  conservador: [Sem desvio ou degrau até 2 mm, Joelho estável em extensão, Alinhamento mantido]
+  cirurgico: [Degrau articular maior que 2 mm no paciente ativo (há autores que aceitam até 5 mm), Alargamento maior que 5 mm, Instabilidade maior que 5 graus em varo ou valgo, Planalto medial desviado, Exposta, Lesão vascular ou síndrome compartimental]
+  plano_conservador: Imobilizador articulado, movimento precoce, sem carga por 6 a 8 semanas e controle radiográfico.
+  plano_cirurgico: Internação, TC, elevação e vigilância de compartimentos. Fixador externo provisório se partes moles ruins e fixação definitiva quando a pele permitir.
+  porque: O joelho tolera algum degrau, mas não tolera instabilidade nem desvio do eixo. Por isso, além de medir o afundamento, é preciso testar varo e valgo em extensão. Nas de alta energia a pele define o momento da cirurgia.
+  cuidados: [Schatzker IV a VI - ITB e compartimentos seriados, Pesquisar lesão meniscal e ligamentar]
+  cirurgias: [planalto-lateral, planalto-bicondilar, fasciotomia-perna]
+  alertas:
+    - { se: "alargamento > 5", texto: "Alargamento acima de 5 mm: critério de cirurgia (Rockwood 10ª, cap. 62)." }
+    - { se: "instabilidade > 5", texto: "Instabilidade acima de 5 graus: critério de cirurgia (Rockwood 10ª, cap. 62)." }
+    - { se: "degrau > 2", texto: "Degrau acima de 2 mm: discutir cirurgia." }
+  refs: [R62, C59]
+- id: ps-diafise-tibia
+  titulo: Fratura diafisária da tíbia
+  regiao: tibia
+  lado: f
+  tags: [tíbia, fíbula, diáfise, compartimental, perna]
+  hd: fratura diafisária da tíbia
+  mecanismo: [acidente de moto, trauma esportivo, atropelamento, torção com o pé preso]
+  dor: na perna
+  exame: Dor, edema e deformidade discreta na perna. Panturrilha depressível, sem dor à extensão passiva dos dedos.
+  nv: mi
+  rx: AP e perfil da perna, com joelho e tornozelo
+  dados:
+    - traco | Traço | e | transverso;oblíquo;espiral;cunha;cominutivo;segmentar
+    - terco | Terço | e | proximal;médio;distal | médio
+    - fibula | Fíbula | e | fraturada;íntegra
+    - coronal | Desvio em varo ou valgo | n | 0;3;5;10 | | graus
+    - sagital | Desvio no perfil | n | 0;5;10;15 | | graus
+    - encurtamento | Encurtamento | n | 0;5;10;15 | | mm
+  achados: "Traço {{traco}} no terço {{terco}}, fíbula {{fibula}}. Desvio de {{coronal}} graus no AP e {{sagital}} graus no perfil, encurtamento de {{encurtamento}} mm."
+  sistemas:
+    - nome: AO/OTA 42
+      graus:
+        - 42A | simples | I | gesso se alinhada e estável; haste se não mantiver
+        - 42B | em cunha | I | tende a encurtar
+        - 42C | multifragmentar ou segmentar | X | haste ou fixador
+    - nome: Tscherne (fratura fechada)
+      graus:
+        - C0 | pouca ou nenhuma lesão de partes moles | I | pele não limita a escolha
+        - C1 | abrasão ou contusão superficial | I | cuidado com a pele sob gesso
+        - C2 | abrasão profunda contaminada, contusão muscular | X | vigiar compartimentos
+        - C3 | contusão extensa, desenluvamento, lesão vascular ou compartimental | X | conduta como lesão grave
+  conservador: [Fechada de baixa energia, Varo ou valgo menor que 5 graus, Desvio no perfil menor que 10 graus, Rotação menor que 10 graus, Encurtamento menor que 10 a 12 mm]
+  cirurgico: [Alinhamento fora dos limites ou perdido no gesso, Exposta, Lesão vascular, Síndrome compartimental, Politrauma ou joelho flutuante]
+  plano_conservador: Redução e gesso inguinopodálico, membro elevado, sem carga inicial. Troca para gesso ou órtese funcional em 3 a 4 semanas. Observar compartimentos antes da alta.
+  plano_cirurgico: Tala inguinopodálica, elevação, vigilância de compartimentos e programação de haste intramedular bloqueada. Fixador externo se partes moles ou estado geral não permitirem.
+  retorno: 7 dias com novo RX, semanal nas primeiras 4 semanas
+  porque: A tíbia aceita gesso quando o alinhamento é bom e fica assim. A haste permite apoiar e mexer mais cedo e evita perda da redução. A pele e os compartimentos têm prioridade sobre o osso.
+  cuidados: [Dor desproporcional ou à extensão passiva - síndrome compartimental até prova em contrário, Espiral distal - procurar fratura do maléolo posterior]
+  cirurgias: [haste-tibia, fixador-tibia, fasciotomia-perna, desbridamento-exposta]
+  alertas:
+    - { se: "coronal >= 5", texto: "Varo ou valgo de 5 graus ou mais: fora do aceitável (Rockwood 10ª, cap. 63)." }
+    - { se: "encurtamento > 12", texto: "Encurtamento acima de 12 mm: fora do aceitável (Rockwood 10ª, cap. 63)." }
+  refs: [R63, C59.9]
+- id: ps-pilao
+  titulo: Fratura do pilão tibial
+  regiao: tornozelo
+  lado: m
+  tags: [pilão, plafond, ruedi, tíbia distal]
+  hd: fratura do pilão tibial no tornozelo
+  mecanismo: [queda de altura, acidente de moto, acidente de carro]
+  dor: no tornozelo
+  exame: "Dor e edema no tornozelo."
+  exame_extra: "Partes moles: {{pele}}."
+  nv: mi
+  rx: AP, perfil e mortise do tornozelo e AP e perfil da perna
+  dados:
+    - pele | Partes moles | e | edema leve com rugas presentes;edema importante;bolhas
+    - desvio | Desvio articular | n | 0;1;2;5 | | mm
+    - fibula | Fíbula | e | fraturada;íntegra
+  achados: "Desvio articular de {{desvio}} mm, fíbula {{fibula}}."
+  sistemas:
+    - nome: Rüedi-Allgöwer
+      graus:
+        - I | articular sem desvio | C | se estável
+        - II | articular com desvio, pouca cominuição | X | redução e fixação
+        - III | cominuição e impactação | X | estagiado, com fixador primeiro
+    - nome: AO/OTA 43
+      graus:
+        - 43A | extra-articular | I | haste ou placa se instável
+        - 43B | articular parcial | X | se desviada
+        - 43C | articular completa | X | em geral estagiado
+  conservador: [Sem desvio e estável, Paciente sem condição cirúrgica]
+  cirurgico: [Articular desviada, Instável, Exposta]
+  plano_conservador: Tala e depois gesso, sem carga por 6 a 8 semanas, com controle semanal inicial.
+  plano_cirurgico: Fixador externo provisório, elevação e TC após o fixador. Fixação definitiva quando o edema regredir e as rugas voltarem.
+  porque: A pele do tornozelo é fina e sofre com a energia do trauma. Operar com edema aumenta necrose e infecção. Por isso se estabiliza primeiro com fixador e se reconstrói a articulação depois.
+  cuidados: [Vigiar compartimentos, TC depois do fixador para planejar]
+  cirurgias: [pilao-estagiado]
+  alertas:
+    - { se: "pele != edema leve com rugas presentes", texto: "Partes moles ruins: estagiar com fixador externo (Rockwood 10ª, cap. 64)." }
+  refs: [R64, C59.6]
+- id: ps-tornozelo
+  titulo: Fratura do tornozelo (maléolos)
+  regiao: tornozelo
+  lado: m
+  tags: [maléolo, weber, lauge-hansen, sindesmose, bimaleolar, trimaleolar]
+  hd: fratura {{padrao}} do tornozelo
+  mecanismo: [entorse do tornozelo, queda da própria altura, trauma esportivo, acidente de moto]
+  dor: no tornozelo
+  exame: Dor e edema perimaleolar. Sem dor na fíbula proximal.
+  exame_extra: "Dor medial: {{medial}}."
+  nv: mi
+  rx: AP, perfil e mortise do tornozelo
+  dados:
+    - padrao | Maléolos | e | do maléolo lateral;do maléolo medial;bimaleolar;trimaleolar
+    - medial | Dor medial | e | ausente;presente
+    - espaco | Espaço claro medial | n | 2;3;4;5;6 | | mm
+    - talus | Tálus | e | centrado;subluxado;luxado e reduzido
+  achados: "Espaço claro medial de {{espaco}} mm, tálus {{talus}} na pinça."
+  sistemas:
+    - nome: Danis-Weber
+      graus:
+        - A | fíbula abaixo da sindesmose | C | maioria estável
+        - B | no nível da sindesmose | I | depende do lado medial; RX com carga ou estresse
+        - C | acima da sindesmose | X | sindesmose em geral rota
+    - nome: Lauge-Hansen
+      graus:
+        - SER | supinação e rotação externa | I | SER II estável; SER IV instável
+        - SAD | supinação e adução | I | traço medial vertical, olhar impactação medial
+        - PER | pronação e rotação externa | X | fíbula alta e sindesmose
+        - PAB | pronação e abdução | X | fíbula cominutiva
+    - nome: Bartonicek (maléolo posterior, TC)
+      graus:
+        - 1 | extraincisural | C | sem fixação do fragmento
+        - 2 | posterolateral | I | fixar se tálus subluxado
+        - 3 | posteromedial em duas partes | X | fixar
+        - 4 | grande triangular posterolateral | X | fixar
+  conservador: [Maléolo lateral isolado com pinça congruente, "Espaço claro medial até 4 mm", Maléolo medial isolado com desvio mínimo]
+  cirurgico: [Bimaleolar ou trimaleolar, Tálus desviado, Espaço claro medial maior que 4 a 5 mm, Lesão da sindesmose, Exposta]
+  plano_conservador: Órtese funcional ou bota, carga conforme tolerância no maléolo lateral estável por 6 semanas.
+  plano_cirurgico: Redução e tala suropodálica, elevação e programação de osteossíntese quando o edema permitir.
+  retorno: 7 dias com novo RX em carga, e de novo em 6 semanas
+  porque: O que decide é se o tálus fica centrado. A fíbula isolada com lado medial íntegro é estável e vai bem com órtese. Lesão dos dois lados deixa o tálus se deslocar, e pequenos desvios já reduzem muito a área de contato.
+  cuidados: [Palpar a fíbula proximal (Maisonneuve), Reduzir luxação antes do RX se houver sofrimento de pele, Diabético - neuropatia muda o tempo e a proteção]
+  cirurgias: [maleolos, maleolo-posterior]
+  alertas:
+    - { se: "espaco > 4", texto: "Espaço claro medial acima de 4 mm: suspeitar de instabilidade (Rockwood 10ª, cap. 65)." }
+    - { se: "talus != centrado", texto: "Tálus desviado: reduzir já e indicar cirurgia." }
+  refs: [R65, C59]

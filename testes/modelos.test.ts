@@ -54,3 +54,41 @@ test("preferências salvas nunca incluem dados do paciente", () => {
     if (m.tipo !== "cirurgia") assert.deepEqual(p, {});
   }
 });
+
+const guias = modelos.filter((m) => m.guia);
+
+test("guias: classificação e conduta são sempre decisão do médico", () => {
+  assert.ok(guias.length >= 60);
+  for (const m of guias) assert.match(render(m.id), /\[classificacao\][\s\S]*CD: \[conduta\]/, m.id);
+});
+
+for (const m of guias) {
+  test(`${m.id}: as duas condutas e os casos alterados saem limpos`, () => {
+    for (const conduta of ["conservador", "cirúrgico"])
+      for (const extra of [{}, { exposta: true, gustilo: "II", deficit: "hipoestesia", tc: "sem novos traços" }]) {
+        const t = render(m.id, { conduta, ...extra });
+        assert.doesNotMatch(t, /\{\{|\}\}|undefined| [,.;]|\.\.|  /);
+        assert.match(t, conduta === "cirúrgico" ? /CD: tratamento cirúrgico/ : /CD: tratamento conservador/);
+      }
+    for (const s of m.guia!.sistemas) assert.ok(s.graus.length, s.nome);
+  });
+}
+
+test("cirurgias: toda escolha possível sai limpa", () => {
+  for (const m of modelos.filter((x) => x.tipo === "cirurgia"))
+    for (const c of m.campos) {
+      const vals = c.tipo === "escolha" ? c.opcoes! : c.tipo === "sim_nao" ? [true, false] : c.tipo === "numero" ? c.sugestoes ?? [] : [];
+      for (const v of vals) {
+        const t = render(m.id, { [c.id]: v });
+        assert.doesNotMatch(t, /\{\{|\}\}|undefined| [,.;]|\.\.|  |\((s|a|is)\)/, `${m.id}: ${c.id}=${v}`);
+        assert.equal(t.split("\n\n").length, 3, `${m.id}: ${c.id}=${v} deixou linha vazia`);
+        assert.doesNotMatch(t, /lado direita|\b1 (parafusos|fios|pinos)\b/, `${m.id}: ${c.id}=${v}`);
+      }
+    }
+});
+
+test("achados de um caso não viram preferência para o próximo", () => {
+  const m = modelos.find((x) => x.id === "placa-diafise-umero")!;
+  const p = preferencias(m, Object.fromEntries(m.campos.map((c) => [c.id, "x"])));
+  assert.ok(!("radial" in p) && "via" in p);
+});

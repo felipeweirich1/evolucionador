@@ -87,12 +87,12 @@ function montarEsqueleto(): { grupo: THREE.Group; pecas: Peca[] } {
     const flutuante = i > 7;
     for (const s of [-1, 1])
       curva(
-        "geral",
+        "torax",
         [v(s * 0.08, y, -0.26), v(s * l * 0.72, y - 0.02, -0.36), v(s * l, y - 0.16, -0.02), ...(flutuante ? [] : [v(s * l * 0.74, y - 0.3, 0.3), v(s * 0.08, y - 0.22 + i * 0.025, 0.42)])],
         0.026,
       );
   }
-  elipse("geral", [0, 5.6, 0.43], [0.075, 0.42, 0.03], [-0.06, 0, 0]);
+  elipse("torax", [0, 5.6, 0.43], [0.075, 0.42, 0.03], [-0.06, 0, 0]);
 
   // Sacro, asas ilíacas e anel pélvico
   elipse("pelve", [0, 3.74, -0.2], [0.2, 0.3, 0.09], [0.35, 0, 0]);

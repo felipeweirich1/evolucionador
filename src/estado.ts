@@ -51,7 +51,7 @@ export function preferencias(m: Modelo, v: Valores): Valores {
   if (m.tipo !== "cirurgia") return {};
   const doPaciente = ["lado", "diagnostico", "classificacao"];
   return Object.fromEntries(
-    m.campos.filter((c) => c.padrao !== undefined && c.grupo !== "Final" && !doPaciente.includes(c.id)).map((c) => [c.id, v[c.id]]),
+    m.campos.filter((c) => c.padrao !== undefined && c.grupo !== "Final" && c.grupo !== "Achados do caso" && !doPaciente.includes(c.id)).map((c) => [c.id, v[c.id]]),
   );
 }
 

@@ -1,0 +1,357 @@
+- id: ps-anel-pelvico
+  titulo: Fratura do anel pélvico
+  regiao: pelve
+  tags: [pelve, bacia, sacro, sínfise, young-burgess, tile, ramo púbico]
+  hd: fratura do anel pélvico
+  mecanismo: [acidente de moto, atropelamento, queda de altura, queda da própria altura]
+  dor: na região pélvica
+  exame_extra: "PA {{pa}} mmHg, FC {{fc}} bpm."
+  exame: "Hemodinamicamente estável. Dor à compressão da pelve, sem instabilidade. Sem sangue no meato uretral, sem hematoma perineal ou escrotal. Toque retal sem sangue ou espícula óssea."
+  nv: Pulsos femorais e distais presentes, força e sensibilidade de L4 a S1 preservadas, sensibilidade perineal normal.
+  rx: AP, inlet e outlet da pelve
+  dados:
+    - pa | PA | t | 120x80 | | | Exame físico
+    - fc | FC | n | 80;90;100 | | bpm | Exame físico
+    - sinfise | Abertura da sínfise | n? | 10;20;25;30 | | mm
+    - posterior | Lesão posterior | t | sem lesão identificada;impactação do sacro;alargamento sacroilíaco;fratura completa do sacro;fratura do ilíaco
+    - vertical | Desvio vertical | s
+  achados: "{{#se sinfise}}Abertura da sínfise de {{sinfise}} mm. {{/se}}Lesão posterior: {{posterior}}. {{#se vertical}}Há desvio vertical da hemipelve.{{senao}}Sem desvio vertical.{{/se}}"
+  sistemas:
+    - nome: Young-Burgess
+      graus:
+        - LC I | compressão lateral com impactação do sacro | C | em geral estável; carga e novo RX confirmam
+        - LC II | fratura do ilíaco em crescente | X | rotacionalmente instável
+        - LC III | compressão de um lado e abertura do outro | X | pelve varrida pelo vento
+        - APC I | abertura pequena da sínfise | C | ligamentos posteriores íntegros
+        - APC II | sacroilíaca aberta na frente, ligamento posterior íntegro | X | instável em rotação
+        - APC III | sacroilíaca totalmente rota | X | instável em rotação e vertical, com maior risco de sangramento
+        - VS | cisalhamento vertical | X | tração inicial e fixação posterior
+        - CM | mecanismo combinado | X | tratar pelo componente mais instável
+    - nome: Tile
+      graus:
+        - A | estável | C | avulsões, asa do ilíaco, ramos isolados
+        - B | instável em rotação, estável na vertical | I | conforme abertura e dor
+        - C | instável em rotação e vertical | X | fixação anterior e posterior
+    - nome: Denis (sacro)
+      graus:
+        - Zona I | asa do sacro | I | conforme desvio; menor risco neurológico
+        - Zona II | forames | I | completa e desviada tende à fixação
+        - Zona III | canal central | I | maior risco de lesão de raízes sacrais; olhar dissociação espinopélvica
+    - nome: FFP (fratura por fragilidade)
+      graus:
+        - I | só anterior | C | analgesia e carga conforme tolerância
+        - II | posterior sem desvio | I | fixação percutânea se a dor impedir de andar
+        - III | posterior unilateral desviada | X | fixação
+        - IV | posterior bilateral desviada | X | fixação bilateral
+  conservador: [APC I e maioria das LC I, Ramos isolados, Sacro estável, FFP I, Consegue sair da cama e andar com dor controlada]
+  cirurgico: [Abertura da sínfise maior que 2,5 cm, Instabilidade vertical, APC II e III e LC II e III, Exposta, Dor que impede mobilização na FFP II]
+  plano_conservador: Analgesia, carga conforme tolerância com andador ou muletas, profilaxia de TEV conforme protocolo e novo RX após deambular.
+  plano_cirurgico: Internação, TC da pelve, profilaxia de TEV conforme protocolo e programação de fixação anterior e posterior.
+  retorno: 7 a 14 dias com AP, inlet e outlet
+  porque: O anel só abre se quebrar em dois pontos, então toda fratura anterior exige procurar a lesão posterior. A estabilidade vem dos ligamentos de trás. Quando eles estão íntegros o tratamento é conservador.
+  cuidados: ["Instável hemodinamicamente - cinta na altura dos trocânteres, transfusão e controle do sangramento", Sangue no meato - não sondar antes da uretrografia, Exame vaginal e retal para excluir fratura exposta]
+  cirurgias: [fixador-pelve, sinfise-pubica, parafuso-iliossacral]
+  alertas:
+    - { se: "sinfise > 25", texto: "Sínfise acima de 25 mm: sugere lesão ligamentar posterior, tratar como instável (Rockwood 10ª, cap. 50)." }
+    - { se: "vertical", texto: "Instabilidade vertical: considerar tração e fixação posterior." }
+    - { se: "fc > 110", texto: "Taquicardia: tratar como sangramento pélvico até prova em contrário." }
+  refs: [R50, C61]
+- id: ps-acetabulo
+  titulo: Fratura do acetábulo
+  regiao: pelve
+  lado: m
+  tags: [acetábulo, letournel, judet, parede posterior, coluna]
+  hd: fratura do acetábulo
+  mecanismo: [trauma no painel do carro, queda sobre o quadril, queda de altura]
+  dor: no quadril
+  exame: Dor à mobilização do quadril, sem encurtamento ou desvio rotacional do membro.
+  nv: Dorsiflexão e eversão do pé preservadas (nervo isquiático íntegro). Pulsos pedioso e tibial posterior presentes, perfusão menor que 2 segundos.
+  rx: AP da pelve e incidências de Judet (alar e obturatriz)
+  dados:
+    - desvio | Desvio articular | n | 0;1;2;5;10 | | mm
+    - cabeca | Cabeça femoral | e | congruente;subluxada;luxada e reduzida;luxada
+  achados: "Desvio articular de {{desvio}} mm. Cabeça femoral {{cabeca}}."
+  sistemas:
+    - nome: Judet-Letournel, elementares
+      graus:
+        - Parede posterior | a mais comum, associada a luxação posterior | I | instável no estresse ou desviada é cirúrgica
+        - Coluna posterior | separa a coluna posterior | X | se desviada
+        - Parede anterior | rara | I | conforme desvio
+        - Coluna anterior | comum no idoso com queda | I | conforme desvio do domo
+        - Transversa | divide o osso inominado em superior e inferior | I | conforme altura do traço no domo
+    - nome: Judet-Letournel, associadas
+      graus:
+        - Coluna e parede posterior | dois componentes posteriores | X | se desviada
+        - Transversa com parede posterior | alto risco de instabilidade | X | se desviada
+        - Em T | transversa com traço vertical | X | se desviada
+        - Coluna anterior com hemitransversa posterior | típica do idoso | X | se desviada; considerar artroplastia associada
+        - Dupla coluna | nenhuma parte da articulação presa ao esqueleto axial | I | congruência secundária pode permitir conservador
+  conservador: [Sem desvio e congruente, Traço baixo fora da área de carga, Congruência secundária na dupla coluna, Parede posterior estável no teste sob anestesia]
+  cirurgico: [Desvio articular na área de carga, Cabeça não congruente, Quadril instável, Fragmento intra-articular]
+  plano_conservador: Carga protegida com muletas por 6 a 8 semanas, profilaxia de TEV conforme protocolo e RX seriado com Judet.
+  plano_cirurgico: Internação, TC com reconstrução 3D, profilaxia de TEV conforme protocolo e programação de redução aberta. Tração se a cabeça não se mantiver reduzida.
+  retorno: 7 dias com AP e Judet
+  porque: O quadril suporta mal degrau na área de carga. Se a cabeça fica centrada sob o domo sem tração, a cirurgia pode ser dispensada. Na parede posterior o que decide é a estabilidade, e o exame sob anestesia esclarece a dúvida.
+  cuidados: [Registrar o nervo isquiático, Fragmento preso após reduzir a luxação é indicação de cirurgia]
+  cirurgias: [parede-posterior, atq-posterolateral]
+  alertas:
+    - { se: "cabeca = luxada", texto: "Quadril luxado: reduzir com urgência." }
+  refs: [R51, C61]
+- id: ps-luxacao-quadril
+  titulo: Luxação do quadril e fratura da cabeça femoral
+  regiao: quadril
+  lado: m
+  fechada: true
+  tags: [luxação, quadril, pipkin, cabeça femoral]
+  hd: luxação {{direcao}} do quadril
+  mecanismo: [trauma no painel do carro, acidente de moto, queda de altura]
+  dor: no quadril
+  exame: Quadril em posição fixa, com bloqueio doloroso do movimento. Joelho homolateral sem dor.
+  nv: Dorsiflexão, flexão plantar e sensibilidade do pé preservadas (nervo isquiático íntegro). Pulsos femoral e distais presentes, perfusão menor que 2 segundos.
+  rx: AP da pelve e perfil do quadril
+  dados:
+    - direcao | Direção | e | posterior;anterior | posterior
+    - horas | Horas entre trauma e redução | n | 2;4;6;12 | | h
+    - cabeca | Fratura da cabeça femoral | s
+    - reducao | Resultado | e | reduzido e congruente;reduzido e incongruente;irredutível
+  achados: "{{#se cabeca}}Há fratura associada da cabeça femoral. {{/se}}Redução incruenta sob sedação: {{reducao}}, {{horas}} horas após o trauma. Nervo isquiático mantido após a redução. TC solicitada."
+  sistemas:
+    - nome: Pipkin (cabeça femoral)
+      graus:
+        - I | abaixo da fóvea, fora da área de carga | C | se congruente e estável
+        - II | acima da fóvea, na área de carga | I | conservador só se pequena e anatômica
+        - III | com fratura do colo femoral | X | alto risco de necrose; não tentar redução fechada
+        - IV | com fratura do acetábulo | X | tratar conforme a lesão do acetábulo
+    - nome: Thompson-Epstein (luxação posterior)
+      graus:
+        - I | sem fratura relevante | C | redução e carga conforme tolerância
+        - II | fragmento grande da parede posterior | I | testar estabilidade
+        - III | parede posterior cominutiva | X | instável
+        - IV | fratura do fundo do acetábulo | X | conforme desvio
+        - V | fratura da cabeça femoral | I | usar Pipkin
+  conservador: [Redução congruente na TC, Quadril estável, Pipkin I ou II pequena anatômica]
+  cirurgico: [Irredutível, Redução incongruente ou fragmento livre, Pipkin III e IV, Parede posterior instável]
+  plano_conservador: Carga conforme tolerância com muletas e precauções para luxação por 6 semanas. Evitar flexão com adução e rotação interna.
+  plano_cirurgico: Internação e TC. Se irredutível, redução aberta de urgência.
+  retorno: 14 dias com novo RX
+  porque: A luxação estira os vasos da cabeça femoral. Reduzir nas primeiras 6 horas diminui o risco de necrose. Depois de reduzir, a TC mostra fragmento preso e congruência.
+  cuidados: [AP da pelve antes de reduzir para excluir fratura do colo, TC sempre após a redução, Orientar sobre necrose e dor tardia]
+  cirurgias: [reducao-aberta-quadril, parede-posterior]
+  alertas:
+    - { se: "horas > 6", texto: "Mais de 6 horas: maior risco de necrose da cabeça femoral. Orientar e registrar (Rockwood 10ª, cap. 52)." }
+    - { se: "reducao = irredutível", texto: "Irredutível: redução aberta imediata." }
+  refs: [R52, C60.10]
+- id: ps-colo-femur
+  titulo: Fratura do colo do fêmur
+  regiao: quadril
+  lado: m
+  tags: [garden, pauwels, colo femoral, hemiartroplastia]
+  hd: fratura do colo do fêmur
+  mecanismo: [queda da própria altura, acidente de moto, queda de altura]
+  dor: no quadril
+  exame: Dor à mobilização do quadril e à percussão do calcâneo, sem deformidade grosseira.
+  nv: mi
+  rx: AP da pelve com rotação interna e perfil do quadril
+  dados:
+    - deambulacao | Marcha antes da queda | e | andava sem apoio;andava com apoio;não andava
+    - pauwels | Ângulo de Pauwels | n? | 30;50;60;70 | | graus
+    - tilt | Inclinação posterior no perfil | n? | 0;10;20 | | graus
+  achados: "Antes da queda, {{deambulacao}}.{{#se pauwels}} Ângulo de Pauwels de {{pauwels}} graus.{{/se}}{{#se tilt}} Inclinação posterior de {{tilt}} graus.{{/se}}"
+  sistemas:
+    - nome: Garden
+      graus:
+        - I | incompleta ou impactada em valgo | X | fixação com parafusos em qualquer idade
+        - II | completa sem desvio | X | fixação com parafusos
+        - III | completa com desvio parcial | X | jovem, redução e fixação; idoso, artroplastia
+        - IV | completa com desvio total | X | jovem, redução e fixação; idoso, artroplastia
+    - nome: Pauwels (jovem)
+      graus:
+        - I | menos de 30 graus | X | predomina compressão
+        - II | 30 a 50 graus | X | cisalhamento intermediário
+        - III | mais de 50 graus | X | cisalhamento alto; pensar em implante de ângulo fixo
+    - nome: AO/OTA 31B
+      graus:
+        - B1 | subcapital | X | fixação ou artroplastia conforme desvio e idade
+        - B2 | transcervical | X | idem
+        - B3 | basocervical | X | parafuso deslizante do quadril
+  conservador: ["Só em paciente acamado sem dor importante ou sem condição clínica, em decisão com a família"]
+  cirurgico: [Praticamente todas]
+  plano_conservador: Analgesia, mudança de decúbito e mobilização passiva para a cadeira conforme a dor, com cuidados paliativos.
+  plano_cirurgico: Internação, analgesia com bloqueio se disponível, avaliação clínica, profilaxia de TEV conforme protocolo e cirurgia o quanto antes.
+  retorno: 14 dias
+  porque: O traço fica dentro da cápsula e o desvio ameaça a circulação da cabeça. Sem desvio, fixar evita que ela desvie. Com desvio, no jovem se preserva a cabeça com redução anatômica. No idoso a prótese permite andar logo e tem menos reoperação.
+  cuidados: [RX normal com dor ao andar - pedir RM ou TC, "Idoso - avaliar delirium, anticoagulante e osteoporose", Jovem - olhar o colo em toda fratura da diáfise do fêmur]
+  cirurgias: [parafusos-canulados-colo, hemiartroplastia-quadril, atq-posterolateral]
+  alertas:
+    - { se: "tilt >= 20", texto: "Inclinação posterior de 20 graus ou mais: maior falha da fixação, mesmo em Garden I e II (Rockwood 10ª, cap. 53)." }
+    - { se: "pauwels > 50", texto: "Pauwels III: maior cisalhamento, considerar construção de ângulo fixo." }
+  refs: [R53, C60]
+- id: ps-transtrocanteriana
+  titulo: Fratura transtrocanteriana
+  regiao: quadril
+  lado: m
+  tags: [intertrocantérica, trocanter, TAD, 31A, evans]
+  hd: fratura transtrocanteriana do fêmur
+  mecanismo: [queda da própria altura, acidente de moto, queda de altura]
+  dor: no quadril
+  exame: Membro encurtado e em rotação externa, com dor à mobilização do quadril.
+  nv: mi
+  rx: AP da pelve com tração e rotação interna e perfil do quadril
+  dados:
+    - deambulacao | Marcha antes da queda | e | andava sem apoio;andava com apoio;não andava
+    - parede | Parede lateral | e | íntegra;fina ou rota
+  achados: "Parede lateral {{parede}}. Antes da queda, {{deambulacao}}."
+  sistemas:
+    - nome: AO/OTA 31A
+      graus:
+        - A1 | duas partes, estável | X | parafuso deslizante do quadril ou haste
+        - A2 | multifragmentar, parede lateral incompetente | X | haste cefalomedular
+        - A3 | traço reverso ou transverso | X | haste cefalomedular; evitar DHS
+    - nome: Trocanter isolado
+      graus:
+        - Maior | trocanter maior isolado | C | pedir RM se dor importante para ver extensão oculta
+        - Menor | trocanter menor isolado no adulto | I | suspeitar de lesão patológica
+  conservador: [Trocanter maior isolado sem extensão, Paciente em cuidado paliativo ou sem condição clínica]
+  cirurgico: [Praticamente todas as demais]
+  plano_conservador: Analgesia, mobilização para a cadeira conforme a dor e cuidado da pele.
+  plano_cirurgico: Internação, analgesia com bloqueio se disponível, avaliação clínica, profilaxia de TEV conforme protocolo e cirurgia o quanto antes.
+  retorno: 14 dias
+  porque: O osso é bem vascularizado e consolida, mas em varo e com o paciente preso ao leito. A cirurgia serve para tirar a dor e liberar carga. A parede lateral decide o implante, porque sem ela o parafuso deslizante perde o apoio.
+  cuidados: ["Avaliar anticoagulante, hidratação e delirium", Tratar osteoporose]
+  cirurgias: [dhs-transtrocanteriana, haste-cefalomedular]
+  alertas:
+    - { se: "parede = fina ou rota", texto: "Parede lateral incompetente: preferir haste cefalomedular (Rockwood 10ª, cap. 54)." }
+  refs: [R54, C60]
+- id: ps-subtrocanteriana
+  titulo: Fratura subtrocanteriana e atípica do fêmur
+  regiao: femur
+  lado: m
+  tags: [subtrocantérica, russell-taylor, seinsheimer, bisfosfonato, atípica]
+  hd: fratura {{tipo}} do fêmur
+  mecanismo: [queda da própria altura, acidente de moto, queda de altura]
+  dor: no quadril
+  exame: Membro encurtado, com dor e edema na raiz da coxa.
+  nv: mi
+  rx: AP da pelve, AP e perfil do fêmur inteiro
+  dados:
+    - tipo | Tipo | e | subtrocanteriana;atípica completa;atípica incompleta | subtrocanteriana
+    - bifosfonato | Bisfosfonato (tempo de uso) | t? | não usa;há 5 anos
+  achados: "{{#se bifosfonato}}Bisfosfonato: {{bifosfonato}}. {{/se}}Colo femoral sem fratura."
+  sistemas:
+    - nome: Russell-Taylor
+      graus:
+        - IA | fossa piriforme e trocanter menor íntegros | X | haste convencional ou cefalomedular
+        - IB | trocanter menor acometido | X | haste cefalomedular
+        - IIA | extensão à fossa piriforme, trocanter menor íntegro | X | haste com entrada trocantérica
+        - IIB | extensão à fossa e ao trocanter menor | X | haste cefalomedular ou placa
+    - nome: Seinsheimer
+      uso: Citação clássica; os livros consultados trazem a referência, não a tabela.
+      graus:
+        - I | sem desvio (menos de 2 mm) | X | haste
+        - II | duas partes | X | haste
+        - III | três partes, espiral | X | haste longa
+        - IV | quatro partes ou mais | X | haste longa
+        - V | estende-se ao trocanter maior | X | haste cefalomedular
+    - nome: Atípica (ASBMR, 4 de 5 critérios maiores)
+      uso: Trauma mínimo, origem lateral transversa, pouca ou nenhuma cominuição, completa com espícula medial ou incompleta só lateral, espessamento periosteal lateral localizado.
+      graus:
+        - Completa | atravessa as duas corticais | X | haste cefalomedular longa
+        - Incompleta com dor ou linha preta | só cortical lateral | X | haste profilática
+        - Incompleta sem dor | só cortical lateral | I | reduzir carga, suspender bisfosfonato e vigiar
+  conservador: [Atípica incompleta sem dor, Paciente sem condição clínica]
+  cirurgico: [Toda subtrocanteriana desviada do adulto, Atípica completa, Atípica incompleta com dor ou linha radiolucente]
+  plano_conservador: Carga protegida, suspender bisfosfonato com a equipe clínica e controle clínico e radiográfico próximo.
+  plano_cirurgico: Internação, analgesia com bloqueio se disponível, tração se necessário, profilaxia de TEV conforme protocolo e haste longa bloqueada.
+  porque: É a região de maior estresse mecânico do fêmur e os músculos fletem, abduzem e rodam o fragmento proximal. Só a haste longa resiste a isso com segurança.
+  cuidados: [Atípica - RX do fêmur oposto sempre, Perguntar dor na coxa antes da queda]
+  cirurgias: [haste-subtrocanteriana, haste-cefalomedular]
+  alertas:
+    - { se: "tipo != subtrocanteriana", texto: "Fratura atípica: radiografar o outro fêmur e rever o bisfosfonato (Rockwood 10ª, cap. 56)." }
+  refs: [R55, R56, C60.7]
+- id: ps-diafise-femur
+  titulo: Fratura diafisária do fêmur
+  regiao: femur
+  lado: m
+  tags: [diáfise, fêmur, winquist, haste]
+  hd: fratura diafisária do fêmur
+  mecanismo: [acidente de moto, atropelamento, queda de altura]
+  dor: no membro inferior
+  exame: "Hemodinamicamente estável. Coxa com dor, edema e encurtamento. Quadril e joelho sem ferimentos."
+  nv: mi
+  rx: AP da pelve, AP e perfil do fêmur com quadril e joelho
+  dados:
+    - terco | Terço | e | proximal;médio;distal | médio
+    - traco | Traço | e | transverso;oblíquo;espiral;cunha;cominutivo;segmentar
+    - colo | Colo femoral | e | sem fratura;com fratura associada | sem fratura
+  achados: "Traço {{traco}} no terço {{terco}}. Colo femoral {{colo}}."
+  sistemas:
+    - nome: Winquist-Hansen (cominuição)
+      uso: Hoje serve para descrever; com haste bloqueada não muda o tratamento.
+      graus:
+        - 0 | sem cominuição | X | haste bloqueada
+        - I | cunha menor que 25% da cortical | X | haste bloqueada
+        - II | pelo menos 50% de contato cortical | X | haste bloqueada
+        - III | contato cortical mínimo | X | haste com bloqueio estático
+        - IV | sem contato ou segmentar | X | haste com bloqueio estático
+    - nome: AO/OTA 32
+      graus:
+        - 32A | simples | X | haste
+        - 32B | cunha | X | haste
+        - 32C | multifragmentar ou segmentar | X | haste
+  conservador: [No adulto só se não houver condição cirúrgica]
+  cirurgico: [Todas as do adulto]
+  plano_conservador: Tração esquelética, analgesia e profilaxia de TEV conforme protocolo até haver condição clínica.
+  plano_cirurgico: Imobilização ou tração, reanimação, profilaxia de TEV conforme protocolo e haste intramedular bloqueada fresada. Se instável, fixador externo provisório.
+  porque: A haste divide a carga com o osso, permite andar cedo e consolida na grande maioria. No politrauma instável a cirurgia longa piora o quadro, então primeiro se estabiliza com fixador.
+  cuidados: [Procurar fratura do colo com cortes finos de TC, Examinar ligamentos do joelho após fixar, Vigiar sangramento e embolia gordurosa]
+  cirurgias: [haste-femur-anterograda, haste-femur-retrograda]
+  alertas:
+    - { se: "colo = com fratura associada", texto: "Fratura associada do colo: tem prioridade na redução e fixação (Rockwood 10ª, cap. 57)." }
+  refs: [R57, C59]
+- id: ps-periprotetica
+  titulo: Fratura periprotética do quadril e do joelho
+  regiao: femur
+  lado: m
+  tags: [periprotética, vancouver, lewis-rorabeck, felix, prótese]
+  hd: fratura periprotética {{local}} no membro inferior
+  mecanismo: [queda da própria altura, queda de altura]
+  dor: no membro inferior
+  exame: Dor e edema próximos à prótese, membro encurtado. Cicatriz prévia sem sinais de infecção.
+  nv: mi
+  rx: AP da pelve, AP e perfil do fêmur e do joelho
+  dados:
+    - local | Local | e | do fêmur ao redor da haste do quadril;do fêmur distal sobre prótese do joelho;da tíbia sob prótese do joelho
+    - implante | Implante | e | fixo;solto;estabilidade indefinida
+    - previa | Dor antes da queda | e | ausente;presente
+  achados: "Implante {{implante}}. Dor na prótese antes da queda: {{previa}}."
+  sistemas:
+    - nome: Vancouver (haste do quadril)
+      graus:
+        - AG | trocanter maior | I | conservador se pouco desvio
+        - AL | trocanter menor | I | conservador se a haste estiver estável
+        - B1 | ao redor da haste, implante fixo | X | osteossíntese
+        - B2 | ao redor da haste, implante solto, osso bom | X | revisão com haste longa
+        - B3 | implante solto e osso ruim | X | revisão complexa
+        - C | bem abaixo da haste | X | osteossíntese
+    - nome: Lewis-Rorabeck (fêmur sobre prótese do joelho)
+      graus:
+        - I | sem desvio, prótese fixa | I | conservador em caso selecionado
+        - II | com desvio, prótese fixa | X | placa ou haste retrógrada
+        - III | prótese solta | X | revisão
+    - nome: Felix (tíbia sob prótese do joelho)
+      uso: Subtipo A fixo, B solto, C intraoperatório.
+      graus:
+        - I | platô tibial | I | solto pede revisão
+        - II | ao redor da haste tibial | I | conforme estabilidade e desvio
+        - III | abaixo da haste | I | tratar como fratura da tíbia
+        - IV | tuberosidade tibial | X | se perda da extensão
+  conservador: [Sem desvio com implante fixo, Trocanter com pouco desvio]
+  cirurgico: [Implante solto, Fratura desviada, Perda do mecanismo extensor]
+  plano_conservador: Imobilização conforme o local, carga protegida e controle semanal inicial.
+  plano_cirurgico: Internação, identificar o modelo da prótese, exames de infecção, TC se dúvida sobre soltura e programação de osteossíntese ou revisão.
+  porque: A pergunta central é se o implante está fixo. Fixo, trata-se a fratura. Solto, a osteossíntese isolada falha e é preciso revisar a prótese.
+  cuidados: [Dor antes da queda sugere soltura, Buscar o relatório da cirurgia anterior]
+  cirurgias: [placa-femur-distal, haste-femur-retrograda]
+  alertas:
+    - { se: "implante = solto", texto: "Implante solto: planejar revisão, não só osteossíntese (Rockwood 10ª, cap. 59)." }
+  refs: [R59]

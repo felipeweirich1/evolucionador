@@ -1,0 +1,55 @@
+- id: ps-fratura-geral
+  titulo: Fratura em outro local ou exposta (modelo geral)
+  regiao: geral
+  tags: [gustilo, tscherne, exposta, AO, salter-harris, geral]
+  hd: fratura {{osso}}
+  mecanismo: [queda da própria altura, acidente de moto, trauma direto, queda de altura]
+  dor: "{{local}}"
+  exame: Dor e edema no local, sem deformidade grosseira. Articulações vizinhas sem dor. Compartimentos livres.
+  nv: Pulsos distais presentes, perfusão menor que 2 segundos, sensibilidade e motricidade distais preservadas.
+  rx: AP e perfil, com as articulações vizinhas
+  dados:
+    - osso | Osso e lado | t | do trapézio direito;do hamato esquerdo;da fíbula direita || | Geral
+    - local | Local da dor | t | no punho direito;na perna esquerda || | Geral
+    - desvio | Desvio | n | 0;2;5;10 | | mm
+    - angulacao | Angulação | n | 0;5;10;20 | | graus
+  achados: "Desvio de {{desvio}} mm e angulação de {{angulacao}} graus."
+  sistemas:
+    - nome: Gustilo-Anderson (fratura exposta)
+      uso: O grau definitivo é dado no centro cirúrgico, após desbridar.
+      graus:
+        - I | ferida menor que 1 cm, baixa energia, limpa | X | cefalosporina de 1ª geração
+        - II | ferida de 1 a 10 cm, lesão moderada de partes moles | X | cefalosporina de 1ª geração
+        - IIIA | lesão extensa, mas com cobertura do osso | X | somar aminoglicosídeo
+        - IIIB | perda de partes moles com osso exposto e desperiostizado | X | precisa de cobertura; somar aminoglicosídeo
+        - IIIC | lesão arterial que exige reparo | X | emergência vascular
+    - nome: Tscherne (fratura fechada)
+      graus:
+        - C0 | pouca ou nenhuma lesão de partes moles | - |
+        - C1 | abrasão ou contusão superficial | - |
+        - C2 | abrasão profunda, contusão muscular localizada | - | vigiar compartimentos
+        - C3 | contusão extensa, desenluvamento, lesão vascular ou síndrome compartimental | X | tratar como lesão grave
+    - nome: AO/OTA (lógica do código)
+      uso: Osso, segmento, tipo e grupo. Exemplo - 42A é a diáfise da tíbia com traço simples.
+      graus:
+        - Diáfise A | simples | - |
+        - Diáfise B | em cunha | - |
+        - Diáfise C | multifragmentar | - |
+        - Extremidade A | extra-articular | - |
+        - Extremidade B | articular parcial | - |
+        - Extremidade C | articular completa | - |
+    - nome: Salter-Harris (fise aberta)
+      graus:
+        - I | só pela fise | C |
+        - II | fise e metáfise | C |
+        - III | fise e epífise | I | articular; reduzir se desviada
+        - IV | metáfise, fise e epífise | I | articular; reduzir se desviada
+        - V | esmagamento da fise | I | risco de parada do crescimento
+  conservador: [Alinhada e estável, Sem degrau articular, Pele e exame neurovascular normais]
+  cirurgico: [Exposta, Lesão vascular ou síndrome compartimental, Articular desviada, Instável ou irredutível, Politrauma]
+  plano_conservador: Imobilização incluindo as articulações vizinhas, elevação e controle radiográfico.
+  plano_cirurgico: Imobilização provisória, avaliação clínica e programação da fixação.
+  porque: Três perguntas resolvem a maioria dos casos. O membro está em risco (pele, vaso, compartimento)? A articulação está congruente? A redução vai se manter até consolidar? Se alguma resposta for ruim, a cirurgia passa a ter mais a oferecer.
+  cuidados: [Radiografar a articulação acima e abaixo, Fotografar a ferida e cobrir com gaze úmida estéril, Conferir profilaxia antitetânica]
+  cirurgias: [desbridamento-exposta, osteossintese-livre]
+  refs: [R16]

@@ -1,0 +1,424 @@
+- id: osteossintese-livre
+  titulo: Osteossíntese – modelo livre
+  regiao: geral
+  tags: [livre, placa, haste, fios, genérico, outra cirurgia]
+  diagnostico: fratura
+  procedimento: "{{cirurgia}}"
+  anestesia: geral
+  posicao: em {{posicao}}
+  campos:
+    - cirurgia | Cirurgia e lado | t
+    - posicao | Posição | e | decúbito dorsal;decúbito lateral;decúbito ventral;cadeira de praia | decúbito dorsal
+    - via | Via de acesso | t
+    - proteger | Estruturas protegidas | t?
+    - achados | Achados | t?
+    - reducao | Redução | e | incruenta;aberta | aberta | | Achados do caso
+    - implante | Implantes | a
+  passos: |
+    Acesso {{via}}.{{#se proteger}} Estruturas protegidas: {{proteger}}.{{/se}}{{#se achados}} Achados: {{achados}}.{{/se}}
+    Foco limpo, redução {{reducao}} e conferida na escopia.
+    Fixação com {{implante}}.
+    Estabilidade testada e escopia final satisfatória.
+  pos: elevação do membro, movimento das articulações livres e carga conforme a fixação
+  refs: ["Modelo livre, sem técnica específica: confira a técnica no capítulo da região"]
+- id: retirada-implante
+  titulo: Retirada de material de síntese
+  regiao: geral
+  tags: [retirada, implante, placa, haste, fios]
+  diagnostico: material de síntese {{local}}
+  procedimento: retirada de material de síntese {{local}}
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - local | Local e lado | t | da tíbia direita;do tornozelo esquerdo
+    - material | Material retirado | t | placa e parafusos;haste e bloqueios;fios de Kirschner
+    - completo | Retirada | e | completa;parcial | completa | | Achados do caso
+  passos: |
+    Acesso pela cicatriz anterior. Estruturas próximas identificadas e protegidas.
+    Retirada {{completo}} do material ({{material}}). Fratura consolidada, sem sinais de infecção.
+    Escopia final conferida.
+  pos: carga conforme tolerância, evitando impacto por 6 semanas
+  refs: ["Modelo prático, sem técnica única correspondente nos livros"]
+- id: desbridamento-exposta
+  titulo: Desbridamento de fratura exposta
+  regiao: geral
+  tags: [exposta, gustilo, lavagem, desbridamento]
+  diagnostico: fratura exposta {{local}}, Gustilo {{gustilo}}
+  procedimento: desbridamento e lavagem de fratura exposta {{local}}
+  anestesia: geral
+  antibiotico: cefazolina 2 g EV desde a admissão
+  posicao: em decúbito dorsal
+  campos:
+    - local | Local e lado | t | da tíbia direita;da tíbia esquerda
+    - gustilo | Gustilo após desbridar | e | I;II;IIIA;IIIB;IIIC
+    - volume | Soro usado | n | 3;6;9 | | litros
+    - estabilizacao | Estabilização | e | fixador externo;haste intramedular;placa;fios de Kirschner;tala
+    - ferida | Ferida | e | fechada sem tensão;deixada aberta com curativo;pressão negativa
+  passos: |
+    Ferida ampliada nos dois sentidos para ver o foco.
+    Retirados pele, músculo e osso sem vida, até tecido com sangramento. Pontas ósseas expostas e limpas.
+    Lavagem com {{volume}} litros de SF 0,9%. Campos e instrumentos trocados.
+    Fratura estabilizada com {{estabilizacao}}. Perfusão distal presente.
+  fechamento: "Hemostasia. Ferida {{ferida}}."
+  pos: antibiótico conforme o tipo, novo desbridamento em 48 horas se necessário e plano de cobertura
+  alertas:
+    - { se: "gustilo = IIIA", texto: "Tipo III: associar cobertura para gram-negativos, como aminoglicosídeo (Rockwood 10ª, cap. 16)." }
+    - { se: "gustilo = IIIB", texto: "Tipo IIIB: associar aminoglicosídeo e chamar a cirurgia plástica cedo (Rockwood 10ª, cap. 16)." }
+    - { se: "gustilo = IIIC", texto: "Tipo IIIC: associar aminoglicosídeo e cirurgia vascular imediata (Rockwood 10ª, cap. 16)." }
+  refs: [R16]
+- id: osteomielite
+  titulo: Desbridamento de osteomielite crônica
+  regiao: geral
+  tags: [osteomielite, sequestrectomia, infecção]
+  diagnostico: osteomielite crônica {{local}}
+  procedimento: sequestrectomia e curetagem {{local}}
+  anestesia: raqui
+  antibiotico: após coleta das amostras
+  posicao: em decúbito dorsal
+  campos:
+    - local | Local e lado | t | da tíbia direita;do fêmur esquerdo
+    - amostras | Nº de amostras | n | 3;5;6
+    - espaco | Espaço morto | e | cimento com antibiótico;esferas de sulfato de cálcio;retalho muscular;sem preenchimento
+  passos: |
+    Trajeto da fístula ressecado e periósteo aberto só no necessário.
+    Janela óssea, retirada do sequestro e curetagem. Osso desgastado até sangramento puntiforme.
+    Colhidas {{amostras}} amostras para cultura e anatomopatológico. Canal aberto nos dois sentidos.
+    Lavagem abundante. {{#se espaco = sem preenchimento}}Espaço morto não preenchido.{{senao}}Espaço morto preenchido com {{espaco}}.{{/se}}
+  fechamento: Hemostasia, fechamento sem tensão sobre dreno e curativo.
+  pos: antibiótico conforme cultura com a infectologia e proteção de carga pelo risco de fratura
+  refs: [C23.2]
+- id: drenagem-joelho
+  titulo: Artrite séptica do joelho – drenagem
+  regiao: joelho
+  lado: m
+  tags: [pioartrite, séptica, artroscopia, joelho]
+  diagnostico: artrite séptica do joelho
+  procedimento: drenagem e lavagem {{via}} do joelho
+  anestesia: geral
+  antibiotico: após coleta do líquido
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - via | Via | e | artroscópica;aberta | artroscópica
+    - liquido | Líquido | e | purulento;turvo;seroso
+    - cartilagem | Cartilagem | e | preservada;com lesão | preservada | | Achados do caso
+  passos: |
+    {{#se via = artroscópica}}Portais anterolateral e anteromedial.{{senao}}Artrotomia anteromedial.{{/se}} Saída de líquido {{liquido}}, enviado para citologia, Gram e cultura.
+    Aderências e sinóvia doente retiradas. Lavagem de todos os compartimentos até sair líquido limpo. Cartilagem {{cartilagem}}.
+    Dreno posicionado.
+  fechamento: Hemostasia, fechamento frouxo e curativo.
+  pos: antibiótico EV conforme cultura, retirada do dreno em 24 a 48 horas e movimento assim que houver conforto
+  refs: [C24.6, C24.7]
+- id: drenagem-quadril
+  titulo: Artrite séptica do quadril – drenagem
+  regiao: quadril
+  lado: m
+  tags: [pioartrite, séptica, quadril]
+  diagnostico: artrite séptica do quadril
+  procedimento: artrotomia e lavagem do quadril
+  anestesia: geral
+  antibiotico: após coleta do líquido
+  posicao: em decúbito {{decubito}}
+  campos:
+    - decubito | Decúbito | e | dorsal;lateral | dorsal
+    - via | Via | e | anterior;posterior;lateral | anterior
+    - liquido | Líquido | e | purulento;turvo;seroso
+  passos: |
+    Acesso {{via}} ao quadril, com proteção dos vasos da cabeça femoral.
+    Cápsula aberta. Saída de líquido {{liquido}}, enviado para citologia, Gram e cultura.
+    Lavagem abundante até sair líquido limpo. Cápsula deixada aberta sobre dreno.
+  fechamento: Hemostasia, fechamento frouxo da pele e curativo.
+  pos: antibiótico EV conforme cultura, retirada do dreno conforme débito e movimento precoce
+  refs: [C24.13, C24.14]
+- id: atj
+  titulo: Artroplastia total do joelho
+  regiao: joelho
+  lado: m
+  tags: [atj, prótese, gonartrose, joelho]
+  diagnostico: gonartrose do joelho
+  procedimento: artroplastia total do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - modelo | Modelo | e | estabilizada posterior;preservação do cruzado posterior | estabilizada posterior
+    - femur | Fêmur | t
+    - tibia | Tíbia | t
+    - polietileno | Polietileno | n | 9;10;11;12;14 | | mm
+    - patela | Patela | e | não substituída;substituída | não substituída
+    - acido_tranexamico | Ácido tranexâmico | s | | sim
+  passos: |
+    Incisão mediana e artrotomia parapatelar medial.{{#se acido_tranexamico}} Feito ácido tranexâmico.{{/se}} Osteófitos, meniscos e cruzado anterior retirados.
+    Cortes do fêmur e da tíbia com guias, eixo conferido. Espaços em extensão e flexão equilibrados.
+    Prova com extensão completa, estabilidade em varo e valgo e patela centrada.
+    Prótese {{modelo}} cimentada. Fêmur {{femur}}, tíbia {{tibia}} e polietileno de {{polietileno}} mm. Patela {{patela}}.
+    Excesso de cimento retirado e arco final completo.
+  pos: carga conforme tolerância com andador e movimento do joelho no mesmo dia
+  refs: [C8.1]
+- id: meniscectomia
+  titulo: Artroscopia do joelho – menisco
+  regiao: joelho
+  lado: m
+  tags: [menisco, artroscopia, meniscectomia]
+  diagnostico: lesão do menisco {{menisco}} do joelho
+  procedimento: artroscopia com {{tratamento}} do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - menisco | Menisco | e | medial;lateral
+    - lesao | Tipo de lesão | t | radial;horizontal;alça de balde;flap;complexa
+    - tratamento | Tratamento | e | meniscectomia parcial;sutura do menisco | meniscectomia parcial | | Achados do caso
+    - cartilagem | Cartilagem | t | preservada;condropatia grau II
+  passos: |
+    Portais anterolateral e anteromedial. Cruzados íntegros. Cartilagem {{cartilagem}}.
+    Lesão {{lesao}} do menisco {{menisco}}, testada com probe.
+    {{#se tratamento = meniscectomia parcial}}Parte instável retirada até borda regular e estável, com o máximo de menisco preservado.{{senao}}Bordas cruentadas e lesão suturada, estável no probe.{{/se}}
+    Lavagem da articulação e retirada de fragmentos.
+  fechamento: Sutura dos portais e curativo compressivo.
+  pos: carga conforme tolerância após meniscectomia ou proteção de carga e flexão após sutura
+  refs: [C50.2]
+- id: lca
+  titulo: Reconstrução do ligamento cruzado anterior
+  regiao: joelho
+  lado: m
+  tags: [lca, cruzado anterior, artroscopia]
+  diagnostico: lesão do ligamento cruzado anterior do joelho
+  procedimento: reconstrução artroscópica do ligamento cruzado anterior do joelho
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  garrote: true
+  campos:
+    - enxerto | Enxerto | e | flexores;tendão patelar;tendão quadricipital | flexores
+    - diametro | Diâmetro do enxerto | n | 7;8;9;10 | | mm
+    - femoral | Fixação no fêmur | e | botão cortical;parafuso de interferência | botão cortical
+    - tibial | Fixação na tíbia | e | parafuso de interferência;parafuso e poste | parafuso de interferência
+    - menisco | Meniscos | t | íntegros;lesão medial suturada;meniscectomia parcial lateral
+  passos: |
+    Lachman e pivot shift positivos sob anestesia. Artroscopia confirma a lesão. Meniscos: {{menisco}}.
+    Enxerto de {{enxerto}} retirado e preparado, com {{diametro}} mm.
+    Restos do ligamento limpos. Túneis do fêmur e da tíbia feitos na área de inserção original.
+    Enxerto passado e fixado no fêmur com {{femoral}} e na tíbia com {{tibial}}, sob tensão.
+    Sem conflito em extensão. Lachman negativo ao final.
+  pos: carga conforme tolerância com muletas, extensão completa desde o início e reabilitação
+  refs: [C56]
+- id: amputacao-transtibial
+  titulo: Amputação transtibial
+  regiao: tibia
+  lado: f
+  tags: [amputação, transtibial, retalho posterior]
+  diagnostico: "{{causa}} da perna"
+  procedimento: amputação transtibial da perna
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - causa | Causa | t | isquemia crítica;infecção necrosante;trauma grave
+    - nivel | Comprimento da tíbia | n | 10;12;15 | | cm
+    - retalho | Retalho | e | posterior longo;anterior e posterior iguais | posterior longo
+    - usar_garrote | Garrote | s | | | | Achados do caso
+  passos: |
+    Retalho {{retalho}} desenhado. {{#se usar_garrote}}Feito com garrote.{{senao}}Sem garrote.{{/se}}
+    Vasos ligados um a um. Nervos tracionados, cortados e deixados retrair.
+    Tíbia cortada a {{nivel}} cm da linha articular, com a borda anterior chanfrada. Fíbula cerca de 1 cm mais curta.
+    Músculo viável e com bom sangramento. Mioplastia posterior sobre a tíbia, sem tensão.
+  fechamento: Lavagem com SF 0,9%, hemostasia, dreno, pele sem tensão e curativo.
+  pos: joelho em extensão, retirada do dreno em 48 horas e preparo para prótese
+  refs: [C18.1, C18.3]
+- id: amputacao-transfemoral
+  titulo: Amputação transfemoral
+  regiao: femur
+  lado: f
+  tags: [amputação, transfemoral]
+  diagnostico: "{{causa}} na coxa"
+  procedimento: amputação transfemoral da coxa
+  anestesia: raqui
+  posicao: em decúbito dorsal
+  campos:
+    - causa | Causa | t | isquemia crítica;infecção necrosante;trauma grave
+    - nivel | Nível | e | terço distal;terço médio;terço proximal | terço distal | | Achados do caso
+  passos: |
+    Retalhos anterior e posterior desenhados. Vasos femorais ligados separadamente.
+    Nervo isquiático ligado e cortado alto, com retração.
+    Fêmur cortado no {{nivel}} e bordas regularizadas.
+    Adutores e isquiotibiais presos ao osso por furos, com o fêmur em adução. Quadríceps fechado por cima.
+  fechamento: Lavagem com SF 0,9%, hemostasia, dreno, pele sem tensão e curativo.
+  pos: evitar flexão e abdução do coto, retirada do dreno em 48 horas e preparo para prótese
+  refs: [C18.5]
+- id: fixador-pelve
+  titulo: Fixador externo – pelve
+  regiao: pelve
+  tags: [pelve, fixador externo, supra-acetabular, controle de danos]
+  diagnostico: fratura instável do anel pélvico
+  procedimento: fixação externa da pelve
+  anestesia: geral
+  posicao: em decúbito dorsal em mesa radiotransparente
+  campos:
+    - pinos | Posição dos pinos | e | supra-acetabulares;crista ilíaca | supra-acetabulares
+  passos: |
+    Pelve reduzida por compressão nos trocanteres, com a cinta reposicionada.
+    {{#se pinos = supra-acetabulares}}Entrada na espinha ilíaca anteroinferior pela incidência de gota. Um pino de cada lado, acima da articulação e da incisura isquiática, com o nervo cutâneo lateral da coxa protegido.{{senao}}Dois pinos de cada lado na crista ilíaca, entre as tábuas, na direção do acetábulo.{{/se}}
+    Barras montadas com espaço para o abdome. Redução mantida em AP, inlet e outlet.
+  fechamento: Curativo nos pinos.
+  pos: controle hemodinâmico, cuidado com os pinos e programação da fixação definitiva
+  refs: [C61.5, R50]
+- id: sinfise-pubica
+  titulo: Placa – sínfise púbica
+  regiao: pelve
+  tags: [sínfise, livro aberto, pelve]
+  diagnostico: disjunção da sínfise púbica
+  procedimento: redução aberta e fixação da sínfise púbica com placa
+  anestesia: geral
+  posicao: em decúbito dorsal em mesa radiotransparente, com sonda vesical
+  campos:
+    - furos | Furos da placa | n | 4;5;6
+  passos: |
+    Acesso de Pfannenstiel. Reto aberto na linha média, sem desinserir. Bexiga protegida no espaço de Retzius e íntegra.
+    Sínfise reduzida com pinça e conferida na escopia.
+    Placa superior de {{furos}} furos, com parafusos longos no corpo do púbis.
+    AP, inlet e outlet satisfatórios.
+  fechamento: Lavagem com SF 0,9%, hemostasia, dreno, reto e planos fechados e curativo.
+  pos: carga protegida conforme a lesão posterior e retirada do dreno conforme débito
+  refs: [C61.8, R50]
+- id: parafuso-iliossacral
+  titulo: Parafuso iliossacral percutâneo
+  regiao: pelve
+  lado: m
+  tags: [sacro, sacroilíaca, percutâneo]
+  diagnostico: lesão instável do anel pélvico posterior do lado
+  procedimento: fixação percutânea iliossacral, lado
+  anestesia: geral
+  posicao: em decúbito dorsal em mesa radiotransparente, com coxim lombossacro
+  campos:
+    - nivel | Nível | e | S1;S2;S1 e S2 | S1
+    - parafuso | Parafuso | t | 7,0 x 80 mm;7,3 x 90 mm
+  passos: |
+    Inlet, outlet e perfil do sacro conferidos antes de começar. Anel posterior reduzido.
+    Entrada no perfil, abaixo e atrás da densidade cortical ilíaca. Fio-guia avançado com controle em inlet e outlet, fora dos forames e do canal.
+    Parafuso canulado de {{parafuso}} com arruela em {{nivel}}.
+    Boa posição nas três incidências.
+  fechamento: Sutura da pele e curativo.
+  pos: exame neurológico na recuperação e carga protegida do lado operado
+  refs: [C61.10, R50]
+- id: parede-posterior
+  titulo: Parede posterior do acetábulo
+  regiao: pelve
+  lado: m
+  tags: [acetábulo, kocher-langenbeck, parede posterior]
+  diagnostico: fratura da parede posterior do acetábulo
+  procedimento: redução aberta e fixação da parede posterior do acetábulo
+  anestesia: geral
+  posicao: em decúbito {{decubito}}
+  campos:
+    - decubito | Decúbito | e | ventral;lateral | ventral
+    - impactacao | Impactação marginal | e | ausente;elevada e enxertada | ausente | | Achados do caso
+    - livres | Fragmentos livres retirados | s | | | | Achados do caso
+  passos: |
+    Acesso de Kocher-Langenbeck. Nervo isquiático protegido, com o joelho fletido e o quadril estendido.
+    Articulação lavada{{#se livres}} e fragmentos livres retirados{{/se}}. Impactação marginal {{impactacao}}. Cápsula mantida presa ao fragmento.
+    Parede reduzida contra a cabeça e fixada com parafusos e placa de reconstrução moldada, em apoio.
+    Escopia em AP e Judet sem parafuso na articulação. Quadril estável.
+  pos: carga parcial por 8 a 12 semanas, precauções para luxação e TC de controle
+  refs: [C61.2, R51]
+- id: hastes-flexiveis-femur
+  titulo: Hastes flexíveis – fêmur (criança)
+  regiao: femur
+  lado: m
+  tags: [pediatria, criança, ESIN, hastes flexíveis]
+  diagnostico: fratura diafisária do fêmur
+  procedimento: fixação com hastes flexíveis no fêmur
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg EV na indução
+  posicao: em mesa de tração, em decúbito dorsal
+  campos:
+    - diametro | Diâmetro das hastes | e | 2,5 mm;3,0 mm;3,5 mm;4,0 mm
+  passos: |
+    Redução por tração, conferida na escopia.
+    Incisões medial e lateral no fêmur distal. Entradas cerca de 2 cm acima da fise.
+    Duas hastes de {{diametro}} pré-moldadas, preenchendo cerca de 80% do canal, passadas pelo foco e cruzadas de forma simétrica.
+    Comprimento e rotação corretos. Pontas cortadas rentes ao osso.
+  pos: imobilizador por conforto, movimento do joelho e carga conforme o traço
+  refs: [C38.24]
+- id: hastes-flexiveis-tibia
+  titulo: Hastes flexíveis – tíbia (criança)
+  regiao: tibia
+  lado: f
+  tags: [pediatria, criança, ESIN, hastes flexíveis]
+  diagnostico: fratura diafisária da tíbia
+  procedimento: fixação com hastes flexíveis na tíbia
+  anestesia: geral
+  antibiotico: cefazolina 30 mg/kg EV na indução
+  posicao: em decúbito dorsal em mesa radiotransparente
+  campos:
+    - diametro | Diâmetro das hastes | e | 2,0 mm;2,5 mm;3,0 mm;3,5 mm
+  passos: |
+    Redução incruenta, conferida na escopia.
+    Incisões medial e lateral na tíbia proximal. Entradas cerca de 2 cm abaixo da fise, longe da tuberosidade.
+    Duas hastes de {{diametro}} pré-moldadas, passadas pelo foco e com apoio em três pontos.
+    Eixo e rotação corretos, compartimentos livres. Pontas cortadas rentes ao osso.
+  pos: tala, vigilância de compartimentos e carga conforme o traço
+  refs: [C38.31]
+- id: microdiscectomia
+  titulo: Microdiscectomia lombar
+  regiao: coluna
+  tags: [hérnia, disco, lombar, ciática]
+  diagnostico: hérnia de disco {{nivel}} à {{lado_op}}
+  procedimento: microdiscectomia {{nivel}} à {{lado_op}}
+  anestesia: geral
+  posicao: em decúbito ventral, com abdome livre
+  campos:
+    - lado_op | Lado | e | direita;esquerda | | | Geral
+    - nivel | Nível | e | L3-L4;L4-L5;L5-S1
+    - hernia | Hérnia | e | extrusa;protrusa;sequestrada
+    - dura | Dura-máter | e | íntegra;lesada e reparada | íntegra | | Achados do caso
+  passos: |
+    Nível confirmado na escopia. Incisão mediana curta e musculatura afastada de um lado.
+    Janela entre as lâminas com microscópio e ligamento amarelo retirado.
+    Raiz identificada e afastada com cuidado para medial. Hérnia {{hernia}} retirada, com fragmentos livres.
+    Raiz solta e sem compressão. Dura-máter {{dura}}.
+  pos: deambulação no mesmo dia, sem flexão e carga de peso por 6 semanas
+  alertas:
+    - { se: "nao lado_op", texto: "Confirme lado e nível na marcação e na escopia." }
+  refs: [C46.4]
+- id: artrodese-cervical-anterior
+  titulo: Discectomia e artrodese cervical anterior
+  regiao: coluna-cervical
+  tags: [ACDF, cervical, artrodese, hérnia]
+  diagnostico: "{{doenca}} {{nivel}}"
+  procedimento: discectomia e artrodese cervical anterior {{nivel}}
+  anestesia: geral
+  posicao: em decúbito dorsal, com a cabeça em posição neutra
+  campos:
+    - doenca | Diagnóstico | t | hérnia de disco;luxação de facetas;fratura-luxação
+    - nivel | Nível | t | C4-C5;C5-C6;C6-C7
+    - enxerto | Espaço do disco | e | cage com enxerto;ilíaco tricortical;aloenxerto | cage com enxerto
+    - altura | Altura | n | 5;6;7;8 | | mm
+  passos: |
+    Incisão transversa à esquerda. Plano entre a carótida e a traqueia com o esôfago, até a face anterior das vértebras.
+    Nível confirmado na escopia. Longo do pescoço levantado e afastador colocado abaixo dele.
+    Disco retirado até as uncovertebrais, com descompressão do canal e dos forames.
+    Colocado {{enxerto}} de {{altura}} mm e placa anterior com parafusos.
+    Escopia com bom alinhamento. Esôfago íntegro.
+  fechamento: Hemostasia rigorosa, dreno, platisma e pele fechados e curativo.
+  pos: observar respiração, voz e deglutição, colar conforme a estabilidade e retirada do dreno em 24 horas
+  refs: [C48.12]
+- id: fixacao-pedicular
+  titulo: Fixação pedicular toracolombar
+  regiao: coluna
+  tags: [pedicular, artrodese, coluna, fratura]
+  diagnostico: fratura de {{vertebra}}
+  procedimento: fixação pedicular posterior de {{niveis}}
+  anestesia: geral
+  posicao: em decúbito ventral em mesa radiotransparente
+  campos:
+    - vertebra | Vértebra | t | T12;L1;L2
+    - niveis | Níveis fixados | t | T11 a L1;T12 a L2;T11 a L2
+    - descompressao | Descompressão | e | não realizada;laminectomia
+    - enxerto | Enxerto | e | sem artrodese;autólogo local;ilíaco | autólogo local
+  passos: |
+    Redução postural conferida na escopia. Incisão mediana e exposição até os processos transversos.
+    Pedículos preparados com escopia e paredes conferidas com o palpador. Parafusos em {{niveis}}.
+    {{#se descompressao = laminectomia}}Descompressão por laminectomia.{{senao}}Sem necessidade de descompressão.{{/se}} Hastes moldadas e fratura reduzida.
+    {{#se enxerto != sem artrodese}}Leito cruentado e enxerto {{enxerto}}. {{/se}}Escopia com parafusos dentro dos pedículos e alinhamento restaurado.
+  fechamento: Lavagem com SF 0,9%, hemostasia, dreno, planos fechados e curativo.
+  pos: exame neurológico na recuperação, sentar e andar conforme a dor e retirada do dreno conforme débito
+  refs: [C48.15, R49]

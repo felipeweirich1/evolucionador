@@ -1,0 +1,363 @@
+- id: ps-umero-distal
+  titulo: Fratura do úmero distal
+  regiao: cotovelo
+  lado: m
+  tags: [supracondiliana, intercondiliana, capítulo, tróclea, úmero distal]
+  hd: fratura do úmero distal
+  mecanismo: [queda da própria altura sobre o cotovelo, acidente de moto, queda de altura]
+  dor: no cotovelo
+  exame: Dor e edema no cotovelo, com limitação do movimento. Relação entre epicôndilos e olécrano preservada.
+  nv: ms
+  rx: AP e perfil do cotovelo
+  dados:
+    - articular | Traço | e | extra-articular;articular parcial;articular completo
+    - desvio | Desvio | e | sem desvio;com desvio
+  achados: "Fratura {{articular}}, {{desvio}}."
+  sistemas:
+    - nome: AO/OTA 13
+      graus:
+        - 13A1 | avulsão extra-articular | I | conforme desvio
+        - 13A2 e A3 | extra-articular simples ou multifragmentar | X | instável se desviada
+        - 13B | articular parcial (côndilo, capítulo, tróclea) | X | a articulação precisa de redução anatômica
+        - 13C | articular completa | X | placa dupla; no idoso osteoporótico considerar artroplastia
+    - nome: Bryan-Morrey (capítulo)
+      uso: Citação clássica; conferir no RX em perfil e na TC.
+      graus:
+        - I | fragmento ósseo grande do capítulo | X | fixar com parafuso sem cabeça
+        - II | lasca osteocondral | I | retirar ou fixar conforme o tamanho
+        - III | cominutiva | I | fixar o que for possível
+        - IV | estende-se à tróclea | X | acomete a estabilidade da articulação
+  conservador: [Sem desvio e estável, Paciente sem condição clínica ou de demanda muito baixa]
+  cirurgico: [Toda fratura articular desviada, Extra-articular desviada, Exposta ou com lesão vascular]
+  plano_conservador: Tala axilopalmar a 90 graus por 2 a 3 semanas e início de movimento assim que houver estabilidade.
+  plano_cirurgico: Tala axilopalmar, TC e programação de osteossíntese com placa dupla. No idoso com cominuição discutir artroplastia do cotovelo.
+  porque: O cotovelo enrijece rápido quando fica imobilizado. A cirurgia restaura a articulação e permite mexer cedo.
+  cuidados: [Registrar o nervo ulnar antes da cirurgia]
+  cirurgias: [placa-umero-distal]
+  refs: [R39, C62.9]
+- id: ps-luxacao-cotovelo
+  titulo: Luxação do cotovelo e tríade terrível
+  regiao: cotovelo
+  lado: m
+  fechada: true
+  tags: [luxação, cotovelo, coronoide, tríade terrível, cabeça do rádio]
+  hd: luxação {{tipo}} do cotovelo
+  mecanismo: [queda com a mão espalmada, queda de altura, trauma esportivo]
+  dor: no cotovelo
+  exame: Cotovelo com deformidade e olécrano proeminente posteriormente, movimento bloqueado pela dor.
+  nv: ms
+  rx: AP e perfil do cotovelo, antes e depois da redução
+  dados:
+    - tipo | Tipo | e | simples (sem fratura);com fratura associada
+    - fraturas | Fraturas associadas | m? | cabeça do rádio;coronoide;olécrano;epicôndilo
+    - estavel | Estabilidade após a redução | e | estável em todo o arco;instável em extensão;não reduzida
+  achados: "{{#se fraturas}}Fratura associada: {{fraturas}}. {{/se}}Após redução sob sedação: {{estavel}}. Exame neurovascular repetido, sem alterações."
+  sistemas:
+    - nome: Simples ou complexa
+      graus:
+        - Simples | só lesão ligamentar | C | reduz, testa e mobiliza cedo
+        - Complexa | com fratura associada | I | a fratura costuma ser parte da instabilidade
+        - Tríade terrível | luxação com fratura do coronoide e da cabeça do rádio | X | perde contenção óssea anterior, lateral e ligamentar
+    - nome: Regan-Morrey (coronoide)
+      graus:
+        - I | ponta | I | estável se o cotovelo estiver congruente
+        - II | menos de 50% da altura | I | frequentemente instável com luxação associada
+        - III | mais de 50% da altura | X | perde o batente anterior
+    - nome: O'Driscoll (coronoide)
+      graus:
+        - Tipo 1 | ponta | I | olhar tríade terrível
+        - Tipo 2 | faceta anteromedial | X | instabilidade em varo e rotação posteromedial
+        - Tipo 3 | base | X | grande perda de estabilidade
+  conservador: [Luxação simples que segue reduzida no arco funcional, Fragmento pequeno do coronoide com cotovelo congruente e estável]
+  cirurgico: [Irredutível ou exposta, Lesão vascular, Instável após a redução, Tríade terrível, Fragmento interposto]
+  plano_conservador: Tala a 90 graus por 5 a 7 dias e início de movimento ativo.
+  plano_cirurgico: Tala axilopalmar após a redução, TC e programação de fixação do coronoide e da cabeça do rádio com reparo ligamentar.
+  retorno: 5 a 7 dias com novo RX
+  porque: Na luxação simples o osso ainda dá estabilidade e o risco maior é a rigidez, então se mobiliza cedo. Com fratura do coronoide e da cabeça do rádio, o cotovelo tende a subluxar mesmo imobilizado.
+  cuidados: [Reduzir com urgência, Testar mediano e ulnar e pulso antes e depois, Pedir TC se houver qualquer fratura]
+  cirurgias: [triade-terrivel, cabeca-radio]
+  alertas:
+    - { se: "estavel = não reduzida", texto: "Cotovelo não reduzido: urgência, programar redução em centro cirúrgico." }
+  refs: [R40, C62.11]
+- id: ps-cabeca-radio
+  titulo: Fratura da cabeça do rádio
+  regiao: cotovelo
+  lado: m
+  tags: [mason, cabeça do rádio, colo do rádio, essex-lopresti]
+  hd: fratura da cabeça do rádio no cotovelo
+  mecanismo: [queda com a mão espalmada, queda da própria altura]
+  dor: no cotovelo
+  exame: Dor à palpação da cabeça do rádio. Pronossupinação sem bloqueio mecânico. Sem dor no punho ou na membrana interóssea.
+  nv: ms
+  rx: AP, perfil e radiocapitelar do cotovelo
+  dados:
+    - desvio | Desvio articular | n | 0;1;2;3;4;5 | | mm
+    - bloqueio | Bloqueio da pronossupinação | s
+  achados: "Desvio articular de {{desvio}} mm. {{#se bloqueio}}Há bloqueio mecânico da pronossupinação.{{senao}}Sem bloqueio mecânico da pronossupinação.{{/se}}"
+  sistemas:
+    - nome: Mason (com tipo IV de Johnston)
+      graus:
+        - I | sem desvio, até 2 mm | C | movimento precoce
+        - II | parcial, desviada | I | operar se bloquear a rotação ou houver instabilidade associada
+        - III | cominutiva | X | fixar se reconstruível; se não, prótese
+        - IV | associada a luxação do cotovelo | X | faz parte da instabilidade
+  conservador: [Desvio menor que 2 mm, Sem bloqueio da rotação, Menos de 30% da superfície articular]
+  cirurgico: [Bloqueio mecânico, Fragmento solto na articulação, Cotovelo ou antebraço instável, Cominutiva desviada]
+  plano_conservador: Tipoia por conforto por poucos dias e movimento ativo já na primeira semana.
+  plano_cirurgico: Tala axilopalmar, TC e programação de fixação ou artroplastia da cabeça do rádio.
+  retorno: 7 dias
+  porque: Sem bloqueio e sem instabilidade, o movimento precoce dá bom resultado, inclusive em alguns desvios de 2 a 4 mm. A cabeça do rádio passa a ser essencial quando há lesão ligamentar, por isso não se deve ressecar sem substituir nesses casos.
+  cuidados: [Examinar o punho para lesão de Essex-Lopresti, Punção com anestésico ajuda a testar o bloqueio]
+  cirurgias: [cabeca-radio, triade-terrivel]
+  alertas:
+    - { se: "bloqueio", texto: "Bloqueio mecânico da rotação é indicação de cirurgia (Rockwood 10ª, cap. 40)." }
+  refs: [R40, C62.10]
+- id: ps-olecrano
+  titulo: Fratura do olécrano
+  regiao: cotovelo
+  lado: m
+  tags: [olécrano, mayo, ulna proximal, tríceps]
+  hd: fratura do olécrano no cotovelo
+  mecanismo: [queda sobre o cotovelo, trauma direto]
+  dor: no cotovelo
+  exame: Dor e edema na face posterior do cotovelo.
+  exame_extra: Extensão ativa contra a gravidade {{extensor}}.
+  nv: ms
+  rx: AP e perfil do cotovelo
+  dados:
+    - extensor | Extensão ativa | e | preservada;ausente
+    - desvio | Desvio | n | 0;2;5;10 | | mm
+    - cominuicao | Cominuição | s
+  achados: "Desvio de {{desvio}} mm{{#se cominuicao}}, traço cominutivo{{/se}}. Cabeça do rádio alinhada ao capítulo."
+  sistemas:
+    - nome: Mayo
+      uso: A é sem cominuição e B é cominutiva.
+      graus:
+        - I | sem desvio | C | mecanismo extensor íntegro
+        - II | desviada, cotovelo estável | X | banda de tensão no traço simples; placa na cominutiva
+        - III | desviada, cotovelo instável | X | fratura-luxação; placa e correção das lesões associadas
+  conservador: [Sem desvio e com extensão ativa preservada, Idoso de baixa demanda mesmo com desvio]
+  cirurgico: [Desviada com perda da extensão ativa, Cotovelo instável, Exposta]
+  plano_conservador: Tala axilopalmar por 7 a 10 dias e depois órtese com ganho progressivo de flexão. Evitar extensão contra resistência por 6 semanas.
+  plano_cirurgico: Tala axilopalmar e programação de osteossíntese com placa ou banda de tensão.
+  porque: O tríceps puxa o fragmento e tira a extensão ativa. Quando a extensão está presente e não há desvio, a fratura é estável. No idoso de baixa demanda o resultado funcional sem cirurgia costuma ser aceitável, com menos complicação de ferida.
+  cuidados: [Conferir o alinhamento radiocapitelar para não perder uma Monteggia]
+  cirurgias: [placa-olecrano]
+  refs: [R40, C62.13]
+- id: ps-antebraco
+  titulo: Fratura dos ossos do antebraço
+  regiao: antebraco
+  lado: m
+  tags: [rádio, ulna, antebraço, cassetete, diáfise]
+  hd: fratura diafisária {{ossos}} no antebraço
+  mecanismo: [queda com a mão espalmada, trauma direto, acidente de moto]
+  dor: no antebraço
+  exame: Dor, edema e deformidade discreta no antebraço. Cotovelo e punho sem dor. Compartimentos livres, sem dor à extensão passiva dos dedos.
+  nv: ms
+  rx: AP e perfil do antebraço, com cotovelo e punho
+  dados:
+    - ossos | Osso | e | do rádio e da ulna;isolada da ulna;isolada do rádio
+    - desvio | Desvio | n | 0;25;50;100 | | %
+    - angulacao | Angulação | n | 0;5;10;20 | | graus
+  achados: "Desvio de {{desvio}}% da largura e angulação de {{angulacao}} graus. Articulações radioulnares proximal e distal congruentes."
+  sistemas:
+    - nome: AO/OTA 2R e 2U (diáfise)
+      graus:
+        - A | traço simples | I | no adulto, desviada é cirúrgica
+        - B | em cunha | X | instável no adulto
+        - C | multifragmentar | X | placa em ponte
+    - nome: Ulna isolada (critério de estabilidade)
+      graus:
+        - Estável | dois terços distais, desvio menor que 50% e angulação menor que 10 graus | C | membrana interóssea preservada
+        - Instável | acima desses limites ou no terço proximal | X | risco de perda de rotação e de lesão radioulnar proximal
+  conservador: [Ulna isolada estável, Fratura sem desvio dos dois ossos em caso selecionado com controle semanal]
+  cirurgico: [Rádio e ulna desviados, Rádio desviado, Ulna no terço proximal ou instável, Exposta, Síndrome compartimental]
+  plano_conservador: Tala ou gesso por 2 semanas e depois órtese de antebraço, com movimento do cotovelo e da mão.
+  plano_cirurgico: Tala axilopalmar e programação de osteossíntese com placa.
+  porque: Rádio e ulna funcionam como uma articulação. Pequenos desvios reduzem a pronossupinação, por isso no adulto a regra é redução anatômica e placa. A exceção é a ulna isolada pouco desviada.
+  cuidados: [RX deve incluir cotovelo e punho, Vigiar síndrome compartimental]
+  cirurgias: [placa-antebraco]
+  refs: [R41, C62.14]
+- id: ps-monteggia
+  titulo: Fratura-luxação de Monteggia
+  regiao: antebraco
+  lado: m
+  tags: [monteggia, bado, ulna, cabeça do rádio]
+  hd: fratura-luxação de Monteggia no antebraço
+  mecanismo: [queda com a mão espalmada, trauma direto na ulna]
+  dor: no antebraço
+  exame: Dor e deformidade no terço proximal do antebraço, cabeça do rádio palpável fora da posição. Compartimentos livres.
+  nv: Extensão do polegar e dos dedos preservada (interósseo posterior). Mediano, ulnar e radial sem alterações, pulsos presentes, perfusão menor que 2 segundos.
+  rx: AP e perfil do cotovelo e do antebraço
+  dados:
+    - direcao | Luxação da cabeça do rádio | e | anterior;posterior;lateral
+  achados: "Fratura da ulna com luxação {{direcao}} da cabeça do rádio."
+  sistemas:
+    - nome: Bado
+      graus:
+        - I | luxação anterior da cabeça do rádio | X | reduz quando a ulna recupera o comprimento
+        - II | luxação posterior | X | a mais comum no adulto; olhar cabeça do rádio e coronoide
+        - III | luxação lateral | X | ulna metafisária
+        - IV | luxação com fratura do rádio e da ulna | X | fixar os dois ossos
+  conservador: ["Criança com redução estável (ver Campbell, cap. 38)"]
+  cirurgico: [Toda Monteggia desviada do adulto]
+  plano_conservador: Imobilização axilopalmar após redução, com controle semanal.
+  plano_cirurgico: Tala axilopalmar e programação de placa na ulna, com conferência da redução da cabeça do rádio.
+  porque: A cabeça do rádio só fica no lugar com a ulna no comprimento e no eixo corretos. No adulto o gesso não mantém isso.
+  cuidados: [A linha do rádio deve cruzar o centro do capítulo em toda incidência, Registrar o interósseo posterior]
+  cirurgias: [placa-antebraco, placa-olecrano]
+  refs: [R41, C62]
+- id: ps-galeazzi
+  titulo: Fratura-luxação de Galeazzi
+  regiao: antebraco
+  lado: m
+  tags: [galeazzi, rádio, radioulnar distal]
+  hd: fratura-luxação de Galeazzi no antebraço
+  mecanismo: [queda com a mão espalmada, acidente de moto]
+  dor: no antebraço
+  exame: Dor e deformidade no terço distal do antebraço, com dor e proeminência da cabeça da ulna no punho.
+  nv: ms
+  rx: AP e perfil do antebraço e do punho
+  dados:
+    - distancia | Distância do traço à superfície articular | n | 4;6;8;10 | | cm
+  achados: "Fratura do rádio a {{distancia}} cm da superfície articular, com perda da congruência radioulnar distal."
+  sistemas:
+    - nome: Distância do traço
+      graus:
+        - Tipo I | até 7,5 cm da superfície articular | X | radioulnar distal instável com mais frequência
+        - Tipo II | acima de 7,5 cm | X | radioulnar distal costuma estabilizar após fixar o rádio
+  conservador: ["No adulto, só se não houver condição cirúrgica"]
+  cirurgico: [Toda Galeazzi do adulto]
+  plano_conservador: Imobilização axilopalmar em supinação, com controle semanal.
+  plano_cirurgico: Tala axilopalmar e programação de placa no rádio, com teste da radioulnar distal na cirurgia.
+  porque: O encurtamento do rádio luxa a radioulnar distal. Sem restaurar o rádio, o punho segue instável e perde rotação.
+  cuidados: [Suspeitar quando há fratura isolada do rádio]
+  cirurgias: [placa-antebraco]
+  alertas:
+    - { se: "distancia <= 7.5", texto: "Traço a até 7,5 cm da articulação: maior chance de instabilidade radioulnar distal (Rockwood 10ª, cap. 41)." }
+  refs: [R41, C62]
+- id: ps-radio-distal
+  titulo: Fratura do rádio distal
+  regiao: punho
+  lado: m
+  tags: [colles, smith, barton, punho, rádio distal, frykman, fernandez]
+  hd: fratura do rádio distal
+  mecanismo: [queda da própria altura com a mão espalmada, queda de moto, queda de altura]
+  dor: no punho
+  exame: Dor, edema e deformidade discreta no punho. Cotovelo e tabaqueira anatômica sem dor.
+  nv: Sensibilidade do mediano, ulnar e radial preservada, oponência do polegar presente. Pulsos radial e ulnar presentes, perfusão menor que 2 segundos.
+  rx: PA e perfil do punho
+  dados:
+    - inclinacao_volar | Inclinação no perfil (volar positiva, dorsal negativa) | n | 11;0;-10;-20;-30 | | graus
+    - altura | Altura radial | n | 12;10;8;5 | | mm
+    - inclinacao_radial | Inclinação radial | n | 22;18;15;10 | | graus
+    - degrau | Degrau articular | n | 0;1;2;3 | | mm
+    - lafontaine | Critérios de instabilidade | m? | angulação dorsal maior que 20 graus;cominuição dorsal;traço articular;fratura da ulna;mais de 60 anos
+    - reducao | Redução | e? | não necessária;redução incruenta satisfatória;redução incruenta insatisfatória
+  achados: "Inclinação no perfil de {{inclinacao_volar}} graus, altura radial de {{altura}} mm, inclinação radial de {{inclinacao_radial}} graus e degrau articular de {{degrau}} mm.{{#se lafontaine}} Critérios de instabilidade: {{lafontaine}}.{{/se}}{{#se reducao}} Conduta inicial: {{reducao}}.{{/se}}"
+  sistemas:
+    - nome: AO/OTA 2R3
+      graus:
+        - A | extra-articular | I | conservador se estável após a redução
+        - B | articular parcial (Barton, estiloide) | X | cisalhamento, tende a deslizar; conservador só sem desvio
+        - C | articular completa | I | cirurgia se degrau, desvio ou instabilidade
+    - nome: Fernandez (mecanismo)
+      graus:
+        - I | flexão metafisária (Colles, Smith) | I | reduzir e reavaliar estabilidade
+        - II | cisalhamento articular (Barton) | X | instável
+        - III | compressão articular | I | conforme degrau
+        - IV | fratura-luxação radiocarpal por avulsão | X | lesão ligamentar grave
+        - V | alta energia combinada | X | muitas vezes fixador ou placa em ponte
+    - nome: Frykman
+      uso: Descreve o traço. Não mede desvio nem define conduta sozinha. Números pares têm fratura da estiloide ulnar.
+      graus:
+        - I e II | extra-articular | - |
+        - III e IV | radiocarpal | - |
+        - V e VI | radioulnar distal | - |
+        - VII e VIII | radiocarpal e radioulnar distal | - |
+    - nome: Lafontaine (instabilidade)
+      uso: Angulação dorsal maior que 20 graus, cominuição dorsal, traço articular, fratura da ulna e mais de 60 anos.
+      graus:
+        - 0 a 2 critérios | tende a manter a redução | C | gesso com RX semanal
+        - 3 ou mais critérios | risco de perder a redução | I | discutir cirurgia ou vigiar de perto
+  conservador: [Sem desvio, Estável após a redução, Idoso de baixa demanda mesmo com algum desvio residual]
+  cirurgico: [Instável ou sem redução aceitável, Degrau articular, Cisalhamento volar ou dorsal, Exposta, Síndrome aguda do túnel do carpo]
+  plano_conservador: Redução incruenta quando indicada, tala ou gesso por 6 semanas, dedos livres e movimento ativo.
+  plano_cirurgico: Tala antebraquiopalmar e programação de osteossíntese. Placa volar bloqueada é a primeira opção na maioria.
+  porque: Valores normais são cerca de 11 graus de inclinação volar, 22 graus de inclinação radial e 11 a 12 mm de altura. Inclinação dorsal acima de 10 graus piora a função no paciente ativo. O mais importante é prever se a redução vai se manter, e os critérios de Lafontaine ajudam nisso.
+  cuidados: [Examinar escafoide e semilunar no mesmo RX, Reavaliar mediano após a redução, RX semanal nas 3 primeiras semanas]
+  cirurgias: [placa-volar-radio-distal, fios-radio-distal, fixador-punho, placa-ponte-punho]
+  alertas:
+    - { se: "inclinacao_volar < -10", texto: "Inclinação dorsal acima de 10 graus: associada a pior função (Rockwood 10ª, cap. 43)." }
+    - { se: "degrau >= 2", texto: "Degrau articular de 2 mm ou mais: considerar TC e cirurgia." }
+  refs: [R43, C62]
+- id: ps-escafoide
+  titulo: Fratura do escafoide
+  regiao: punho
+  lado: m
+  tags: [escafoide, herbert, carpo, tabaqueira]
+  hd: fratura do escafoide no punho
+  mecanismo: [queda com a mão espalmada, trauma esportivo]
+  dor: no punho
+  exame: Dor na tabaqueira anatômica, no tubérculo do escafoide e à compressão axial do polegar.
+  nv: mao
+  rx: PA, perfil, oblíquas e PA com desvio ulnar
+  dados:
+    - local | Local | e | tubérculo;colo (cintura);polo proximal;sem traço visível | colo (cintura)
+    - desvio | Desvio | n | 0;1;2 | | mm
+  achados: "Traço em {{local}}, desvio de {{desvio}} mm."
+  sistemas:
+    - nome: Herbert-Fisher
+      graus:
+        - A | estável e incompleta (A1 tubérculo, A2 colo) | C | alta taxa de consolidação
+        - B | aguda instável (B1 oblíqua distal, B2 colo completa, B3 polo proximal, B4 com luxação, B5 cominutiva) | I | B2 sem desvio na TC aceita gesso; as demais tendem à cirurgia
+        - C | retardo de consolidação | X | alargamento do traço e cistos
+        - D | pseudoartrose | X | fibrosa ou esclerótica; enxerto
+    - nome: Localização
+      graus:
+        - Tubérculo | extra-articular | C | 4 a 6 semanas
+        - Colo | cintura | I | sem desvio na TC, gesso ou parafuso percutâneo
+        - Polo proximal | circulação retrógrada pobre | X | maior risco de necrose e pseudoartrose
+  conservador: [Tubérculo, Colo sem desvio confirmado por TC, Suspeita clínica com RX normal]
+  cirurgico: [Desvio de 1 mm ou mais, Polo proximal, "Ângulo intraescafoide maior que 35 graus, cominuição ou DISI", Fratura-luxação perilunar]
+  plano_conservador: Imobilização do punho por 6 semanas, com TC para confirmar consolidação antes de liberar. Se o RX for normal, imobilizar e reexaminar.
+  plano_cirurgico: Imobilização, TC no eixo do escafoide e programação de fixação com parafuso sem cabeça.
+  retorno: 7 a 10 dias com novo RX
+  porque: O sangue entra pela parte distal do osso, então quanto mais proximal ou desviada a fratura, maior o risco de não consolidar. Um RX normal no primeiro dia não exclui.
+  cuidados: [RM ou TC se persistir dor com RX normal]
+  cirurgias: [escafoide-percutaneo, escafoide-aberto]
+  alertas:
+    - { se: "desvio >= 1", texto: "Desvio de 1 mm ou mais: fratura instável, indicar cirurgia (Rockwood 10ª, cap. 44)." }
+    - { se: "local = polo proximal", texto: "Polo proximal: preferir fixação pelo risco de necrose e pseudoartrose." }
+  refs: [R44, C74]
+- id: ps-perilunar
+  titulo: Luxação perilunar e do semilunar
+  regiao: punho
+  lado: m
+  fechada: true
+  tags: [perilunar, semilunar, mayfield, carpo]
+  hd: luxação {{tipo}} do punho
+  mecanismo: [queda de altura, acidente de moto]
+  dor: no punho
+  exame: Dor e edema difusos no punho, com movimento bloqueado pela dor.
+  nv: Sensibilidade do mediano preservada, sem parestesia progressiva. Pulsos presentes, perfusão menor que 2 segundos.
+  rx: PA e perfil do punho
+  dados:
+    - tipo | Tipo | e | perilunar dorsal;transescafoperilunar;volar do semilunar
+  achados: "Perda dos arcos de Gilula no PA e do alinhamento entre rádio, semilunar e capitato no perfil."
+  sistemas:
+    - nome: Mayfield
+      graus:
+        - I | lesão escafossemilunar | I | aguda e completa tende a reparo
+        - II | lesão capitossemilunar somada | X | instabilidade progressiva
+        - III | lesão semilunopiramidal, luxação perilunar | X | redução imediata e reparo
+        - IV | luxação do semilunar | X | comprime o mediano no túnel do carpo
+  conservador: ["Só a redução fechada inicial; não é tratamento definitivo"]
+  cirurgico: [Toda luxação perilunar ou do semilunar]
+  plano_conservador: Redução fechada com urgência e imobilização enquanto se programa a cirurgia.
+  plano_cirurgico: Redução fechada imediata, tala e programação de redução aberta com reparo ligamentar e fios. Abrir o túnel do carpo se houver compressão do mediano.
+  porque: Os ligamentos que mantêm o carpo alinhado estão rotos. O gesso isolado perde a redução e evolui com artrose.
+  cuidados: [Lesão perdida no pronto-socorro com frequência - olhar o perfil, Compressão progressiva do mediano é urgência]
+  alertas:
+    - { se: "tipo", texto: "Reduzir com urgência e reavaliar o nervo mediano (Rockwood 10ª, cap. 44)." }
+  refs: [R44, C74]

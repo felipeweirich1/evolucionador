@@ -24,6 +24,15 @@ Adicione um `.yaml` em `conteudo/`. O build falha se o texto citar um campo que 
 - `{{#se campo}} … {{senao}} … {{/se}}`: trecho condicional; aceita `=`, `!=`, `>`, `<` e `nao`
 - Medidas intraoperatórias (TAD, sangramento, tamanhos) ficam sem padrão
 
+Há também dois formatos curtos, em listas, expandidos por `ferramentas/fichas.ts`:
+
+- `conteudo/cirurgias/`: diagnóstico, posição, campos e `passos` (uma frase curta por tempo cirúrgico)
+- `conteudo/fraturas/`: exame, RX, classificações com conduta por grau, critérios de tratamento e o motivo
+
+Campo que descreve um achado do paciente vai no grupo `Achados do caso`: não é salvo como preferência.
+
+As condutas sugeridas são apoio à decisão, com a fonte citada em cada modelo. O médico escolhe a conduta: ela nunca vem marcada.
+
 ## Estrutura
 
 - `conteudo/`: modelos

@@ -1,4 +1,5 @@
 // Ponte com o motor em Rust/WebAssembly (crates/motor).
+import { respondida } from "./condicao";
 import iniciarWasm, { Buscador, renderizar as renderizarWasm } from "../../crates/motor/pkg/motor.js";
 import type { Modelo, Segmento, Valores } from "../tipos";
 
@@ -30,6 +31,9 @@ export function paraTexto(segs: Segmento[]): string {
   return segs.map((s) => ("t" in s ? s.t : "v" in s ? s.v : "___")).join("");
 }
 
+/** Avalia uma condição do #se sobre os valores. */
+export const satisfaz = (cond: string, valores: Valores): boolean => paraTexto(renderizar(`{{#se ${cond}}}1{{/se}}`, valores)) === "1";
+
 export function alertasAtivos(m: Modelo, valores: Valores): string[] {
-  return m.alertas.filter((a) => paraTexto(renderizar(`{{#se ${a.se}}}1{{/se}}`, valores)) === "1").map((a) => a.texto);
+  return m.alertas.filter((a) => respondida(a.se, valores) && satisfaz(a.se, valores)).map((a) => a.texto);
 }

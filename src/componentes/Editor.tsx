@@ -23,7 +23,7 @@ async function copiarTexto(texto: string): Promise<boolean> {
   }
 }
 
-export default function Editor(p: { modelo: Modelo; avisar: (msg: string) => void }) {
+export default function Editor(p: { modelo: Modelo; titulo: (id: string) => string; avisar: (msg: string) => void }) {
   const [valores, setValores] = createStore<Valores>(valoresPadrao(p.modelo));
   const [destaque, setDestaque] = createSignal<string | null>(null);
 
@@ -114,6 +114,12 @@ export default function Editor(p: { modelo: Modelo; avisar: (msg: string) => voi
               Copiar texto <kbd>⌘/Ctrl ↵</kbd>
             </button>
           </div>
+          <Show when={p.modelo.guia?.cirurgias.length}>
+            <div class="relacionadas">
+              <span>Descrições cirúrgicas</span>
+              <For each={p.modelo.guia!.cirurgias}>{(id) => <a href={`#${id}`}>{p.titulo(id)}</a>}</For>
+            </div>
+          </Show>
           <Show when={p.modelo.referencias.length}>
             <details class="referencias">
               <summary>Base bibliográfica</summary>

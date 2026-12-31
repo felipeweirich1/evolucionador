@@ -1,0 +1,260 @@
+- id: ps-clavicula
+  titulo: Fratura da clavícula
+  regiao: ombro
+  lado: f
+  tags: [clavícula, cintura escapular]
+  hd: fratura do terço {{terco}} da clavícula
+  mecanismo: [queda sobre o ombro, queda de moto, queda de bicicleta]
+  dor: na clavícula
+  exame: Dor, edema e deformidade discreta sobre a clavícula, sem sofrimento ou tenda de pele. Escápula sem alamento. Murmúrio vesicular presente e simétrico.
+  nv: ms
+  rx: AP e AP com inclinação cefálica da clavícula
+  dados:
+    - terco | Terço | e | medial;médio;lateral | médio
+    - desvio | Desvio | e | sem desvio;menor que a largura da diáfise;maior que a largura da diáfise
+    - encurtamento | Encurtamento | n | 0;5;10;15;20;25 | | mm
+    - cominuicao | Cominuição | s
+  achados: "Desvio: {{desvio}}. Encurtamento de {{encurtamento}} mm.{{#se cominuicao}} Traço cominutivo.{{/se}}"
+  sistemas:
+    - nome: Allman (localização)
+      graus:
+        - I | terço médio | I | decide pelo desvio, encurtamento e cominuição
+        - II | terço lateral | I | a relação com os ligamentos coracoclaviculares define a estabilidade
+        - III | terço medial | C | maioria sem desvio; pedir TC se suspeita de desvio posterior
+    - nome: Neer (terço lateral)
+      uso: Só para o terço lateral.
+      graus:
+        - I | ligamentos coracoclaviculares íntegros | C | os ligamentos seguram o fragmento medial
+        - IIA | conoide e trapezoide presos ao fragmento distal | X | fragmento medial solto, alta taxa de pseudoartrose
+        - IIB | conoide rompido, trapezoide preso ao fragmento distal | X | instável, alta taxa de pseudoartrose
+        - III | traço estendido à articulação acromioclavicular | C | estável; pode evoluir com artrose acromioclavicular
+  conservador: [Sem desvio ou com desvio pequeno, "Encurtamento menor que 1,5 a 2 cm", Pele e exame neurovascular normais, Baixa demanda funcional]
+  cirurgico: ["Exposta, pele em risco, lesão vascular ou déficit neurológico progressivo", Ombro flutuante, "Relativas: desvio maior que uma largura da diáfise ou 2 cm, encurtamento maior que 1,5 a 2 cm, mais de 3 fragmentos, traço segmentar, alamento da escápula", Terço lateral desviado]
+  plano_conservador: Tipoia por 2 semanas para conforto, mobilização ativa de cotovelo, punho e dedos desde já e movimento do ombro conforme a dor.
+  plano_cirurgico: Tipoia até a cirurgia. Programar redução aberta e osteossíntese com placa.
+  porque: A maioria consolida sem cirurgia. O que muda a decisão é o encurtamento e a perda de contato, porque aumentam pseudoartrose e perda de força. No terço lateral pesa mais a lesão dos ligamentos coracoclaviculares, que deixa o fragmento medial subir.
+  cuidados: [Examinar plexo e pulsos, Procurar pneumotórax e fratura de costela ou escápula no trauma de alta energia]
+  cirurgias: [placa-clavicula, clavicula-distal]
+  alertas:
+    - { se: "encurtamento >= 15", texto: "Encurtamento de 15 mm ou mais: discutir cirurgia no paciente ativo (Rockwood 10ª, cap. 34)." }
+  refs: [R34]
+- id: ps-escapula
+  titulo: Fratura da escápula
+  regiao: ombro
+  lado: f
+  tags: [glenoide, acrômio, coracoide, escápula]
+  hd: fratura da escápula
+  mecanismo: [acidente de moto, queda de altura, trauma direto]
+  dor: na escápula
+  exame: Dor à palpação da escápula e à mobilização do ombro, sem deformidade. Murmúrio vesicular presente e simétrico, sem dor à compressão do tórax.
+  nv: ms
+  rx: AP verdadeiro, perfil escapular e axilar
+  dados:
+    - local | Local | e | corpo;colo;glenoide;acrômio;coracoide;espinha | corpo
+    - degrau | Degrau articular da glenoide | n? | 0;2;4;5;10 | | mm
+  achados: "Traço no local: {{local}}.{{#se degrau}} Degrau articular de {{degrau}} mm.{{/se}}"
+  sistemas:
+    - nome: Ada-Miller
+      graus:
+        - IA | acrômio | I | cirurgia se desvio maior que 1 cm
+        - IB | espinha da escápula | I | cirurgia se desvio importante
+        - IC | coracoide | I | cirurgia se desvio maior que 1 cm
+        - IIA a IIC | colo | I | avaliar desvio medial, angulação e versão na TC
+        - III | glenoide intra-articular | I | cirurgia se degrau maior que 4 a 5 mm ou ombro instável
+        - IV | corpo | C | a musculatura estabiliza e a consolidação é a regra
+    - nome: Ideberg-Goss (glenoide)
+      graus:
+        - Ia | borda anterior | I | cirurgia se instabilidade ou fragmento grande
+        - Ib | borda posterior | I | mesma lógica da borda anterior
+        - II | traço sai pela borda lateral | I | conforme degrau e subluxação da cabeça
+        - III | traço sai pela borda superior | I | conforme degrau; ver coracoide e acromioclavicular
+        - IV | traço sai pela borda medial | I | conforme degrau
+        - V | combinação dos tipos II a IV | I | conforme degrau e desvio
+        - VI | glenoide cominutiva | C | sem fragmento que aceite boa fixação
+  conservador: [Corpo da escápula, Colo e processos com pouco desvio, Glenoide sem degrau relevante e cabeça centrada]
+  cirurgico: [Degrau articular maior que 4 a 5 mm, Fragmento de 25 a 30% ou mais da glenoide com instabilidade, Acrômio ou coracoide com desvio maior que 1 cm, Lesão dupla do complexo suspensor com desvio, Fratura exposta]
+  plano_conservador: Tipoia por 2 semanas, pendulares assim que a dor permitir e progressão do arco de movimento.
+  plano_cirurgico: Tipoia, TC com reconstrução 3D e programação de redução aberta e fixação interna.
+  porque: A escápula é envolta por músculo e consolida bem. A cirurgia fica para quando há incongruência da glenoide, ombro instável ou desvio que altera o braço de alavanca do manguito.
+  cuidados: ["Fratura de alta energia - procurar lesão de tórax, plexo e coluna cervical", Pedir TC em toda suspeita de traço articular]
+  refs: [R33]
+- id: ps-acromioclavicular
+  titulo: Luxação acromioclavicular
+  regiao: ombro
+  lado: m
+  fechada: true
+  tags: [rockwood, acromioclavicular, luxação, AC]
+  hd: luxação acromioclavicular do ombro
+  mecanismo: [queda sobre o ombro com o braço aduzido, queda de bicicleta, trauma esportivo]
+  dor: no ombro
+  exame: Dor à palpação da articulação acromioclavicular e à adução cruzada. Pele íntegra, clavícula redutível à compressão.
+  nv: ms
+  rx: AP, Zanca e axilar, com comparação do lado oposto
+  dados:
+    - cc | Aumento do espaço coracoclavicular | n? | 0;25;50;100 | | %
+    - posterior | Desvio posterior da clavícula no axilar | s
+  achados: "{{#se cc}}Aumento do espaço coracoclavicular de {{cc}}% em relação ao lado oposto. {{/se}}{{#se posterior}}Clavícula desviada posteriormente no axilar.{{senao}}Sem desvio posterior da clavícula no axilar.{{/se}}"
+  sistemas:
+    - nome: Rockwood
+      graus:
+        - I | entorse dos ligamentos acromioclaviculares, RX normal | C | articulação estável
+        - II | ligamento acromioclavicular roto, coracoclavicular íntegro | C | estabilidade vertical mantida
+        - III | acromioclavicular e coracoclavicular rotos | I | a maioria vai bem sem cirurgia; discutir no atleta e no trabalhador braçal
+        - IV | clavícula desviada para trás, no trapézio | X | não reduz e segue dolorosa
+        - V | grande separação com desinserção de deltoide e trapézio | X | perda da suspensão do ombro
+        - VI | clavícula inferior ao coracoide | X | rara, de alta energia, com risco neurovascular
+  conservador: [Tipos I e II, Maioria dos tipos III]
+  cirurgico: [Tipos IV a VI, Tipo III em atleta ou trabalhador braçal selecionado ou com sintoma persistente, Lesão exposta]
+  plano_conservador: Tipoia por 1 a 2 semanas, gelo e movimento precoce conforme a dor. Evitar carga e esporte de contato até recuperar força e arco de movimento.
+  plano_cirurgico: Tipoia e programação de redução com reconstrução coracoclavicular.
+  porque: O que segura a clavícula para baixo são os ligamentos coracoclaviculares. Quando estão íntegros o tratamento é conservador. No tipo III eles rompem, mas os estudos não mostram vantagem clara em operar todos. Do IV ao VI há lesão da fáscia ou desvio que não reduz.
+  cuidados: [O tipo IV passa despercebido sem a incidência axilar]
+  cirurgias: [acromioclavicular]
+  refs: [R32]
+- id: ps-esternoclavicular
+  titulo: Luxação esternoclavicular
+  regiao: ombro
+  lado: m
+  fechada: true
+  tags: [esternoclavicular, luxação, mediastino]
+  hd: luxação esternoclavicular {{direcao}} do lado
+  mecanismo: [compressão do ombro no esporte, acidente de carro, trauma direto na clavícula medial]
+  dor: na região esternoclavicular do lado
+  exame: Dor e edema na articulação esternoclavicular. Sem dispneia, disfagia, rouquidão ou ingurgitamento venoso do pescoço.
+  nv: ms
+  rx: AP e serendipity
+  dados:
+    - direcao | Direção | e | anterior;posterior
+  sistemas:
+    - nome: Direção do desvio
+      graus:
+        - Entorse | dor sem desvio na TC | C | articulação estável
+        - Anterior | clavícula medial à frente do esterno | C | pode ficar instável, em geral com pouca limitação
+        - Posterior | clavícula atrás do esterno | X | risco de compressão de vasos, traqueia e esôfago; redução em centro cirúrgico
+  conservador: [Entorse, Luxação anterior mesmo com instabilidade residual pouco sintomática]
+  cirurgico: [Luxação posterior aguda (redução em centro cirúrgico), Luxação posterior irredutível ou com compressão do mediastino]
+  plano_conservador: Tipoia por 2 a 4 semanas e retorno gradual às atividades.
+  plano_cirurgico: Angio-TC do tórax. Redução em centro cirúrgico sob anestesia geral, com cirurgia torácica ou vascular disponível.
+  porque: A luxação anterior incomoda pouco e tende a recidivar mesmo depois da redução. A posterior é urgência porque a clavícula encosta em estruturas do mediastino.
+  cuidados: [Até cerca de 25 anos pode ser fratura da fise medial e não luxação, RX simples pode não mostrar - pedir TC]
+  alertas:
+    - { se: "direcao = posterior", texto: "Luxação posterior: pedir TC com contraste e não tentar reduzir sem retaguarda torácica ou vascular (Rockwood 10ª, cap. 32)." }
+  refs: [R32]
+- id: ps-luxacao-glenoumeral
+  titulo: Luxação do ombro
+  regiao: ombro
+  lado: m
+  fechada: true
+  tags: [glenoumeral, luxação, bankart, hill-sachs, ombro]
+  hd: luxação glenoumeral {{direcao}} do ombro
+  mecanismo: [queda com o braço em abdução e rotação externa, trauma esportivo, crise convulsiva]
+  dor: no ombro
+  exame: Ombro em dragona, com braço em leve abdução e bloqueio doloroso do movimento.
+  nv: Sensibilidade na face lateral do deltoide e contração do deltoide preservadas. Pulsos radial e ulnar presentes, perfusão menor que 2 segundos, nervos radial, mediano e ulnar sem alterações.
+  rx: AP verdadeiro, perfil escapular e axilar
+  dados:
+    - direcao | Direção | e | anterior;posterior;inferior | anterior
+    - episodio | Episódio | e | primeiro episódio;recidiva | primeiro episódio
+    - associada | Fratura associada | t? | tuberosidade maior;Hill-Sachs;borda anterior da glenoide
+    - reducao | Redução | t | incruenta sob sedação na primeira tentativa;não realizada
+  achados: "{{episodio}}.{{#se associada}} Lesão óssea associada: {{associada}}.{{/se}} Redução: {{reducao}}. Exame neurovascular mantido após o procedimento e RX de controle solicitado."
+  sistemas:
+    - nome: Direção
+      graus:
+        - Anterior | cabeça anterior e inferior à glenoide | C | reduzir e tratar sem cirurgia no primeiro episódio da maioria
+        - Posterior | cabeça atrás da glenoide, rotação externa bloqueada | I | passa despercebida no AP; pedir axilar ou TC
+        - Inferior (erecta) | braço travado em abdução | I | maior risco vascular e de nervo axilar
+    - nome: Perda óssea da glenoide
+      uso: Medida na TC, para decidir a cirurgia da instabilidade.
+      graus:
+        - Sem perda relevante | glenoide preservada | I | reparo de Bankart se houver indicação de cirurgia
+        - Acima de 13,5 a 17,5% | perda crítica | X | considerar Latarjet em vez de reparo isolado de partes moles
+  conservador: [Primeiro episódio, Mais de 30 anos, Baixa demanda]
+  cirurgico: [Irredutível ou travada, Recidiva, Paciente ativo de 14 a 30 anos com lesão de Bankart, Perda óssea relevante, Fratura associada que segue desviada após a redução]
+  plano_conservador: Tipoia por curto período, movimento de cotovelo, punho e mão e início de reabilitação do manguito conforme a dor. Evitar abdução com rotação externa por 6 semanas.
+  plano_cirurgico: Tipoia após a redução, RM ou TC para avaliar lábio e perda óssea e programação cirúrgica.
+  porque: O risco de nova luxação depende sobretudo da idade e da atividade. No jovem ativo a chance é alta e a cirurgia passa a valer a pena. Acima dos 40 anos a recidiva é menos comum, mas aumenta a lesão do manguito.
+  cuidados: [Testar o nervo axilar antes e depois da redução, RX antes de reduzir para não desviar uma fratura oculta do colo, Reavaliar o manguito em 1 a 2 semanas se mais de 40 anos]
+  cirurgias: [bankart, latarjet]
+  alertas:
+    - { se: "direcao = posterior", texto: "Luxação posterior: lembrar de convulsão e choque elétrico; confirmar com axilar ou TC." }
+  refs: [R35]
+- id: ps-umero-proximal
+  titulo: Fratura do úmero proximal
+  regiao: ombro
+  lado: m
+  tags: [neer, colo cirúrgico, tuberosidade, úmero proximal, osteoporose]
+  hd: fratura do úmero proximal
+  mecanismo: [queda da própria altura, queda sobre o ombro, acidente de moto]
+  dor: no ombro
+  exame: Dor e edema no ombro, com equimose e limitação do movimento. Cabeça umeral centrada à palpação.
+  nv: ms
+  rx: AP verdadeiro, perfil escapular e axilar
+  dados:
+    - partes | Partes desviadas (Neer) | e | uma parte;duas partes;três partes;quatro partes
+    - angulo | Ângulo cabeça-diáfise | n? | 90;100;110;135;150 | | graus
+    - tuberosidade | Desvio da tuberosidade maior | n? | 0;5;10 | | mm
+    - cabeca | Cabeça umeral | e | centrada;luxada;com traço na superfície articular | centrada
+  achados: "Fratura em {{partes}}, cabeça {{cabeca}}.{{#se angulo}} Ângulo cabeça-diáfise de {{angulo}} graus.{{/se}}{{#se tuberosidade}} Tuberosidade maior com desvio de {{tuberosidade}} mm.{{/se}}"
+  sistemas:
+    - nome: Neer
+      uso: Uma parte só conta como desviada com mais de 1 cm ou mais de 45 graus.
+      graus:
+        - 1 parte | sem parte desviada, seja qual for o número de traços | C | envelope de partes moles mantém a redução
+        - 2 partes, colo cirúrgico | diáfise desviada da cabeça | I | conservador se houver contato; cirurgia se não houver
+        - 2 partes, tuberosidade maior | tuberosidade desviada | I | no paciente ativo 5 mm já causa impacto; acima de 1 cm tende à cirurgia
+        - 3 partes | cabeça e uma tuberosidade desviadas | I | idade, osso e demanda decidem
+        - 4 partes | cabeça e duas tuberosidades desviadas | I | risco maior de necrose; no idoso considerar prótese reversa
+        - Fratura-luxação | cabeça fora da glenoide | X | não reduz bem fechada e ameaça vasos e plexo
+        - Split da cabeça | traço na superfície articular | X | incongruência articular
+    - nome: AO/OTA 11
+      graus:
+        - 11A | extra-articular unifocal, duas partes | I | conforme desvio
+        - 11B | extra-articular bifocal, três partes | I | conforme desvio e osso
+        - 11C | articular ou do colo anatômico | I | maior risco de necrose da cabeça
+  conservador: [Colo cirúrgico com contato ósseo e varo menor que 45 graus, Tuberosidade com desvio menor que 1 cm, Paciente frágil ou de baixa demanda]
+  cirurgico: [Fratura-luxação ou split da cabeça, Colo cirúrgico sem contato, Lesão vascular ou fratura exposta, Politrauma, Tuberosidade desviada no paciente ativo]
+  plano_conservador: Tipoia por 2 a 3 semanas, pendulares a partir de 1 a 2 semanas e ganho progressivo de movimento.
+  plano_cirurgico: Tipoia, TC para planejar e programação de osteossíntese ou artroplastia conforme idade, osso e padrão.
+  porque: Em idosos, os ensaios não mostram ganho consistente da placa sobre a tipoia na maioria das fraturas desviadas. A cirurgia tem mais a oferecer quando a cabeça está luxada ou partida, quando não há contato entre os fragmentos ou no paciente jovem com tuberosidade desviada.
+  cuidados: [Testar nervo axilar, Investigar e tratar osteoporose na queda de baixa energia]
+  cirurgias: [placa-umero-proximal, haste-umero-proximal, artroplastia-reversa-ombro]
+  alertas:
+    - { se: "cabeca = luxada", texto: "Fratura-luxação: urgência. Evitar redução fechada às cegas e checar vasos (Rockwood 10ª, cap. 36)." }
+  refs: [R36, C62]
+- id: ps-diafise-umero
+  titulo: Fratura diafisária do úmero
+  regiao: umero
+  lado: m
+  tags: [diáfise, úmero, nervo radial, holstein-lewis, brace]
+  hd: fratura diafisária do úmero
+  mecanismo: [queda sobre o braço, acidente de moto, trauma direto, queda de braço]
+  dor: no braço
+  exame: Dor, edema e mobilidade anormal no braço. Ombro e cotovelo sem dor à palpação.
+  nv: Extensão do punho, dos dedos e do polegar e sensibilidade da primeira comissura dorsal preservadas (nervo radial íntegro). Mediano e ulnar sem alterações, pulsos presentes, perfusão menor que 2 segundos.
+  rx: AP e perfil do úmero, com ombro e cotovelo
+  dados:
+    - terco | Terço | e | proximal;médio;distal | médio
+    - traco | Traço | e | transverso;oblíquo;espiral;cunha;cominutivo;segmentar
+    - angulacao | Angulação | n | 0;10;20;30 | | graus
+    - encurtamento | Encurtamento | n? | 0;10;20;30 | | mm
+  achados: "Traço {{traco}} no terço {{terco}}, angulação de {{angulacao}} graus{{#se encurtamento}} e encurtamento de {{encurtamento}} mm{{/se}}."
+  sistemas:
+    - nome: AO/OTA 12
+      graus:
+        - 12A | simples (espiral, oblíqua, transversa) | C | brace funcional; tipo A do terço médio consolida mais devagar
+        - 12B | em cunha | C | boa superfície de contato para calo
+        - 12C | multifragmentar ou segmentar | I | segmentar é indicação relativa de cirurgia
+    - nome: Holstein-Lewis
+      graus:
+        - Presente | espiral do terço distal com desvio lateral do fragmento distal | I | associada à lesão do nervo radial; a lesão primária fechada, sozinha, não obriga a explorar
+  conservador: [Angulação até 20 graus, Desvio rotacional até 30 graus, Encurtamento até 3 cm, Paralisia radial primária em fratura fechada]
+  cirurgico: [Exposta ou com lesão vascular, "Paralisia radial progressiva ou surgida após manipulação", Politrauma ou fratura bilateral, Cotovelo flutuante, Traço articular, Patológica, Perda da redução no brace]
+  plano_conservador: Tala em U por cerca de 1 semana e troca para brace funcional, com movimento de cotovelo e mão. Previsão de 10 a 12 semanas de uso.
+  plano_cirurgico: Tala em U até a cirurgia. Programar osteossíntese com placa ou haste.
+  porque: O ombro e o cotovelo compensam desvios moderados, por isso o brace funciona na maioria. A cirurgia entra quando o braço precisa de estabilidade imediata ou quando o alinhamento não se mantém.
+  cuidados: [Registrar o nervo radial antes e depois de imobilizar, Orientar a dormir semissentado]
+  cirurgias: [placa-diafise-umero, haste-umero]
+  alertas:
+    - { se: "angulacao > 20", texto: "Angulação acima de 20 graus: fora do limite usual para brace (Rockwood 10ª, cap. 37)." }
+  refs: [R37, C62]

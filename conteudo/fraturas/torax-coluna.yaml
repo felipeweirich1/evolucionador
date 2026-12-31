@@ -1,0 +1,195 @@
+- id: ps-costelas
+  titulo: Fratura de costelas
+  regiao: torax
+  lado: m
+  tags: [costela, tórax instável, arcos costais]
+  hd: fratura de {{numero}} arco(s) costal(is) no hemitórax
+  mecanismo: [queda da própria altura, acidente de moto, trauma direto no tórax]
+  dor: no hemitórax
+  exame: Dor à palpação dos arcos costais, sem crepitação ou movimento paradoxal. Murmúrio vesicular presente e simétrico, sem desconforto respiratório.
+  nv: torax
+  rx: tórax PA e perfil e arcos costais
+  dados:
+    - numero | Nº de arcos fraturados | n | 1;2;3;4;5
+    - arcos | Quais arcos | t? | 4º ao 6º;7º ao 9º;10º ao 12º
+    - satO2 | Saturação em ar ambiente | n | 94;96;98 | | %
+    - pleura | Pleura | e | sem pneumotórax ou derrame;pneumotórax;hemotórax | sem pneumotórax ou derrame
+  achados: "{{#se arcos}}Arcos acometidos: {{arcos}}. {{/se}}Pleura: {{pleura}}. Saturação de {{satO2}}% em ar ambiente."
+  sistemas:
+    - nome: Estabilidade da parede
+      graus:
+        - Isolada | sem desvio, parede estável | C | analgesia e fisioterapia bastam
+        - Múltiplas | três ou mais arcos | C | observar função respiratória; maior risco no idoso
+        - Tórax instável | três ou mais costelas em dois pontos, com movimento paradoxal | I | fixação é opção, sobretudo com insuficiência respiratória ou falha de desmame
+  conservador: [Fratura isolada ou sem desvio, Parede torácica estável, "1ª, 2ª, 11ª e 12ª costelas"]
+  cirurgico: [Tórax instável com insuficiência respiratória ou falha de desmame, Deformidade grave da parede, Dor refratária com fragmentos móveis, Toracotomia por outro motivo]
+  plano_conservador: Analgesia multimodal, exercícios respiratórios e fisioterapia. Não enfaixar o tórax.
+  plano_cirurgico: Avaliação da cirurgia torácica, TC com reconstrução 3D e discussão de fixação das costelas.
+  porque: O problema da costela é a dor que impede respirar fundo, com risco de atelectasia e pneumonia. Por isso o centro do tratamento é a analgesia. As indicações de fixação ainda estão em evolução.
+  cuidados: ["Costelas baixas - pensar em fígado, baço e rim", 1ª e 2ª costelas - pensar em grandes vasos, Idoso com várias fraturas costuma precisar de observação]
+  alertas:
+    - { se: "numero >= 3", texto: "Três ou mais arcos: considerar internação e avaliação da cirurgia torácica, principalmente no idoso." }
+    - { se: "satO2 < 94", texto: "Saturação baixa: reavaliar tórax e suporte antes da conduta ortopédica." }
+  refs: [R46]
+- id: ps-esterno
+  titulo: Fratura do esterno
+  regiao: torax
+  tags: [esterno, tórax]
+  hd: fratura do esterno {{desvio}}
+  mecanismo: [acidente de carro com cinto de segurança, trauma direto no tórax]
+  dor: na região do esterno
+  exame: Dor à palpação do esterno, sem crepitação. Murmúrio vesicular presente e simétrico, bulhas rítmicas.
+  nv: torax
+  rx: perfil do esterno e tórax PA
+  dados:
+    - desvio | Desvio | e | sem desvio;com desvio
+    - ecg | ECG | t | sem alterações
+  achados: "ECG: {{ecg}}."
+  sistemas:
+    - nome: Desvio e estabilidade
+      uso: Critério prático. Os livros consultados não trazem uma classificação própria para o esterno.
+      graus:
+        - Sem desvio | estável | C | analgesia
+        - Com desvio ou instável | dor intensa, deformidade ou pseudoartrose | I | discutir fixação com a cirurgia torácica
+  conservador: [Isolada e sem desvio, ECG normal]
+  cirurgico: [Instabilidade ou deformidade importante, Limitação respiratória, Pseudoartrose dolorosa]
+  plano_conservador: Analgesia, exercícios respiratórios e restrição de esforço com os braços por 6 semanas.
+  plano_cirurgico: Avaliação da cirurgia torácica e TC de tórax.
+  porque: A maioria consolida sem cirurgia. O que preocupa no pronto-socorro é a lesão associada do coração, do mediastino e da coluna torácica.
+  cuidados: [ECG e observação se houver alteração, Examinar a coluna torácica]
+  refs: [R46]
+- id: ps-cervical-alta
+  titulo: Fratura cervical alta (C1 e C2)
+  regiao: coluna-cervical
+  fechada: true
+  tags: [atlas, áxis, odontoide, jefferson, enforcado, hangman, C1, C2]
+  hd: "{{lesao}}"
+  mecanismo: [queda da própria altura, queda de altura, acidente de carro, mergulho em água rasa]
+  dor: na região cervical
+  exame: Dor à palpação da linha média cervical alta. Mantido colar cervical rígido.
+  nv: coluna
+  rx: cervical AP, perfil e transoral
+  dados:
+    - lesao | Lesão | e | fratura do atlas (C1);fratura do odontoide (C2);espondilolistese traumática do áxis;fratura do corpo de C2
+    - desvio | Desvio | n | 0;2;4;6 | | mm
+    - angulacao | Angulação | n? | 0;5;10;11 | | graus
+  achados: "Desvio de {{desvio}} mm{{#se angulacao}} e angulação de {{angulacao}} graus{{/se}}."
+  sistemas:
+    - nome: Atlas (C1)
+      graus:
+        - Arco posterior | isolada | C | colar por 2 a 4 semanas
+        - Explosão com ligamento íntegro | Jefferson estável | C | colar ou órtese por 12 semanas
+        - Com ruptura do ligamento transverso | aumento do intervalo atlantoaxial | X | halo ou artrodese C1-C2
+    - nome: Anderson-D'Alonzo (odontoide)
+      graus:
+        - I | ponta do odontoide | C | colar; excluir instabilidade occipitocervical
+        - II | base do odontoide | I | pouca área de contato; sem desvio no jovem, halo; desviada ou de 65 a 80 anos, considerar cirurgia; acima de 80, colar costuma ser a escolha
+        - III | estende-se ao corpo de C2 | C | osso esponjoso, consolida com órtese
+    - nome: Levine-Edwards (enforcado)
+      graus:
+        - I | até 3 mm de desvio, sem angulação | C | colar
+        - Ia | traço oblíquo assimétrico | C | colar, com atenção ao canal
+        - II | desvio e angulação | C | redução e halo
+        - IIa | angulação grande com pouco desvio | I | halo em compressão e extensão; não tracionar
+        - III | com luxação das facetas | X | redução e fixação
+  conservador: [C1 com ligamento transverso íntegro, Odontoide I e III, Odontoide II sem desvio em jovem, Enforcado I e II]
+  cirurgico: [Ruptura do ligamento transverso, Odontoide II desviada ou instável, Enforcado III, Déficit neurológico com compressão]
+  plano_conservador: Colar cervical rígido em tempo integral, orientação de uso e controle com RX em ortostase.
+  plano_cirurgico: Manter colar e restrição de movimento da coluna, TC e RM e avaliação do grupo de coluna.
+  porque: O canal é largo nessa altura, então pode haver lesão instável sem déficit. A decisão depende do ligamento transverso em C1 e da área de contato óssea em C2. A base do odontoide consolida mal e o halo é mal tolerado no idoso.
+  cuidados: [Pedir TC de toda a coluna cervical, Angio-TC se houver suspeita de lesão da artéria vertebral, Procurar segunda fratura na coluna]
+  alertas:
+    - { se: "lesao", texto: "Não tracionar enforcado tipo IIa (Rockwood 10ª, cap. 47)." }
+  refs: [R47]
+- id: ps-cervical-subaxial
+  titulo: Fratura cervical subaxial (C3 a C7)
+  regiao: coluna-cervical
+  fechada: true
+  tags: [cervical, SLIC, facetas, lágrima, explosão, AOSpine]
+  hd: "{{lesao}} em {{nivel}}"
+  mecanismo: [acidente de carro, queda de altura, mergulho em água rasa]
+  dor: na região cervical
+  exame: Dor à palpação da linha média cervical. Mantido colar cervical rígido.
+  nv: coluna
+  rx: cervical AP, perfil com visualização de C7-T1 e transoral
+  dados:
+    - nivel | Nível | t | C5;C6;C7;C5-C6;C6-C7
+    - lesao | Lesão | e | fratura-compressão;fratura-explosão;fratura em lágrima;fratura de faceta;luxação unifacetária;luxação bifacetária;fratura de processo espinhoso
+    - slic | SLIC (total) | n | 1;2;3;4;5;6
+    - asia | ASIA | e | A;B;C;D;E | E
+  achados: "SLIC {{slic}}, ASIA {{asia}}."
+  sistemas:
+    - nome: SLIC (somar morfologia, complexo discoligamentar e neurologia)
+      uso: Morfologia - compressão 1, explosão 2, distração 3, rotação ou translação 4. Complexo discoligamentar - íntegro 0, indeterminado 1, roto 2. Neurologia - normal 0, raiz 1, medular completa 2, incompleta 3, mais 1 se compressão contínua.
+      graus:
+        - 0 a 3 | baixo risco de instabilidade | C | colar
+        - 4 | zona intermediária | I | decisão do cirurgião
+        - 5 ou mais | instável ou com compressão | X | estabilizar e descomprimir se preciso
+    - nome: AOSpine subaxial
+      graus:
+        - A0 a A2 | processo, compressão ou split | C | em geral estável
+        - A3 e A4 | explosão incompleta ou completa | I | conforme canal, ligamentos e neurologia
+        - B1 a B3 | lesão por tensão | X | banda posterior ou anterior rota
+        - C | translação | X | instabilidade em todos os planos
+        - F1 a F4 | facetas, de sem desvio a luxada | I | F3 e F4 tendem à cirurgia
+  conservador: [Compressão estável, Processo espinhoso ou transverso isolado, SLIC até 3 sem déficit]
+  cirurgico: [Luxação de facetas, Lágrima instável, Lesão ligamentar posterior, Déficit incompleto com compressão, SLIC 5 ou mais]
+  plano_conservador: Colar cervical rígido por 6 a 12 semanas, com RX em ortostase antes da alta e controle seriado.
+  plano_cirurgico: Manter colar e restrição de movimento da coluna, TC e RM e avaliação urgente do grupo de coluna.
+  porque: O SLIC junta três perguntas - como o osso quebrou, se os ligamentos seguram e se há lesão neurológica. Quanto maior a soma, menor a chance de a coluna ficar estável só com colar.
+  cuidados: [Ver C7-T1 ou pedir TC, "Luxação de facetas - redução precoce com paciente acordado e colaborativo, conforme o serviço"]
+  cirurgias: [artrodese-cervical-anterior]
+  alertas:
+    - { se: "slic >= 5", texto: "SLIC de 5 ou mais: tratamento cirúrgico habitual (Rockwood 10ª, cap. 48)." }
+    - { se: "asia != E", texto: "Déficit neurológico: acionar o grupo de coluna agora." }
+  refs: [R48, C48]
+- id: ps-toracolombar
+  titulo: Fratura toracolombar
+  regiao: coluna
+  fechada: true
+  tags: [TLICS, AOSpine, explosão, compressão, chance, lombar, torácica]
+  hd: "{{lesao}} de {{nivel}}"
+  mecanismo: [queda de altura, queda da própria altura, acidente de carro com cinto abdominal]
+  dor: na região toracolombar
+  exame: Dor à palpação da linha média, sem afastamento ou degrau entre os processos espinhosos.
+  nv: coluna
+  rx: coluna torácica e lombar, AP e perfil
+  dados:
+    - nivel | Nível | t | T11;T12;L1;L2;L3
+    - lesao | Lesão | e | fratura-compressão;fratura-explosão;fratura por flexão-distração;fratura-luxação;fratura de processo transverso
+    - altura | Perda de altura | n | 10;20;30;40;50 | | %
+    - cifose | Cifose local | n | 5;10;15;20;25 | | graus
+    - canal | Invasão do canal na TC | n? | 0;20;30;50 | | %
+    - tlics | TLICS (total) | n | 1;2;3;4;5;7
+    - asia | ASIA | e | A;B;C;D;E | E
+  achados: "Perda de altura de {{altura}}%, cifose local de {{cifose}} graus{{#se canal}}, invasão do canal de {{canal}}%{{/se}}. TLICS {{tlics}}, ASIA {{asia}}."
+  sistemas:
+    - nome: TLICS (somar morfologia, complexo posterior e neurologia)
+      uso: Morfologia - compressão 1, explosão 2, translação ou rotação 3, distração 4. Complexo posterior - íntegro 0, suspeito 2, roto 3. Neurologia - normal 0, raiz 2, medula ou cone completa 2, incompleta 3, cauda equina 3. A tabela do Rockwood 10ª lista explosão com 1 ponto; na descrição original são 2.
+      graus:
+        - 0 a 3 | estável | C | mobilização, com ou sem órtese
+        - 4 | indeterminado | I | decisão do cirurgião
+        - 5 ou mais | instável | X | estabilizar
+    - nome: AOSpine toracolombar
+      graus:
+        - A0 e A1 | processo ou compressão de uma placa | C | estável; sem órtese ou com órtese por 6 a 12 semanas
+        - A2 | split coronal | I | risco de pseudoartrose se separado
+        - A3 | explosão incompleta | I | sem déficit e com ligamento íntegro, tende ao conservador
+        - A4 | explosão completa | I | olhar cifose, altura e banda posterior
+        - B1 | Chance óssea | I | pode consolidar em órtese de extensão
+        - B2 e B3 | banda posterior ou anterior rota | X | instável
+        - C | translação ou deslocamento | X | muito instável
+  conservador: [TLICS até 3, Sem déficit, Complexo posterior íntegro, Alinhamento mantido em pé]
+  cirurgico: [TLICS 5 ou mais, Déficit incompleto com compressão, Lesão do complexo posterior, Fratura-luxação]
+  plano_conservador: Analgesia, deambulação assistida conforme a dor, com ou sem órtese, e RX em ortostase antes da alta.
+  plano_cirurgico: Repouso com mobilização em bloco, TC e RM e avaliação do grupo de coluna para fixação pedicular.
+  retorno: 2 semanas com RX em ortostase
+  porque: O complexo ligamentar posterior e a neurologia pesam mais que o grau de invasão do canal. Sem déficit e com ligamento íntegro, a explosão costuma remodelar e o resultado é parecido com o da cirurgia.
+  cuidados: [Trauma de alta energia - TC de toda a coluna, Flexão-distração - procurar lesão abdominal, Idoso - investigar osteoporose e fratura patológica, Dúvida no ligamento posterior - RM]
+  cirurgias: [fixacao-pedicular]
+  alertas:
+    - { se: "tlics >= 5", texto: "TLICS de 5 ou mais: tratamento cirúrgico habitual (Rockwood 10ª, cap. 49)." }
+    - { se: "altura >= 50", texto: "Perda de altura de 50% ou mais: suspeitar de lesão do complexo posterior e pedir RM." }
+    - { se: "cifose >= 25", texto: "Cifose de 25 graus ou mais: reavaliar a estabilidade." }
+    - { se: "asia != E", texto: "Déficit neurológico: acionar o grupo de coluna agora." }
+  refs: [R49, C48.15]

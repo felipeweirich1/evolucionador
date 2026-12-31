@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { load } from "js-yaml";
+import { expandirCirurgia, expandirFratura, type FichaCirurgia, type FichaFratura } from "./fichas";
 import { NOMES_REGIAO, type Modelo, type TipoCampo, type TipoModelo } from "../src/tipos";
 
 const TIPOS: TipoModelo[] = ["cirurgia", "evolucao", "pronto-socorro", "ambulatorio", "receita"];
@@ -44,6 +45,7 @@ export function validar(m: Modelo, arquivo: string): string[] {
       e(`campo ${c.id}: padrão "${c.padrao}" não está nas opções`);
   }
   for (const nome of camposCitados(m.texto)) if (!ids.has(nome)) e(`texto cita campo inexistente: {{${nome}}}`);
+  for (const c of m.campos) if (c.mostrar) for (const nome of camposCitados(`{{#se ${c.mostrar}}}`)) if (!ids.has(nome)) e(`campo ${c.id}: mostrar cita ${nome}`);
   for (const a of m.alertas) for (const nome of camposCitados(`{{#se ${a.se}}}`)) if (!ids.has(nome)) e(`alerta cita campo inexistente: ${nome}`);
   return erros;
 }
@@ -51,8 +53,16 @@ export function validar(m: Modelo, arquivo: string): string[] {
 export function carregarModelos(dir: string): { modelos: Modelo[]; arquivos: string[] } {
   const arquivos = listar(dir).sort();
   const erros: string[] = [];
-  const modelos = arquivos.map((arq) => {
-    const bruto = load(readFileSync(arq, "utf8")) as Partial<Modelo>;
+  // Um arquivo pode ter um modelo completo (objeto) ou uma lista de fichas enxutas.
+  const brutos = arquivos.flatMap((arq) => {
+    const y = load(readFileSync(arq, "utf8"));
+    if (!Array.isArray(y)) return [{ arq, bruto: y as Partial<Modelo> }];
+    return y.map((f) => {
+      const onde = `${arq} (${f?.id})`;
+      return { arq: onde, bruto: "sistemas" in f ? expandirFratura(f as FichaFratura) : expandirCirurgia(f as FichaCirurgia) };
+    });
+  });
+  const modelos = brutos.map(({ arq, bruto }) => {
     const m: Modelo = {
       id: String(bruto.id ?? ""),
       tipo: bruto.tipo as TipoModelo,
@@ -63,6 +73,7 @@ export function carregarModelos(dir: string): { modelos: Modelo[]; arquivos: str
       alertas: bruto.alertas ?? [],
       texto: String(bruto.texto ?? "").trimEnd(),
       referencias: (bruto.referencias ?? []).map(String),
+      ...(bruto.guia ? { guia: bruto.guia } : {}),
     };
     erros.push(...validar(m, arq));
     return m;
@@ -72,6 +83,8 @@ export function carregarModelos(dir: string): { modelos: Modelo[]; arquivos: str
     if (vistos.has(m.id)) erros.push(`id repetido: ${m.id}`);
     vistos.add(m.id);
   }
+  for (const m of modelos)
+    for (const c of m.guia?.cirurgias ?? []) if (!vistos.has(c)) erros.push(`${m.id}: guia cita cirurgia inexistente: ${c}`);
   if (erros.length) throw new Error("Modelos inválidos:\n  " + erros.join("\n  "));
   return { modelos, arquivos };
 }
